@@ -73,7 +73,7 @@ header.top{display:flex;align-items:center;gap:10px;padding:2px 4px 2px 14px;bac
 </div>
 <style>
 nav{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(#5a3e24,#2e1d10);border-top:2px solid #c08a34;padding-bottom:env(safe-area-inset-bottom,0px)}nav button{background:none;border:0;border-radius:0;height:52px;padding:0;color:var(--mut);font-size:16px;position:relative}nav button[aria-current=page]{color:var(--gold);background:#0004;box-shadow:inset 0 3px #ffd35a}nav u{position:absolute;top:1px;right:2px;line-height:16px}
-dialog{background:var(--pan);color:var(--ink);border:3px solid #c08a34;border-radius:10px;width:min(420px,calc(100vw - 32px));max-height:86%;padding:20px;overflow:auto}dialog::backdrop{background:#0d0809c0}dialog.parch{background:linear-gradient(160deg,#f6e8c0,#e2c98e);color:var(--pink);font-size:18px}.parch h2,.parch h4{color:#6a2408}.parch h4{margin:14px 0 2px}.parch .by{font-style:italic;margin-top:6px}.parch h2{margin-bottom:10px;font-size:28px}.got{font-weight:800;color:#2c6a10;margin-bottom:10px}dialog #mok{width:100%;margin-top:18px}.sum{margin-top:10px;font-size:18px}textarea{width:100%;background:#1a0f08;color:var(--mut);border:1px solid var(--line);border-radius:6px;font:14px/1.3 monospace;font-size:16px;padding:8px;margin-bottom:8px}.chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}.chk input{width:22px;height:22px;accent-color:var(--red)}.seg{display:flex;gap:7px}.seg button{flex:1;background:linear-gradient(#6a4c2e,#463019)}.seg button[aria-pressed=true]{background:linear-gradient(#c0341f,#6a0f06)}dialog .btns button{flex:1}
+dialog{background:var(--pan);color:var(--ink);border:3px solid #c08a34;border-radius:10px;width:min(420px,calc(100vw - 32px));max-height:86%;padding:20px;overflow:auto}dialog::backdrop{background:#0d0809c0}dialog.parch{background:linear-gradient(160deg,#f6e8c0,#e2c98e);color:var(--pink);font-size:18px}.parch h2,.parch h4{color:#6a2408}.parch h4{margin:14px 0 2px}.parch .by{font-style:italic;margin-top:6px}.parch h2{margin-bottom:10px;font-size:28px}.got{font-weight:800;color:#2c6a10;margin-bottom:10px}dialog #mok{width:100%;margin-top:18px}textarea{width:100%;background:#1a0f08;color:var(--mut);border:1px solid var(--line);border-radius:6px;font:14px/1.3 monospace;font-size:16px;padding:8px;margin-bottom:8px}.chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}.chk input{width:22px;height:22px;accent-color:var(--red)}.seg{display:flex;gap:7px}.seg button{flex:1;background:linear-gradient(#6a4c2e,#463019)}.seg button[aria-pressed=true]{background:linear-gradient(#c0341f,#6a0f06)}dialog .btns button{flex:1}
 @media(min-width:700px) and (max-width:1079px){.panel{padding-inline:max(14px,calc(50% - 330px))}}
 @media(min-width:1080px){#app{grid-template:auto minmax(0,60%) auto minmax(0,1fr)/340px minmax(0,1fr) 370px}#xpb{grid-area:3/2}header.top{grid-column:1/-1}#stage{grid-area:2/2}nav{display:none}#panels{display:contents}.panel,.panel.on{display:block;position:static}#p-strid,#p-strid.on{grid-area:4/2;display:flex;flex-direction:column;gap:12px}#fight{grid-template-columns:minmax(0,1fr) 190px}#drap{height:84px}#p-gear{grid-area:2/1/5/2}#p-abil{grid-area:2/3/3/4}#p-karta{grid-area:3/3/5/4;border-top:1px solid var(--line)}}
 </style>
@@ -87,7 +87,7 @@ dialog{background:var(--pan);color:var(--ink);border:3px solid #c08a34;border-ra
 // Körs i Node (balanstest) och kan klistras in i index.html.
 const RULES = {
   maxLevel: 10, slots: 4, rageMax: 100, critMult: 2,
-  walkTime: 2, restTo: 0.7, restPerSec: 0.07, deathPause: 20,
+  walkTime: 2, restTo: 0.7, restPerSec: 0.05, deathPause: 20,
   bleedMax: 5, bleedDur: 10, bleedTick: 2, blockBase: 0.25,
   bossKills: 25, rareChance: 0.03,
   chargeEvery: 14, chargeTime: 3, chargeMult: 3,
@@ -638,19 +638,18 @@ class Stage {
 
 </script>
 <script>
-// Spellogik: tar sig mellan strider, loot, nivåer, sparning och tid när spelet är stängt.
+// Spellogik: tar sig mellan strider, loot, nivåer, sparning och vila när spelet är stängt.
 const SAVE_KEY = 'krigaren.v1', SLOTS = { vapen: 'Vapen', skold: 'Sköld', hjalm: 'Hjälm', brost: 'Bröst', handskar: 'Handskar', stovlar: 'Stövlar', smycke: 'Smycke' };
 const AREA_IDS = ['skog', 'gruva', 'borg'], item = id => ITEMS.find(i => i.id === id);
-const OFF = { maxH: 8, rate: .2, liveMax: 600 };
 
 class Game {
   constructor(save) {
     this.g = Object.assign({ v: 1, lvl: 1, xp: 0, guld: 0, area: 'skog', own: ['start'], gear: { vapen: 'start' }, plus: {}, prio: [], quest: {}, kills: {}, boss: {}, need: {}, seen: {}, rate: {}, total: { kills: 0, deaths: 0, time: 0 }, opt: { shake: true, speed: 1 }, last: Date.now() }, save || {});
     if (this.g.seen.Dimvarg) { this.g.seen.Skogsvarg = this.g.seen.Dimvarg; delete this.g.seen.Dimvarg; } this.g.prio = this.g.prio.filter(k => ABILITIES[k] && ABILITIES[k].niva <= this.g.lvl).slice(0, this.slots()); this.g.own = this.g.own.filter(item); if (!AREAS[this.g.area]) this.g.area = 'skog';
-    this.log = []; this.found = []; this.dmg = []; this.on = {}; this.quiet = false; this.corpse = null; this.corpseT = 9;
-    this.h = { hp: 1, rage: 0, cd: {} }; this.refresh(); this.h.hp = this.s.hp; this.startWalk();
+    this.log = []; this.found = []; this.dmg = []; this.on = {}; this.corpse = null; this.corpseT = 9;
+    this.h = { hp: 1, rage: 0, cd: {} }; this.refresh(); this.h.hp = Math.min(this.s.hp, this.g.hp ?? this.s.hp); this.onward();
   }
-  emit(n, x) { if (!this.quiet) this.on[n]?.(x); }
+  emit(n, x) { this.on[n]?.(x); }
   say(t, c) { this.log.unshift({ t, c, id: this.logId = (this.logId || 0) + 1 }); this.log.length = Math.min(this.log.length, 30); this.emit('log'); }
   worn(over = {}) { const o = {}, G = { ...this.g.gear, ...over }; for (const k in G) if (G[k]) o[k] = { ...item(G[k]), plus: this.g.plus[k] || 0 }; return o; }
   refresh() { this.gear = this.worn(); this.s = stats(this.g.lvl, this.gear); this.h.hp = Math.min(this.h.hp, this.s.hp); if (this.f) this.f.s = this.s; }
@@ -694,7 +693,7 @@ class Game {
     this.roll(a + (this.isBoss ? ':boss' : this.isRare ? ':rare' : '')); this.gain(xp);
     this.f = null; this.h.rage *= .8; if (this.h.hp < this.s.hp * RULES.restTo) { this.phase = 'rest'; this.pt = 0; this.isBoss = this.isRare = false; this.emit('foe'); } else this.startWalk(); this.save(true); this.emit('state');
   }
-  roll(src, k = 1, max) { for (const i of ITEMS) if (i.src === src && !(max && !max.includes(i.kval)) && Math.random() < 1 - Math.pow(1 - i.p, k)) this.loot(i); }
+  roll(src) { for (const i of ITEMS) if (i.src === src && Math.random() < i.p) this.loot(i); }
   loot(i) { const g = this.g; if (g.own.includes(i.id)) { const v = i.niva * 4; g.guld += v; this.say(`${i.namn}, dubblett: +${v} guld`); return; }
     g.own.push(i.id); this.say(i.namn, i.kval); const empty = !g.gear[i.slot] && !(i.slot === 'skold' && this.gear.vapen?.tva); if (empty) { this.equip(i.id); this.emit('loot', { i, worn: true }); } else { this.found.unshift(i.id); this.emit('loot', { i }); } }
   equip(id) { const i = item(id), G = this.g.gear; if (!i || !this.g.own.includes(id)) return; G[i.slot] = id; if (i.slot === 'vapen' && i.tva) delete G.skold; if (i.slot === 'skold' && item(G.vapen)?.tva) { const o = this.g.own.map(item).filter(x => x.slot === 'vapen' && !x.tva).sort((a, b) => b.dps - a.dps)[0]; G.vapen = o ? o.id : 'start'; } this.found = this.found.filter(f => f !== id); this.refresh(); this.emit('state'); this.save(); }
@@ -706,15 +705,13 @@ class Game {
   setPrio(p) { this.g.prio = p; if (this.f) this.f.prio = p; this.emit('state'); this.save(); }
   perHour(a) { const R = this.g.rate[a]; return R && R.t > 45 ? { xp: R.xp / R.t * 3600, guld: R.guld / R.t * 3600, k: R.k / R.t * 3600 } : null; }
 
-  // tid som gått utan att spelet visats: kort tid spelas ikapp, lång tid ger en begränsad belöning
+  // tid som gått utan att spelet visats: ingen exp, guld eller loot. En strid står stilla, annars vilar krigaren.
   away(ms) {
-    let s = ms / 1000; if (!(s > 2)) return null; const g = this.g, before = { lvl: g.lvl, guld: g.guld, own: g.own.length };
-    if (s <= OFF.liveMax) { this.quiet = true; for (let i = 0; i < s * 10; i++) this.tick(false); this.quiet = false; this.emit('state'); this.emit('log'); return null; }
-    s = Math.min(s, OFF.maxH * 3600); const r = this.perHour(g.area); if (!r) return null; const h = s / 3600 * OFF.rate, k = r.k * h, xp = Math.round(r.xp * h), gu = Math.round(r.guld * h); this.quiet = true; g.guld += gu; this.roll(g.area, k, ['Vanlig', 'Ovanlig']); this.gain(xp); this.quiet = false; this.save(); this.emit('state');
-    return { min: s / 60, xp, guld: gu, lvl: g.lvl - before.lvl, items: g.own.slice(before.own).map(i => item(i).namn) };
+    const t = Math.max(0, ms / 1000); if (this.phase === 'fight') return;
+    if (this.phase === 'dead') this.pt += t; else this.h.hp = Math.min(this.s.hp, this.h.hp + this.s.hp * RULES.restPerSec * t);
   }
-  data() { this.g.last = Date.now(); return JSON.parse(JSON.stringify(this.g)); }
-  save(lazy) { if (this.quiet || this.dead) return; const n = Date.now(); if (lazy && n - (this.sv || 0) < 4000) return; this.sv = n; try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.data())); } catch { } }
+  data() { this.g.last = Date.now(); this.g.hp = Math.max(1, this.h.hp); return JSON.parse(JSON.stringify(this.g)); }
+  save(lazy) { if (this.dead) return; const n = Date.now(); if (lazy && n - (this.sv || 0) < 4000) return; this.sv = n; try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.data())); } catch { } }
   static load() { try { const d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d && d.v === 1 ? d : null; } catch { return null; } }
 }
 
@@ -810,7 +807,7 @@ function settings() {
 }
 function boot(save, ms) {
   G = new Game(save); G.on = { ev: e => stage.event(e, G.next), foe: () => { stage.newFoe(); drawIf('strid'); }, log: () => (tab === 'strid' || wideQ.matches) && drawLog(), state: () => redraw(), level: a => { stage.ring('#ffe0a0', 'h'); if (a.length) $('[data-t=abil] u').hidden = false; const n = [...a.map(k => ABILITIES[k].namn), ...(G.g.lvl === MANUAL.niva ? ['Dråpslag'] : [])]; levelUp(G.g.lvl, n); }, questdone: q => toast('Uppdrag klart: ' + q.h, 'quest'), loot: ({ i }) => toast(i.namn, qc(i.kval)), modal: m => modal(m.h, `<p>${m.p}</p>`) };
-  if (save && ms) { const r = G.away(ms); if (r) modal('Medan du var borta', `<p>Krigaren fortsatte i ${AREAS[G.g.area].namn} i ${r.min >= 60 ? kd(r.min / 60) + ' timmar' : Math.round(r.min) + ' minuter'}, i lugnare takt.</p><ul class="sum"><li><b>${nf(r.xp)}</b> XP${r.lvl ? `, ${r.lvl} ny${r.lvl > 1 ? 'a nivåer' : ' nivå'}` : ''}</li><li><b>${nf(r.guld)}</b> guld</li>${r.items.map(i => `<li>${i}</li>`).join('')}</ul>`); }
+  if (save && ms) G.away(ms);
   redraw(true); show(tab); if (!save) questModal(G.quest());
 }
 const drawIf = k => (tab === k || wideQ.matches) && DRAW[k]();
@@ -851,7 +848,7 @@ $('#drap').addEventListener('pointerdown', e => { e.preventDefault(); if (G.phas
 $('#drap').addEventListener('keydown', e => { if (e.key === 'Enter' && G.phase === 'fight') press = true; });
 document.addEventListener('keydown', e => { if (e.code === 'Space' && !$('#dlg').open && !/TEXTAREA|INPUT/.test(e.target.tagName)) { e.preventDefault(); if (G.phase === 'fight' && !e.repeat) press = true; } });
 document.addEventListener('change', e => { if (e.target.id === 'oshake') { G.g.opt.shake = e.target.checked; G.save(); } });
-let hid = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hid = Date.now(); G.save(); } else if (hid) { const ms = Date.now() - hid; hid = 0; lastT = performance.now(); if (ms > OFF.liveMax * 1000) boot(G.data(), ms); else { G.away(ms); redraw(true); } } });
+let hid = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hid = Date.now(); G.save(); } else if (hid) { const ms = Date.now() - hid; hid = 0; lastT = performance.now(); G.away(ms); redraw(true); } });
 addEventListener('pagehide', () => G.save()); wideQ.addEventListener('change', () => redraw(true));
 stage = new Stage($('#cv'), $('#tx'));
 const start = d => { const s = d && d.v === 1 ? d : Game.load(); boot(s, s ? Date.now() - (s.last || Date.now()) : 0); requestAnimationFrame(frame); };
