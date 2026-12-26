@@ -23,6 +23,7 @@ button{font:inherit;font-weight:700;color:var(--gold);background:linear-gradient
 .bar{height:9px;background:#1a0f08;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px #6e5030}.bar i{display:block;height:100%;background:linear-gradient(#ffce5c,#c07a1c)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(210px,50%) auto minmax(0,1fr) auto}@media(max-width:1079px){#app.low{grid-template-rows:auto minmax(190px,33%) auto minmax(0,1fr) auto}}
+#deb{position:absolute;left:60px;top:78px;display:flex;align-items:center;gap:5px;min-height:32px;padding:0 8px 0 3px;background:#1c120ae0;border:2px solid #d8301c;border-radius:6px;color:#e6c8ff}#deb svg{width:24px;height:24px}#deb b{font-size:15px;color:#fff}#stats.sick dd.s{color:#ff8a78}
 #acts{position:absolute;right:8px;bottom:8px;display:flex;gap:7px}.act{position:relative;overflow:hidden;width:60px;height:56px;padding:3px 0 2px;background:radial-gradient(#4a5f34,#1c2a12);border:2px solid #d8a848;border-radius:9px;box-shadow:0 2px 6px #0008,inset 0 0 0 1.5px #0007;color:#fff2cc;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between}#pot{background:radial-gradient(#a02c3c,#3c0a14)}.act svg{width:27px;height:27px;filter:drop-shadow(0 2px 1px #0008)}.act small{font-size:13px;color:#fff;white-space:nowrap}.act i{position:absolute;inset:auto 0 0;background:#000a}.act b{position:absolute;right:4px;top:3px;font-size:14px;text-shadow:0 1px 2px #000,0 0 3px #000}.act:disabled{filter:grayscale(.8) brightness(.75)}.act.on{border-color:#fff2a8;box-shadow:0 0 0 2px #ffd35a,0 0 14px #ffd35a}.act.need{animation:pu .7s infinite alternate}#stage.by{cursor:pointer}
 header.top{display:flex;align-items:center;gap:10px;padding:2px 4px 2px 14px;background:linear-gradient(#5a3e24,#3a2616);border-bottom:2px solid #c08a34}#place{font-size:21px;flex:1;white-space:nowrap}
 .gold{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}.gold::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b8,#f0b83c 50%,#8a5a18);box-shadow:0 0 0 1px #5a3a10}#cog{background:none;border:0;padding:0;width:44px;min-height:42px;color:var(--mut)}#cog svg{width:24px;vertical-align:middle}
@@ -43,6 +44,7 @@ header.top{display:flex;align-items:center;gap:10px;padding:2px 4px 2px 14px;bac
 <main id="stage"><canvas class="f" id="cv" role="img" aria-label="Krigaren sedd bakifrån, med fienden framför sig"></canvas><canvas class="f" id="tx" aria-hidden="true"></canvas>
 <div class="uf h"><div class="po"><canvas id="ph" width="112" height="112"></canvas><span class="lv" id="lvl">1</span></div><div class="ub"><div class="n" id="st"></div><div class="meter"><i id="hhp"></i><b id="hhpt"></b></div><div class="meter r"><i id="hrg"></i><b id="hrgt"></b></div></div></div>
 <div class="uf e" id="foe"><div class="po"><canvas id="pe" width="112" height="112"></canvas><span class="lv" id="fl"></span></div><div class="ub"><div class="n"><span id="fn"></span></div><div class="meter"><i id="ehp"></i><b id="ehpt"></b></div><span id="bl"></span></div></div>
+<button id="deb" aria-label="Uppståndelsesjuka" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 3c7 0 12 5 12 11 0 4-2 7-5 9v5h-4v-3h-2v3h-2v-3h-2v3H9v-5c-3-2-5-5-5-9C4 8 9 3 16 3zm-5 9a3 3 0 100 6 3 3 0 000-6zm10 0a3 3 0 100 6 3 3 0 000-6zm-5 6l-2 4h4z"/></svg><b></b></button>
 <div id="acts"><button id="rest" class="act" aria-label="Vila"></button><button id="pot" class="act" aria-label="Drick läkedryck"></button></div>
 <div id="chg" hidden>Laddar ett tungt slag<div><i></i></div></div><div id="ding" role="status"></div><div id="toast" role="status"></div><div id="nogl" hidden>Spelet behöver 3D-stöd (WebGL) och internet första gången. Ladda om sidan, eller prova en annan webbläsare.</div></main>
 <div id="xpb"><i id="xp"></i><span id="xpt"></span></div>
@@ -97,7 +99,7 @@ dialog{background:var(--pan);color:var(--ink);border:3px solid #c08a34;border-ra
 // Körs i Node (balanstest) och kan klistras in i index.html.
 const RULES = {
   maxLevel: 10, slots: 4, rageMax: 100, critMult: 2,
-  walkTime: 2, restPerSec: 0.05, foodMult: 2.5, deathPause: 20, wakeHp: 0.5,
+  walkTime: 2, restPerSec: 0.05, foodMult: 2.5, deathPause: 20, wakeHp: 0.5, sickTime: 300, sickPart: 0.25,
   potionHeal: 0.4, potionCd: 60, junkChance: 0.35, bagBase: 16,
   bleedMax: 5, bleedDur: 10, bleedTick: 2, blockBase: 0.25,
   bossKills: 25, rareChance: 0.03,
@@ -779,7 +781,9 @@ class Game {
   emit(n, x) { this.on[n]?.(x); }
   say(t, c) { this.log.unshift({ t, c, id: this.logId = (this.logId || 0) + 1 }); this.log.length = Math.min(this.log.length, 30); this.emit('log'); }
   worn(over = {}) { const o = {}, G = { ...this.g.gear, ...over }; for (const k in G) if (G[k]) o[k] = { ...item(G[k]), plus: this.g.plus[k] || 0 }; return o; }
-  refresh() { this.gear = this.worn(); this.s = stats(this.g.lvl, this.gear); this.h.hp = Math.min(this.h.hp, this.s.hp); if (this.f) this.f.s = this.s; }
+  // Uppståndelsesjuka: efter en förlust är krigaren svagare en stund. Tiden går bara medan spelet är igång.
+  calc(gear) { const s = stats(this.g.lvl, gear), k = 1 - RULES.sickPart; if (this.g.sjuk > 0) { s.hp = Math.round(s.hp * k); s.swing *= k; s.str *= k; } return s; }
+  refresh() { this.gear = this.worn(); this.s = this.calc(this.gear); this.h.hp = Math.min(this.h.hp, this.s.hp); if (this.f) this.f.s = this.s; }
   need() { return this.g.lvl >= RULES.maxLevel ? 0 : RULES.xpFor(this.g.lvl); }
   unlocked(a) { const i = AREA_IDS.indexOf(a); return i === 0 || !!this.g.boss[AREA_IDS[i - 1]]; }
   slots() { return SLOT_LEVELS.filter(l => l <= this.g.lvl).length; }
@@ -803,7 +807,7 @@ class Game {
   place() { return this.g.by ? BY.namn : AREAS[this.g.area].namn; }
 
   tick(press) {
-    const dt = .1, g = this.g, R = g.rate[g.area] ||= { t: 0, xp: 0, guld: 0, k: 0 }; g.total.time += dt; if (!g.by) R.t += dt; if (R.t > 900) for (const k in R) R[k] /= 2; this.corpseT += dt; this.pt += dt;
+    const dt = .1, g = this.g, R = g.rate[g.area] ||= { t: 0, xp: 0, guld: 0, k: 0 }; g.total.time += dt; if (!g.by) R.t += dt; if (g.sjuk > 0 && this.phase !== 'dead' && (g.sjuk -= dt) <= 0) { g.sjuk = 0; this.refresh(); this.say('Uppståndelsesjukan har gått över'); this.emit('state'); } if (R.t > 900) for (const k in R) R[k] /= 2; this.corpseT += dt; this.pt += dt;
     if (this.phase === 'fight') {
       const over = this.f.step(press);
       for (const e of this.f.ev) { if (e.type === 'hit') this.track(e.k, e.d); this.emit('ev', e); } this.f.ev.length = 0;
@@ -812,7 +816,7 @@ class Game {
     }
     for (const c in this.h.cd) this.h.cd[c] -= dt;
     if (this.phase === 'rest') { this.h.hp = Math.min(this.s.hp, this.h.hp + this.s.hp * RULES.restPerSec * (this.eating ? RULES.foodMult : 1) * dt); if (this.h.hp >= this.s.hp) { this.startWalk(); this.save(); } }
-    else if (this.phase === 'dead') { if (this.pt >= RULES.deathPause) { this.h.hp = this.s.hp * RULES.wakeHp; this.h.rage = 0; this.startWalk(); } }
+    else if (this.phase === 'dead') { if (this.pt >= RULES.deathPause) { g.sjuk = RULES.sickTime; this.refresh(); this.h.hp = this.s.hp * RULES.wakeHp; this.h.rage = 0; this.say('Du lider av uppståndelsesjuka', 'bad'); this.emit('state'); this.startWalk(); } }
     else if (this.phase === 'walk' && this.pt >= RULES.walkTime) this.startFight();
   }
   track(k, d) { const b = Math.floor(this.g.total.time / 5); let l = this.dmg[this.dmg.length - 1]; if (!l || l.b !== b) { this.dmg.push(l = { b, s: {} }); while (this.dmg.length && this.dmg[0].b < b - 11) this.dmg.shift(); } l.s[k] = (l.s[k] || 0) + d; }
@@ -896,7 +900,7 @@ let G, stage, tab = 'strid', press = false, acc = 0, lastT = 0, lastIn = null;
 
 function diff(id) {
   const i = item(id), over = { [i.slot]: id }; if (i.tva) over.skold = null; if (i.slot === 'skold' && G.gear.vapen?.tva) over.vapen = G.oneHand()?.[0].id || 'start';
-  const a = G.s, b = stats(G.g.lvl, G.worn(over)), row = (n, x, y, u = '', d = 0) => { const v = y - x; return Math.abs(v) < (d ? .05 : .5) ? '' : `<span class="${v > 0 ? 'up' : 'dn'}">${v > 0 ? '+' : '−'}${kd(Math.abs(v), d)}${u} ${n}</span>`; };
+  const a = G.s, b = G.calc(G.worn(over)), row = (n, x, y, u = '', d = 0) => { const v = y - x; return Math.abs(v) < (d ? .05 : .5) ? '' : `<span class="${v > 0 ? 'up' : 'dn'}">${v > 0 ? '+' : '−'}${kd(Math.abs(v), d)}${u} ${n}</span>`; };
   const dps = s => s.swing / s.int * (1 + s.hast / 100) * (1 + s.krit / 100);
   return [row('skada/s', dps(a), dps(b), '', 1), row('per slag', a.swing, b.swing), row('liv', a.hp, b.hp), row('rustning', a.rust, b.rust), row('block', a.block, b.block), row('krit', a.krit, b.krit, ' %'), row('snabbhet', a.hast, b.hast, ' %')].join('') || '<span>Ingen skillnad i stats</span>';
 }
@@ -918,7 +922,7 @@ function bagHtml(sell) { const g = G.g, j = G.junk(); return `<div class="bagbox
 let hold = false, stale = false, dragged = false, tipAt = 0; // väskan ritas inte om medan ett finger ligger på den
 function drawGear() {
   if (hold) { stale = true; return; } const g = G.g, s = G.s, w = k => slot('gear:' + k, g.gear[k] ? { id: g.gear[k], plus: g.plus[k] } : null, k);
-  $('#stats').innerHTML = [['Liv', nf(s.hp)], ['Slagskada', nf(s.swing)], ['Slår var', kd(s.int / (1 + s.hast / 100), 2) + ' s'], ['Krit', kd(s.krit) + ' %'], ['Rustning', nf(s.rust)], ['Block', nf(s.block)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#stats').innerHTML = [['Liv', nf(s.hp)], ['Slagskada', nf(s.swing)], ['Slår var', kd(s.int / (1 + s.hast / 100), 2) + ' s'], ['Krit', kd(s.krit) + ' %'], ['Rustning', nf(s.rust)], ['Block', nf(s.block)]].map(([a, b]) => `<div><dt>${a}</dt><dd${a === 'Liv' || a === 'Slagskada' ? ' class="s"' : ''}>${b}</dd></div>`).join(''); $('#stats').classList.toggle('sick', g.sjuk > 0);
   $('#doll').innerHTML = `<div class="col">${['hjalm', 'smycke', 'brost'].map(w).join('')}</div><div class="col">${['handskar', 'stovlar'].map(w).join('')}</div><div class="low">${['vapen', 'skold'].map(w).join('')}</div>`; $('#doll').prepend(dollCv); $('#bag').innerHTML = bagHtml(); if (tip) drawTip();
 }
 const dollCv = document.createElement('canvas'); dollCv.width = 380; dollCv.height = 376;
@@ -1007,6 +1011,7 @@ function bars() {
   const f = G.f, h = G.h, s = G.s, set = (id, v) => { $(id).style.transform = `scaleX(${cl(v)})`; }; set('#hhp', h.hp / s.hp); $('#hhpt').textContent = `${nf(Math.max(0, h.hp))} / ${nf(s.hp)}`; set('#hrg', h.rage / 100); $('#hrgt').textContent = `Ilska ${Math.floor(h.rage)}`;
   const m = G.next, on = G.phase === 'fight' || (G.phase === 'walk' && G.pt > .7); $('#foe').classList.toggle('off', !on); if (on) { $('#fn').textContent = m.namn; $('#fl').textContent = m.niva; $('#fl').className = 'lv ' + (m.niva > G.g.lvl + 2 ? 'hard' : m.niva < G.g.lvl - 2 ? 'easy' : ''); $('#fn').className = G.isBoss ? 'boss' : G.isRare ? 'rare' : ''; set('#ehp', f ? f.ehp / m.hp : 1); $('#ehpt').textContent = nf(Math.max(0, f ? f.ehp : m.hp)); $('#bl').textContent = f && f.bleed ? 'Blödning ' + f.bleed : ''; }
   $('#st').textContent = G.phase === 'rest' ? (G.eating ? 'Äter' : 'Vilar') : G.phase === 'dead' ? `Uppe om ${Math.ceil(RULES.deathPause - G.pt)} s` : 'Krigaren'; $('#stage').classList.toggle('dead', G.phase === 'dead'); $('#stage').classList.toggle('by', !!G.g.by); actBar();
+  const sj = G.g.sjuk > 0 && G.phase !== 'dead' ? Math.ceil(G.g.sjuk) : 0; if ($('#deb').dataset.left !== '' + sj) { $('#deb').dataset.left = sj; $('#deb').hidden = !sj; $('#deb b').textContent = `${sj / 60 | 0}:${String(sj % 60).padStart(2, '0')}`; }
   const chg = f && f.charging; $('#chg').hidden = !chg; if (chg) $('#chg i').style.width = (1 - (f.charging - f.t) / RULES.chargeTime) * 100 + '%';
   const cd = Math.max(0, h.cd.manual || 0), b = $('#drap'); b.classList.toggle('ready', cd <= 0 && G.phase === 'fight'); b.classList.toggle('now', !!chg && cd <= 0); $('#drap i').style.height = cd / MANUAL.cd * 100 + '%'; $('#drap').hidden || ($('#drap small').textContent = cd > 0 ? Math.ceil(cd) + ' s' : chg ? 'Avbryt nu!' : '180 % slagskada');
   if (tab === 'strid' || wideQ.matches) document.querySelectorAll('[data-ab]').forEach(e => { const k = e.dataset.ab, c = Math.max(0, h.cd[k] || 0); e.querySelector('i').style.height = c / ABILITIES[k].cd * 100 + '%'; e.querySelector('b').textContent = c > .05 ? Math.ceil(c) : ''; e.classList.toggle('hot', stage.useK === k && stage.t - stage.useT < .35); });
@@ -1032,7 +1037,7 @@ document.addEventListener('click', e => {
   if (d.t) show(d.t); else if (d.tab) show(d.tab); else if (d.do) act(d.do); else if (d.sl) { if (!dragged || !e.detail) openTip(d.sl.split(':')); } else if (d.shop) { shopTab = d.shop; drawShop(); } else if (d.eq) G.equip(d.eq); else if (d.keep) { G.found = G.found.filter(x => x !== d.keep); redraw(); }
   else if (d.mv) { const [i, s] = d.mv.split(',').map(Number), p = [...G.g.prio]; [p[i], p[i + s]] = [p[i + s], p[i]]; G.setPrio(p); drawAbil(); } else if (d.tog) { const p = G.g.prio; G.setPrio(p.includes(d.tog) ? p.filter(x => x !== d.tog) : [...p, d.tog]); drawAbil(); }
   else if (d.go) { G.travel(d.go); redraw(true); show('strid'); } else if (d.sp) { G.g.opt.speed = +d.sp; document.querySelectorAll('[data-sp]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-  else if (b.id === 'call') { G.callBoss(); drawStrid(); $('#p-strid').scrollTop = 0; } else if (b.id === 'flee') { G.flee(); drawStrid(); } else if (b.id === 'cog') settings(); else if (b.id === 'rest') G.rest(); else if (b.id === 'pot') G.use('dryck'); else if (b.id === 'readq') questModal(G.quest(), '', 'Stäng'); else if (b.id === 'claim') { const q = G.claim(), n = G.quest(); if (n) questModal(n, `<p class="got">Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld.</p>`); else modal('Alla uppdrag klara', `<p>Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld. ${AREAS[G.g.area].namn} har inget mer att be dig om.</p>`, 'Fortsätt', 'parch'); } else if (b.id === 'mok') $('#dlg').close();
+  else if (b.id === 'call') { G.callBoss(); drawStrid(); $('#p-strid').scrollTop = 0; } else if (b.id === 'flee') { G.flee(); drawStrid(); } else if (b.id === 'cog') settings(); else if (b.id === 'deb') modal('Uppståndelsesjuka', `<p>Du föll i strid. I ${RULES.sickTime / 60} minuter har du ${RULES.sickPart * 100} % mindre liv, styrka och slagskada.</p><p class="mut">Tiden står stilla när spelet är stängt. Faller du igen börjar den om.</p>`, 'Stäng'); else if (b.id === 'rest') G.rest(); else if (b.id === 'pot') G.use('dryck'); else if (b.id === 'readq') questModal(G.quest(), '', 'Stäng'); else if (b.id === 'claim') { const q = G.claim(), n = G.quest(); if (n) questModal(n, `<p class="got">Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld.</p>`); else modal('Alla uppdrag klara', `<p>Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld. ${AREAS[G.g.area].namn} har inget mer att be dig om.</p>`, 'Fortsätt', 'parch'); } else if (b.id === 'mok') $('#dlg').close();
   else if (b.id === 'cpy') { const t = $('#sav'); t.select(); (navigator.clipboard?.writeText(t.value) || Promise.reject()).then(() => $('#smsg').textContent = 'Kopierad.', () => $('#smsg').textContent = 'Markerad. Kopiera den själv från rutan.'); }
   else if (b.id === 'imp') { try { const s = JSON.parse(atob($('#sav').value.trim())); if (s.v !== 1 || !Array.isArray(s.own)) throw 0; $('#dlg').close(); boot(s, 0); G.save(); } catch { $('#smsg').textContent = 'Texten gick inte att läsa. Klistra in hela sparfilen.'; } }
   else if (b.id === 'rst') { if (b.dataset.sure) { $('#dlg').close(); boot(null, 0); G.save(); show('strid'); } else { b.dataset.sure = 1; b.textContent = 'Säker? Allt försvinner. Tryck igen.'; } }
