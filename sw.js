@@ -1,5 +1,5 @@
 // Nätet först, så att nya versioner syns direkt. Cachen används offline.
-const PREFIX = 'krigaren-', CACHE = PREFIX + 'v1';
+const PREFIX = 'krigaren-', CACHE = PREFIX + 'v2';
 const FILES = ['./', 'manifest.webmanifest', 'vendor/three.min.js', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // Andra spel kan dela domän: rensa bara våra egna gamla cachar.
