@@ -6,6 +6,11 @@
 <title>Krigaren prototyp</title>
 <meta name="claude:search" content="Ett passivt rollspel i webbläsaren där en krigare slåss automatiskt på en skogsväg, i en gruvravin och i en borg. Spelaren gör uppdrag, går upp i nivå, väljer abilities och gear och utmanar bossar. Ljus, handmålad 3D-fantasy sedd bakom krigarens axel. Idle RPG, auto battler, på svenska.">
 <meta name="theme-color" content="#3a2616">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Krigaren">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya+SC:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +80,7 @@ dialog{background:var(--pan);color:var(--ink);border:3px solid #c08a34;border-ra
 <nav aria-label="Vyer"><button data-t="strid" aria-current="page">Strid</button><button data-t="karta">Karta</button><button data-t="gear">Gear<u hidden></u></button><button data-t="abil">Abilities<u hidden>Ny</u></button></nav>
 </div>
 <dialog id="dlg" aria-labelledby="mh"><h2 id="mh"></h2><div id="mb"></div><button id="mok">Fortsätt</button></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>if (!window.THREE) { document.getElementById('nogl').hidden = false; }</script>
 <script>
 // Stridsmotor + speldata för prototypen. Ren logik utan grafik.
@@ -853,5 +858,6 @@ const start = d => { const s = d && d.v === 1 ? d : Game.load(); boot(s, s ? Dat
 window.claude?.hot?.snapshot?.(() => G ? G.data() : {}); window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
 
 </script>
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
