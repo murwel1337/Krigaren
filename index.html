@@ -24,14 +24,14 @@ button{font:inherit;font-weight:700;color:var(--gold);background:linear-gradient
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(210px,50%) auto minmax(0,1fr) auto}@media(max-width:1079px){#app.low{grid-template-rows:auto minmax(190px,33%) auto minmax(0,1fr) auto}}
 #deb{position:absolute;left:60px;top:78px;display:flex;align-items:center;gap:5px;min-height:32px;padding:0 8px 0 3px;background:#1c120ae0;border:2px solid #d8301c;border-radius:6px;color:#e6c8ff}#deb svg{width:24px;height:24px}#deb b{font-size:15px;color:#fff}#stats.sick dd.s{color:#ff8a78}
-#acts{position:absolute;right:8px;bottom:8px;display:flex;gap:7px}.act{position:relative;overflow:hidden;width:60px;height:56px;padding:3px 0 2px;background:radial-gradient(#4a5f34,#1c2a12);border:2px solid #d8a848;border-radius:9px;box-shadow:0 2px 6px #0008,inset 0 0 0 1.5px #0007;color:#fff2cc;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between}#pot{background:radial-gradient(#a02c3c,#3c0a14)}.act svg{width:27px;height:27px;filter:drop-shadow(0 2px 1px #0008)}.act small{font-size:13px;color:#fff;white-space:nowrap}.act i{position:absolute;inset:auto 0 0;background:#000a}.act b{position:absolute;right:4px;top:3px;font-size:14px;text-shadow:0 1px 2px #000,0 0 3px #000}.act:disabled{filter:grayscale(.8) brightness(.75)}.act.on{border-color:#fff2a8;box-shadow:0 0 0 2px #ffd35a,0 0 14px #ffd35a}.act.need{animation:pu .7s infinite alternate}#stage.by{cursor:pointer}
+#acts{position:absolute;right:8px;bottom:8px;display:flex;gap:7px}.act{position:relative;overflow:hidden;width:60px;height:56px;padding:3px 0 2px;background:radial-gradient(#4a5f34,#1c2a12);border:2px solid #d8a848;border-radius:9px;box-shadow:0 2px 6px #0008,inset 0 0 0 1.5px #0007;color:#fff2cc;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between}#pot{background:radial-gradient(#a02c3c,#3c0a14)}#pull{background:radial-gradient(#b8641c,#4a1c06)}#pull svg{margin-right:20px}#adds{position:absolute;right:6px;top:92px;width:122px;display:grid;gap:4px}#adds button{position:relative;overflow:hidden;height:25px;min-height:0;padding:0 7px;border:1.5px solid #c08a34;border-radius:5px;background:#0c0704d8;color:#fff;font-size:14px;line-height:21px;text-align:left;white-space:nowrap}#adds i{position:absolute;inset:0;transform-origin:0 0;background:linear-gradient(#5cc83c,#1c7a0e)}#adds span{position:relative;text-shadow:0 1px 2px #000,0 0 3px #000}#adds .come{opacity:.6;border-style:dashed}#adds .rare{border-color:#cfe4ff}.low #adds{top:80px;gap:2px}.low #adds button{height:22px;line-height:18px}.act svg{width:27px;height:27px;filter:drop-shadow(0 2px 1px #0008)}.act small{font-size:13px;color:#fff;white-space:nowrap}.act i{position:absolute;inset:auto 0 0;background:#000a}.act b{position:absolute;right:4px;top:3px;font-size:14px;text-shadow:0 1px 2px #000,0 0 3px #000}.act:disabled{filter:grayscale(.8) brightness(.75)}.act.on{border-color:#fff2a8;box-shadow:0 0 0 2px #ffd35a,0 0 14px #ffd35a}.act.need{animation:pu .7s infinite alternate}#stage.by{cursor:pointer}
 header.top{display:flex;align-items:center;gap:10px;padding:2px 4px 2px 14px;background:linear-gradient(#5a3e24,#3a2616);border-bottom:2px solid #c08a34}#place{font-size:21px;flex:1;white-space:nowrap}
 .gold{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}.gold::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b8,#f0b83c 50%,#8a5a18);box-shadow:0 0 0 1px #5a3a10}#cog{background:none;border:0;padding:0;width:44px;min-height:42px;color:var(--mut)}#cog svg{width:24px;vertical-align:middle}
 #stage{position:relative;background:#9cc8d8;overflow:hidden}#stage canvas.f{position:absolute;inset:0;width:100%;height:100%;display:block}#stage.dead #cv{filter:grayscale(.9) brightness(.8)}#tx{pointer-events:none}
 .uf{position:absolute;top:7px;display:flex;align-items:center;width:47.5%;max-width:270px;pointer-events:none;transition:opacity .2s}.uf.h{left:6px}.uf.e{right:6px;flex-direction:row-reverse}.uf.off{opacity:0}
 .po{position:relative;flex:none;width:56px;height:56px;border-radius:50%;padding:3px;background:var(--frame);box-shadow:0 2px 5px #0008;z-index:1}.po canvas{width:100%;height:100%;border-radius:50%;display:block;background:#6a5a4a}.lv{position:absolute;bottom:-5px;left:-3px;min-width:23px;height:23px;padding:0 3px;border-radius:12px;background:#2a1a0e;box-shadow:0 0 0 2px #d8a848;color:var(--gold);font-weight:800;font-size:15px;line-height:23px;text-align:center}.uf.e .lv{left:auto;right:-3px}.lv.hard{color:#ff6a4c}.lv.easy{color:#a8a8a8}
 .ub{flex:1;margin-left:-9px;padding:2px 3px 3px 12px;background:#1c120ae0;border-radius:4px 7px 7px 4px;box-shadow:0 0 0 1.5px #c08a34}.uf.e .ub{margin:0 -9px 0 0;padding:2px 12px 3px 3px;border-radius:7px 4px 4px 7px}.ub .n{height:19px;font-weight:700;font-size:15px;line-height:19px;white-space:nowrap;overflow:hidden;color:var(--gold)}.uf.e .n{text-align:right}#fn{font:inherit;color:#ffdf5c}#fn.boss{color:#ff8a5c}#fn.rare{color:#cfe4ff}
-.meter{position:relative;height:16px;background:#0c0704;overflow:hidden;margin-top:2px;border-radius:2px}.meter i{position:absolute;inset:0;transform-origin:0 0;background:linear-gradient(#7cf04c,#2fae18 45%,#1c7a0e)}.meter b{position:absolute;inset:0;text-align:center;font-size:13px;line-height:16px;font-weight:700;text-shadow:0 1px 2px #000,0 0 2px #000}.meter.r i{background:linear-gradient(#ff6a4c,#cc2212 45%,#8a1208)}#bl{position:absolute;right:62px;top:100%;margin-top:-4px;text-shadow:0 1px 2px #000,0 0 3px #000;font-size:14px;line-height:18px;font-weight:700;color:#ff9a88}
+.meter{position:relative;height:16px;background:#0c0704;overflow:hidden;margin-top:2px;border-radius:2px}.meter i{position:absolute;inset:0;transform-origin:0 0;background:linear-gradient(#7cf04c,#2fae18 45%,#1c7a0e)}.meter b{position:absolute;inset:0;text-align:center;font-size:13px;line-height:16px;font-weight:700;text-shadow:0 1px 2px #000,0 0 2px #000}.meter.r i{background:linear-gradient(#ff6a4c,#cc2212 45%,#8a1208)}#bl{position:absolute;right:62px;top:100%;margin-top:-3px;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000;font-size:14px;line-height:18px;font-weight:700;color:#ff9a88}
 #chg{position:absolute;left:50%;top:88px;translate:-50% 0;width:216px;text-align:center;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000}#chg div{height:14px;background:#150a04;border-radius:3px;box-shadow:0 0 0 2px #c08a34;overflow:hidden;margin-top:3px}#chg i{display:block;height:100%;background:linear-gradient(#ffd85c,#e08a14)}
 #toast{position:absolute;left:50%;bottom:72px;translate:-50% 14px;opacity:0;background:#1c120ae8;box-shadow:0 0 0 1.5px #c08a34;padding:5px 15px;border-radius:7px;font-weight:800;font-size:17px;white-space:nowrap;transition:.25s;pointer-events:none}#toast.on{opacity:1;translate:-50% 0}#toast.quest{color:var(--gold)}
 #ding{position:absolute;inset:auto 0 22%;text-align:center;opacity:0;transform:scale(.7);transition:.35s cubic-bezier(.2,1.6,.4,1);pointer-events:none;text-shadow:0 2px 4px #000,0 0 14px #7a4a00}#ding.on{opacity:1;transform:none}#ding strong{display:block;font-size:46px}#ding span{font-weight:800;font-size:18px}
@@ -45,14 +45,15 @@ header.top{display:flex;align-items:center;gap:10px;padding:2px 4px 2px 14px;bac
 <div class="uf h"><div class="po"><canvas id="ph" width="112" height="112"></canvas><span class="lv" id="lvl">1</span></div><div class="ub"><div class="n" id="st"></div><div class="meter"><i id="hhp"></i><b id="hhpt"></b></div><div class="meter r"><i id="hrg"></i><b id="hrgt"></b></div></div></div>
 <div class="uf e" id="foe"><div class="po"><canvas id="pe" width="112" height="112"></canvas><span class="lv" id="fl"></span></div><div class="ub"><div class="n"><span id="fn"></span></div><div class="meter"><i id="ehp"></i><b id="ehpt"></b></div><span id="bl"></span></div></div>
 <button id="deb" aria-label="Uppståndelsesjuka" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 3c7 0 12 5 12 11 0 4-2 7-5 9v5h-4v-3h-2v3h-2v-3h-2v3H9v-5c-3-2-5-5-5-9C4 8 9 3 16 3zm-5 9a3 3 0 100 6 3 3 0 000-6zm10 0a3 3 0 100 6 3 3 0 000-6zm-5 6l-2 4h4z"/></svg><b></b></button>
-<div id="acts"><button id="rest" class="act" aria-label="Vila"></button><button id="pot" class="act" aria-label="Drick läkedryck"></button></div>
+<div id="adds"></div>
+<div id="acts"><button id="pull" class="act" aria-label="Pulla en fiende till"></button><button id="rest" class="act" aria-label="Vila"></button><button id="pot" class="act" aria-label="Drick läkedryck"></button></div>
 <div id="chg" hidden>Laddar ett tungt slag<div><i></i></div></div><div id="ding" role="status"></div><div id="toast" role="status"></div><div id="nogl" hidden>Spelet behöver 3D-stöd (WebGL) och internet första gången. Ladda om sidan, eller prova en annan webbläsare.</div></main>
 <div id="xpb"><i id="xp"></i><span id="xpt"></span></div>
 <style>
 #panels{overflow:hidden;position:relative;background:linear-gradient(#3a2616,#2b1c12 60px)}#nogl{position:absolute;inset:auto 16px 30%;background:#1c120a;padding:16px;border-radius:8px}.panel{position:absolute;inset:0;overflow-y:auto;padding:12px 14px 20px;display:none;overscroll-behavior:contain}.panel.on{display:block}
 #p-strid.on{display:flex;flex-direction:column;gap:9px}#fight{display:grid;gap:8px}#slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .ab{position:relative;background:#4a3524;height:78px;padding:6px 2px 3px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff2cc;border:2px solid #d8a848;border-radius:8px;box-shadow:inset 0 0 0 1.5px #0007,inset 0 9px 14px #fff2}.ab svg{width:34px;height:34px;filter:drop-shadow(0 2px 1px #0008)}.ab small{font-size:13px;line-height:1;min-height:20px;display:grid;place-items:center;color:#fff;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000}.ab i,#drap i{position:absolute;inset:auto 0 0;background:#000a;height:0}.ab b{position:absolute;inset:11px 0 auto;font-size:23px;color:#ffe04a;text-shadow:0 1px 3px #000,0 0 3px #000}.ab.hot{box-shadow:0 0 0 3px #fff2a8,inset 0 0 18px #ffe08a}.ab.no{filter:grayscale(.9) brightness(.7)}.ab.empty{justify-content:center;font-size:28px;color:var(--gold);background:#2a1b10;border-style:dashed}.ab.lock{background:#2a1b10;border-color:#6a4e2c;color:#7a6040;box-shadow:none}.ab.lock small{color:#a88c64}.ab.lock svg{width:26px;height:32px}
-.a-krosshugg{background:radial-gradient(#e8923c,#7a2c10)!important}.a-rivsar{background:radial-gradient(#e0402c,#5a0a10)!important}.a-stridsrop{background:radial-gradient(#f0bc3c,#80480c)!important}.a-skoldslag{background:radial-gradient(#6a9cd8,#1c386a)!important}.a-avrattning{background:radial-gradient(#9a5ac8,#34124e)!important}.a-blodfrossa{background:radial-gradient(#f05070,#6a0824)!important}.a-vedergallning{background:radial-gradient(#5cc0b0,#124e52)!important}.a-raseri{background:radial-gradient(#ff7a34,#861408)!important}
+.a-krosshugg{background:radial-gradient(#e8923c,#7a2c10)!important}.a-rivsar{background:radial-gradient(#e0402c,#5a0a10)!important}.a-stridsrop{background:radial-gradient(#f0bc3c,#80480c)!important}.a-skoldslag{background:radial-gradient(#6a9cd8,#1c386a)!important}.a-avrattning{background:radial-gradient(#9a5ac8,#34124e)!important}.a-blodfrossa{background:radial-gradient(#f05070,#6a0824)!important}.a-vedergallning{background:radial-gradient(#5cc0b0,#124e52)!important}.a-klyvning{background:radial-gradient(#f0d060,#7a5008)!important}.a-markslag{background:radial-gradient(#b08a5c,#46290e)!important}.a-virvelvind{background:radial-gradient(#8ac8e8,#1c4468)!important}.a-raseri{background:radial-gradient(#ff7a34,#861408)!important}
 #drap{position:relative;overflow:hidden;height:54px;padding:0;line-height:1.1;background:linear-gradient(#6a4c2e,#463019);user-select:none;-webkit-user-select:none}#drap span{position:relative;display:block;font-size:20px}#drap small{position:relative;display:block;font-size:13px;font-weight:700;color:#fff}#drap.ready{background:linear-gradient(#d8432a,#8a180c 55%,#6a0f06)}#drap.now{background:linear-gradient(#ffb03c,#c84a10);border-color:#fff2a8;animation:pu .4s infinite alternate}@keyframes pu{to{filter:brightness(1.35);transform:scale(1.03)}}
 #quest{display:flex;align-items:center;gap:9px;background:linear-gradient(100deg,#f4e4b8,#dcc288);color:var(--pink);border-radius:6px;box-shadow:0 0 0 2px #8a6230,inset 0 0 14px #a0783a66;padding:6px 7px 6px 10px}#quest div{flex:1;line-height:1.2}#quest strong{display:block;font-family:"Alegreya SC",serif;font-size:18px}#quest .mk{font:800 32px/1 "Alegreya SC",serif;color:#f0a800;-webkit-text-stroke:1.2px #6a3c00;width:16px;text-align:center}#quest.done{box-shadow:0 0 0 2px #ffd35a,0 0 14px #ffd35a88}
 #boss{display:flex;align-items:center;gap:12px}#boss>div{flex:1}#boss strong{margin-right:8px;font-size:17px}#boss span{color:var(--mut)}#boss strong{color:var(--gold)}#boss .bar{margin-top:5px}
@@ -99,11 +100,12 @@ dialog{background:var(--pan);color:var(--ink);border:3px solid #c08a34;border-ra
 // Körs i Node (balanstest) och kan klistras in i index.html.
 const RULES = {
   maxLevel: 10, slots: 4, rageMax: 100, critMult: 2,
-  walkTime: 2, restPerSec: 0.05, foodMult: 2.5, deathPause: 20, wakeHp: 0.5, sickTime: 300, sickPart: 0.25,
+  walkTime: 4.5, restPerSec: 0.05, foodMult: 2.5, deathPause: 20, wakeHp: 0.5, sickTime: 300, sickPart: 0.25,
   potionHeal: 0.4, potionCd: 60, junkChance: 0.35, bagBase: 16,
   bleedMax: 5, bleedDur: 10, bleedTick: 2, blockBase: 0.25,
   bossKills: 25, rareChance: 0.03,
   chargeEvery: 14, chargeTime: 3, chargeMult: 3,
+  maxFoes: 5, pullCd: 1.5, runIn: 1.6, pullExtra: 0.12, addChance: 0.08, // flera fiender: tak, tid mellan rop, hur fort de kommer, risk för ovälkomna
   xpFor: l => Math.round(280 * Math.pow(l, 2)),
   xpFactor: (hero, mob) => Math.max(0.1, 1 - 0.2 * Math.max(0, hero - mob - 2)), // svagare fiender ger mindre XP
   base: l => ({ str: 10 + 2 * l, sta: 10 + 2 * l, krit: 5, hast: 0, rust: 0 }),
@@ -111,10 +113,13 @@ const RULES = {
 
 const ABILITIES = {
   krosshugg:  { namn: 'Krosshugg',   niva: 2, rage: 15, cd: 6 },
+  klyvning:   { namn: 'Klyvning',    niva: 3, rage: 15, cd: 5, aoe: true },
   rivsar:     { namn: 'Rivsår',      niva: 4, rage: 10, cd: 3 },
   stridsrop:  { namn: 'Stridsrop',   niva: 7, rage: 0,  cd: 30 },
   skoldslag:  { namn: 'Sköldslag',   niva: 5, rage: 15, cd: 5, skold: true },
+  markslag:   { namn: 'Markslag',    niva: 5, rage: 15, cd: 10, aoe: true },
   avrattning: { namn: 'Avrättning',  niva: 6, rage: 30, cd: 4 },
+  virvelvind: { namn: 'Virvelvind',  niva: 7, rage: 25, cd: 8, aoe: true },
   blodfrossa: { namn: 'Blodfrossa',  niva: 8, rage: 20, cd: 10 },
   vedergallning: { namn: 'Vedergällning', niva: 9, rage: 20, cd: 14, skold: true },
   raseri:     { namn: 'Raseri',      niva: 10, rage: 0,  cd: 40 },
@@ -239,48 +244,58 @@ function stats(level, gear) {
 const armor = (a, lvl) => a / (a + 60 + 25 * lvl);
 
 // En strid som stegas 0,1 s i taget. h = { hp, rage, cd } följer med mellan strider.
-// f.s (stats) och f.prio (abilities i ordning) får bytas mitt i striden.
-// Varje steg fyller f.ev med händelser som grafiken läser. Grafiken påverkar aldrig utfallet.
+// f.foes är alla som är med, upp till fem. f.cur är den krigaren slår på. En fiende som ropats in springer fram och räknas först när f.t når dess at.
+// f.s (stats), f.prio (abilities i ordning) och f.level får bytas mitt i striden.
+// Varje steg fyller f.ev med händelser som grafiken läser, med u = fiendens id. Grafiken påverkar aldrig utfallet.
 function createFight(level, s0, prio0, mob, h, opt = {}) {
-  const R = opt.rnd || Math.random, dt = 0.1;
+  const R = opt.rnd || Math.random, dt = 0.1; let ids = opt.id || 1;
   const f = {
-    s: s0, prio: prio0, mob, h, boss: !!opt.boss, ev: [], src: {}, over: null,
-    t: 0, ehp: mob.hp, pNext: 0.5, pLast: -9, eNext: mob.int, eLast: -9,
-    bleed: 0, bleedEnd: 0, bleedNext: 0, ropEnd: 0, rasEnd: 0, vedEnd: 0, weakEnd: 0, gcd: 0,
-    chargeAt: RULES.chargeEvery, charging: 0,
+    s: s0, prio: prio0, level, h, boss: !!opt.boss, ev: [], src: {}, over: null, foes: [], cur: null, kills: 0,
+    t: 0, pNext: 0.5, pLast: -9, ropEnd: 0, rasEnd: 0, vedEnd: 0, gcd: 0, last: 0,
+    get mob() { return (f.cur || f.foes[0] || f.dead).mob; }, get ehp() { return (f.cur || f.foes[0] || f.dead).ehp; }, get bleed() { return f.cur ? f.cur.bleed : 0; }, get charging() { const b = f.foes.find(e => e.charging); return b ? b.charging : 0; },
   };
-  const emit = (type, o) => f.ev.push({ type, ...o });
-  const hitE = (d, k, o = {}) => {
-    const crit = !o.nocrit && R() * 100 < f.s.krit;
+  const emit = (type, o) => f.ev.push({ type, ...o }), here = e => e.ehp > 0 && f.t >= e.at, near = () => f.foes.filter(here);
+  f.join = (m, o = {}) => { const at = f.t + (o.wait ?? RULES.runIn), e = { id: ids++, mob: m, ehp: m.hp, eNext: at + m.int * (o.wait === 0 ? 1 : .6), eLast: -9, bleed: 0, bleedEnd: 0, bleedNext: 0, weakEnd: 0, slowEnd: 0, charging: 0, chargeAt: f.t + RULES.chargeEvery, boss: !!o.boss, rare: !!o.rare, at }; f.foes.push(e); f.last = f.t; if (!f.cur) f.cur = e; return e; };
+  f.aim = id => { const e = f.foes.find(x => x.id === id && here(x)); if (e) f.cur = e; };
+  f.join(mob, { wait: 0, boss: opt.boss, rare: opt.rare });
+  const hitE = (e, d, k, o = {}) => {
+    if (e.ehp <= 0) return false; const crit = !o.nocrit && R() * 100 < f.s.krit;
     d *= (crit ? RULES.critMult : 1) * (f.t < f.ropEnd ? 1.15 : 1);
-    if (!o.noarm) d *= 1 - armor(mob.rust * (o.pen || 1), level);
-    f.ehp -= d; f.src[k] = (f.src[k] || 0) + d; emit('hit', { k, d, crit }); return crit;
+    if (!o.noarm) d *= 1 - armor(e.mob.rust * (o.pen || 1), f.level);
+    e.ehp -= d; f.src[k] = (f.src[k] || 0) + d; emit('hit', { k, d, crit, u: e.id, more: o.more }); return crit;
   };
+  // plockar bort de fallna och vänder krigaren mot nästa
+  const reap = () => { for (const e of f.foes) if (e.ehp <= 0) { f.dead = e; f.kills++; f.last = f.t; emit('kill', { u: e.id, foe: e }); } f.foes = f.foes.filter(e => e.ehp > 0); if (!f.cur || !here(f.cur)) f.cur = near()[0] || f.foes[0] || null; };
   const heal = x => { const b = h.hp; h.hp = Math.min(f.s.hp, h.hp + x); if (h.hp - b >= 1) emit('heal', { d: h.hp - b }); };
-  const addBleed = () => { if (!f.bleed) f.bleedNext = f.t + RULES.bleedTick; f.bleed = Math.min(RULES.bleedMax, f.bleed + 1); f.bleedEnd = f.t + RULES.bleedDur; };
-  const bleedDmg = () => (3 + f.s.str * 0.3) * mob.blod * rankOf('rivsar', level)[1];
+  const addBleed = e => { if (!e.bleed) e.bleedNext = f.t + RULES.bleedTick; e.bleed = Math.min(RULES.bleedMax, e.bleed + 1); e.bleedEnd = f.t + RULES.bleedDur; };
+  const bleedDmg = e => (3 + f.s.str * 0.3) * e.mob.blod * rankOf('rivsar', f.level)[1];
   const rage = x => { h.rage = Math.min(RULES.rageMax, h.rage + x); };
+  // en aoe-ability används bara när minst två fiender är framme
+  const sweep = (L, d, k, o) => { if (near().length < 2) return false; L().forEach((e, i) => hitE(e, d, k, { ...o, more: i > 0 })); return true; };
   const use = {
-    krosshugg: () => { const r = rankOf('krosshugg', level); hitE(f.s.swing * r[1], 'Krosshugg', { pen: r[2] }); return true; },
-    rivsar: () => { hitE(f.s.swing * .3, 'Rivsår'); addBleed(); return true; },
+    krosshugg: e => { const r = rankOf('krosshugg', f.level); hitE(e, f.s.swing * r[1], 'Krosshugg', { pen: r[2] }); return true; },
+    klyvning: e => sweep(() => [e, ...near().filter(x => x !== e)].slice(0, 3), f.s.swing * .95, 'Klyvning'),
+    rivsar: e => { hitE(e, f.s.swing * .3, 'Rivsår'); addBleed(e); return true; },
+    markslag: () => sweep(() => { const L = near(); for (const x of L) x.slowEnd = f.t + 8; return L; }, f.s.swing * .5 + f.s.str * .3, 'Markslag', { pen: .5 }),
+    virvelvind: () => sweep(near, f.s.swing * 1.1, 'Virvelvind'),
     stridsrop: () => { f.ropEnd = f.t + 12; rage(25); return true; },
-    skoldslag: () => { hitE((f.s.block * 2 + f.s.rust * .13 + f.s.str * .5) * rankOf('skoldslag', level)[1], 'Sköldslag', { pen: .5 }); f.weakEnd = f.t + 4; return true; },
-    avrattning: () => { if (f.ehp > mob.hp * (f.s.unik.has('fjader') ? .4 : .3)) return false; const r = rankOf('avrattning', level); hitE(f.s.swing * r[1], 'Avrättning', { pen: r[2] }); return true; },
-    blodfrossa: () => { if (f.bleed < 4) return false; hitE(bleedDmg() * 3 * f.bleed, 'Blodfrossa', { noarm: 1 }); heal(f.s.hp * .02 * f.bleed); f.bleed = 0; return true; },
+    skoldslag: e => { hitE(e, (f.s.block * 2 + f.s.rust * .13 + f.s.str * .5) * rankOf('skoldslag', f.level)[1], 'Sköldslag', { pen: .5 }); e.weakEnd = f.t + 4; return true; },
+    avrattning: e => { if (e.ehp > e.mob.hp * (f.s.unik.has('fjader') ? .4 : .3)) return false; const r = rankOf('avrattning', f.level); hitE(e, f.s.swing * r[1], 'Avrättning', { pen: r[2] }); return true; },
+    blodfrossa: e => { if (e.bleed < 4) return false; hitE(e, bleedDmg(e) * 3 * e.bleed, 'Blodfrossa', { noarm: 1 }); heal(f.s.hp * .02 * e.bleed); e.bleed = 0; return true; },
     vedergallning: () => { f.vedEnd = f.t + 7; return true; },
     raseri: () => { f.rasEnd = f.t + 10; return true; },
   };
-  const take = (d, nob) => {
-    d *= (1 - armor(f.s.rust, mob.niva)) * (f.t < f.weakEnd ? .8 : 1) * (f.t < f.rasEnd ? 1.1 : 1);
+  const take = (e, d, nob) => {
+    d *= (1 - armor(f.s.rust, e.mob.niva)) * (f.t < e.weakEnd ? .8 : 1) * (f.t < f.rasEnd ? 1.1 : 1);
     let block = false;
     if (!nob && f.s.block && R() < RULES.blockBase + (f.t < f.vedEnd ? .5 : 0)) {
       block = true;
       d = Math.max(d * .2, d - f.s.block);
       if (f.s.unik.has('kung')) heal(f.s.hp * .015);
-      if (f.prio.includes('vedergallning') && level >= ABILITIES.vedergallning.niva) hitE((f.s.block + f.s.str * .3) * (f.t < f.vedEnd ? 1.8 : .9), 'Vedergällning', { noarm: 1 });
+      if (f.prio.includes('vedergallning') && f.level >= ABILITIES.vedergallning.niva) hitE(e, (f.s.block + f.s.str * .3) * (f.t < f.vedEnd ? 1.8 : .9), 'Vedergällning', { noarm: 1 });
     }
-    h.hp -= d; rage(1.5 * mob.int); emit('hurt', { d, block, big: !!nob });
-    if (f.s.unik.has('malm')) hitE(f.s.rust * .05, 'Malmhjärta', { noarm: 1, nocrit: 1 });
+    h.hp -= d; rage(1.5 * e.mob.int); emit('hurt', { d, block, big: !!nob, u: e.id });
+    if (f.s.unik.has('malm')) hitE(e, f.s.rust * .05, 'Malmhjärta', { noarm: 1, nocrit: 1 });
   };
   // press: spelaren trycker på Dråpslag i det här steget
   f.step = press => {
@@ -288,28 +303,34 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     f.t += dt; const t = f.t;
     for (const k in h.cd) h.cd[k] -= dt;
     f.gcd -= dt;
-    if (f.bleed && t >= f.bleedNext) { hitE(bleedDmg() * f.bleed, 'Blödning', { noarm: 1, nocrit: !f.s.unik.has('horn') }); f.bleedNext += RULES.bleedTick; }
-    if (f.bleed && t > f.bleedEnd) f.bleed = 0;
-    if (t >= f.pNext) {
+    for (const e of f.foes) { if (e.bleed && t >= e.bleedNext) { hitE(e, bleedDmg(e) * e.bleed, 'Blödning', { noarm: 1, nocrit: !f.s.unik.has('horn') }); e.bleedNext += RULES.bleedTick; } if (e.bleed && t > e.bleedEnd) e.bleed = 0; }
+    reap();
+    if (f.cur && here(f.cur) && t >= f.pNext) {
       f.pLast = t;
-      const c = hitE(f.s.swing, 'Autoattack'); rage(4.2 * f.s.int * (c ? 1.3 : 1));
-      if (f.prio.includes('rivsar') && level >= ABILITIES.rivsar.niva && R() < .3) addBleed();
-      f.pNext = t + f.s.int / (1 + f.s.hast / 100 + (t < f.rasEnd ? .35 : 0));
+      const e = f.cur, c = hitE(e, f.s.swing, 'Autoattack'); rage(4.2 * f.s.int * (c ? 1.3 : 1));
+      if (f.prio.includes('rivsar') && f.level >= ABILITIES.rivsar.niva && R() < .3) addBleed(e);
+      f.pNext = t + f.s.int / (1 + f.s.hast / 100 + (t < f.rasEnd ? .35 : 0)); reap();
     }
-    if (f.gcd <= 0) for (const k of f.prio) {
+    if (f.gcd <= 0 && f.cur && here(f.cur)) for (const k of f.prio) {
       const a = ABILITIES[k];
-      if (!a || a.niva > level || (a.skold && !f.s.block) || h.cd[k] > 0 || h.rage < a.rage) continue;
+      if (!a || a.niva > f.level || (a.skold && !f.s.block) || h.cd[k] > 0 || h.rage < a.rage) continue;
       const at = f.ev.length;
-      if (use[k]()) { f.ev.splice(at, 0, { type: 'use', k }); h.rage -= a.rage; h.cd[k] = a.cd; f.gcd = 1; break; }
+      if (use[k](f.cur)) { f.ev.splice(at, 0, { type: 'use', k, u: f.cur.id }); h.rage -= a.rage; h.cd[k] = a.cd; f.gcd = 1; break; }
     }
-    if (press && level >= MANUAL.niva && !(h.cd.manual > 0)) {
-      emit('use', { k: 'manual' }); hitE(f.s.swing * 1.8, 'Dråpslag'); h.cd.manual = MANUAL.cd;
-      if (f.charging) { f.charging = 0; f.eNext = Math.max(f.eNext, t + mob.int * .6); emit('interrupt', {}); }
+    reap();
+    if (press && f.cur && here(f.cur) && f.level >= MANUAL.niva && !(h.cd.manual > 0)) {
+      const e = f.cur; emit('use', { k: 'manual', u: e.id }); hitE(e, f.s.swing * 1.8, 'Dråpslag'); h.cd.manual = MANUAL.cd;
+      if (e.charging) { e.charging = 0; e.eNext = Math.max(e.eNext, t + e.mob.int * .6); emit('interrupt', { u: e.id }); }
+      reap();
     }
-    if (f.boss && !f.charging && t >= f.chargeAt) { f.charging = t + RULES.chargeTime; f.chargeAt = t + RULES.chargeEvery; emit('charge', {}); }
-    if (f.charging && t >= f.charging) { f.eLast = t; take(mob.dmg * RULES.chargeMult, true); f.charging = 0; f.eNext = t + mob.int; }
-    if (!f.charging && t >= f.eNext) { f.eLast = t; take(mob.dmg * (.85 + R() * .3)); f.eNext = t + mob.int; }
-    if (f.ehp <= 0) f.over = 'win'; else if (h.hp <= 0) f.over = 'loss'; else if (t > 600) f.over = 'loss';
+    for (const e of f.foes) {
+      if (!here(e)) continue; const int = e.mob.int * (t < e.slowEnd ? 1.35 : 1);
+      if (e.boss && !e.charging && t >= e.chargeAt) { e.charging = t + RULES.chargeTime; e.chargeAt = t + RULES.chargeEvery; emit('charge', { u: e.id }); }
+      if (e.charging && t >= e.charging) { e.eLast = t; take(e, e.mob.dmg * RULES.chargeMult, true); e.charging = 0; e.eNext = t + int; }
+      if (!e.charging && t >= e.eNext) { e.eLast = t; take(e, e.mob.dmg * (.85 + R() * .3)); e.eNext = t + int; }
+    }
+    reap();
+    if (h.hp <= 0) f.over = 'loss'; else if (!f.foes.length) f.over = 'win'; else if (t - f.last > 600) f.over = 'loss';
     return f.over;
   };
   return f;
@@ -644,12 +665,12 @@ class Trail {
 }
 class Stage {
   constructor(cv, ov) {
-    this.cv = cv; this.ov = ov; this.c = ov.getContext('2d'); this.r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); this.r.autoClear = true; this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap; this.sc = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(46, 1, .1, 160); this.t = 0; this.scroll = 0; this.num = []; this.q = []; this.fx = []; this.shake = this.freeze = 0; this.useT = -9; this.h = this.act(); this.e = this.act(); this.pool = {}; this.areas = {}; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; this.camP = new V3(.5, 2.2, 3.4); this.camL = new V3(0, 1, -2);
+    this.cv = cv; this.ov = ov; this.c = ov.getContext('2d'); this.r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); this.r.autoClear = true; this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap; this.sc = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(46, 1, .1, 160); this.t = 0; this.scroll = 0; this.num = []; this.q = []; this.fx = []; this.shake = this.freeze = 0; this.useT = -9; this.h = this.act(); this.e = this.act(); this.pool = {}; this.areas = {}; this.us = new Map(); this.cos = []; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; this.camP = new V3(.5, 2.2, 3.4); this.camL = new V3(0, 1, -2);
     this.hemi = new THREE.HemisphereLight(); this.sun = new THREE.DirectionalLight(); { const s = this.sun, c = s.shadow.camera; s.castShadow = true; s.shadow.mapSize.set(1024, 1024); s.shadow.bias = -.002; s.shadow.normalBias = .02; s.shadow.radius = 2; c.left = -6; c.right = 6; c.top = 7; c.bottom = -6; c.near = 1; c.far = 40; s.target.position.set(.4, 0, -2.5); this.sc.add(s.target); } this.glow = new THREE.PointLight('#ff8a3c', 0, 7, 1.6); this.sc.add(this.glow); this.rim = new THREE.DirectionalLight('#fff4e0', .28); this.rim.position.set(2, 4, -8); this.sc.add(this.hemi, this.sun, this.rim); this.sky = new THREE.Mesh(new THREE.SphereGeometry(120, 24, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false })); this.sky.rotation.y = 1.2; this.sc.add(this.sky);
-    const sh = () => { const m = new THREE.Mesh(quad(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex('halo'), color: '#000000', transparent: true, opacity: .4, depthWrite: false, fog: false })); this.sc.add(m); return m; }; this.shH = sh(); this.shE = sh(); this.ringE = new THREE.Mesh(new THREE.RingGeometry(.94, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ff4a30', transparent: true, opacity: .6, depthWrite: false, fog: false })); this.sc.add(this.ringE);
-    this.bits = Array.from({ length: 70 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('halo'), transparent: true, depthWrite: false, fog: false })); s.visible = false; this.sc.add(s); return s; }); this.bi = 0; this.slashes = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(quad(2, .5), new THREE.MeshBasicMaterial({ map: tex('slash'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, side: THREE.DoubleSide, fog: false })); m.visible = false; m.renderOrder = 5; this.sc.add(m); return m; });
+    const sh = () => { const m = new THREE.Mesh(quad(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex('halo'), color: '#000000', transparent: true, opacity: .4, depthWrite: false, fog: false })); this.sc.add(m); return m; }; this.shH = sh(); this.shE = Array.from({ length: 5 }, sh); this.ringE = new THREE.Mesh(new THREE.RingGeometry(.94, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ff4a30', transparent: true, opacity: .6, depthWrite: false, fog: false })); this.sc.add(this.ringE);
+    this.bits = Array.from({ length: 140 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('halo'), transparent: true, depthWrite: false, fog: false })); s.visible = false; this.sc.add(s); return s; }); this.bi = 0; this.slashes = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(quad(2, .5), new THREE.MeshBasicMaterial({ map: tex('slash'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, side: THREE.DoubleSide, fog: false })); m.visible = false; m.renderOrder = 5; this.sc.add(m); return m; });
     this.motes = Array.from({ length: 22 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('halo'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false })); s.p = [Math.random(), Math.random(), Math.random(), Math.random() * TAU]; this.sc.add(s); return s; });
-    this.trH = new Trail(this.sc); this.trE = new Trail(this.sc); this.fire = new Fig(); { const F = this.fire, r = F.root; for (let i = 0; i < 5; i++) F.a(r, 'wood', '#7a5030', loft([[Math.cos(i * 1.26) * .3, .03, Math.sin(i * 1.26) * .3, .05, .05], [0, .22, 0, .04, .04]], 6)); for (let i = 0; i < 8; i++) F.a(r, 'rock', '#a8a094', stone(.1, i), Math.cos(i * .785) * .38, .04, Math.sin(i * .785) * .38); this.fl = Array.from({ length: 13 }, (_, i) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('flame'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false })); r.add(m); m.o = i / 13; return m; }); F.halo(r, '#ff9a4c', 1.05, 0, .55, .1, .4); this.bed = new THREE.Mesh(quad(3.4, 3.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex('halo'), color: '#ff8a34', blending: THREE.AdditiveBlending, transparent: true, opacity: .4, depthWrite: false, fog: false })); this.bed.position.y = .025; r.add(this.bed); F.g.position.set(-.05, 0, -1.05); F.g.visible = false; this.sc.add(F.g); }
+    this.trH = new Trail(this.sc); this.trE = Array.from({ length: 5 }, () => new Trail(this.sc)); this.shock = new THREE.Mesh(new THREE.RingGeometry(.72, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd890', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); this.shock.visible = false; this.sc.add(this.shock); this.fire = new Fig(); { const F = this.fire, r = F.root; for (let i = 0; i < 5; i++) F.a(r, 'wood', '#7a5030', loft([[Math.cos(i * 1.26) * .3, .03, Math.sin(i * 1.26) * .3, .05, .05], [0, .22, 0, .04, .04]], 6)); for (let i = 0; i < 8; i++) F.a(r, 'rock', '#a8a094', stone(.1, i), Math.cos(i * .785) * .38, .04, Math.sin(i * .785) * .38); this.fl = Array.from({ length: 13 }, (_, i) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('flame'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false })); r.add(m); m.o = i / 13; return m; }); F.halo(r, '#ff9a4c', 1.05, 0, .55, .1, .4); this.bed = new THREE.Mesh(quad(3.4, 3.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex('halo'), color: '#ff8a34', blending: THREE.AdditiveBlending, transparent: true, opacity: .4, depthWrite: false, fog: false })); this.bed.position.y = .025; r.add(this.bed); F.g.position.set(-.05, 0, -1.05); F.g.visible = false; this.sc.add(F.g); }
     this.loot = Array.from({ length: 5 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('spark'), color: '#ffe48a', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); s.visible = false; this.sc.add(s); return s; });
   }
   act() { return { w: 0, s: 0, hurt: 0, flash: 0, walk: 0, rest: 0, block: 0, bash: 0 }; }
@@ -662,40 +683,58 @@ class Stage {
     if (!on) { if (this.shop) this.shop.g.visible = this.shop.gubbe.g.visible = false; return; } if (!this.shop) { this.shop = makeShop(); this.sc.add(this.shop.g, this.shop.gubbe.g); } const S = this.shop, t = this.t; S.g.visible = S.gubbe.g.visible = true; S.g.position.set(1.25, 0, -3.3); S.g.rotation.y = -.3;
     S.npc.pose({ ...this.act(), t: t * .9 }); S.npc.g.rotation.y = -.12 + Math.sin(t * .5) * .1; const u = (t * .045) % 1, k = u < .5 ? u * 2 : 2 - u * 2; S.gubbe.g.position.set(-1.9 + Math.sin(k * 5) * .3, 0, -5.5 - k * 14); S.gubbe.g.rotation.y = u < .5 ? Math.PI : 0; S.gubbe.pose({ ...this.act(), t: t * .72, walk: 1 });
   }
-  newFoe() { this.fresh = true; }
+  // En fiende på scenen: figur F, rörelse E, plats P. Platserna ligger i en halvcirkel framför krigaren.
+  unit(e) { const used = [...this.us.values()].map(u => u.slot); let k = 0; while (used.includes(k) && k < 4) k++; const F = this.take(e.mob.namn), U = { id: e.id, F, E: this.act(), P: new V3(), slot: k, ph: k * 1.7 + 3 }; this.spot(U); F.g.position.set(U.P.x, 0, U.P.z - 30); this.us.set(e.id, U); return U; }
+  spot(U) { const [x, z] = [[0, 0], [1.4, .1], [-1.4, -1.15], [1.75, -1.9], [.1, -2.35]][U.slot]; U.P.set((this.W / this.H > 1.3 ? .55 : .47) + x, 0, -2.05 + z - Math.max(0, U.F.h - 1.5) * .62); }
+  clear() { for (const U of this.us.values()) this.give(U.F); this.us.clear(); for (const c of this.cos) this.give(c.F); this.cos = []; this.foe = null; }
   hero(gear) { const k = JSON.stringify(Object.values(gear).map(i => i.id)); if (k === this.hk) return; this.hk = k; if (this.hf) { this.sc.remove(this.hf.g); this.hf.free(); } this.hf = human(heroLook(gear)); this.sc.add(this.hf.g); this.onHero?.(); }
-  bit(x, y, z, vx, vy, vz, col, s, life, add, op = 1) { const b = this.bits[this.bi++ % 70]; b.visible = true; b.op = op; b.position.set(x, y, z); b.v = [vx, vy, vz]; b.l = b.L = life; b.s = s; b.material.color.set(col); b.material.blending = add ? THREE.AdditiveBlending : THREE.NormalBlending; b.material.depthTest = !add; b.material.needsUpdate = true; }
-  burst(n, col, y, s = .13, sp = 2.4, add) { const p = this.eP; for (let i = 0; i < n; i++) { const a = Math.random() * TAU; this.bit(p.x + (Math.random() - .5) * .3, y + (Math.random() - .5) * .4, p.z + .55, Math.cos(a) * sp * Math.random(), 1 + Math.random() * sp, Math.random() * sp * .7, col, s * (.6 + Math.random() * .8), .35 + Math.random() * .3, add); } }
-  slash(col, big, rot) { const m = this.slashes[this.si = ((this.si || 0) + 1) % 3], p = this.eP; m.visible = true; m.l = m.L = .22; m.material.color.set(col); m.position.set(p.x - .1, (this.foe?.h || 1.5) * .52, p.z + .9); m.rotation.set(0, 0, rot); m.b = big; }
+  bit(x, y, z, vx, vy, vz, col, s, life, add, op = 1) { const b = this.bits[this.bi++ % 140]; b.visible = true; b.op = op; b.position.set(x, y, z); b.v = [vx, vy, vz]; b.l = b.L = life; b.s = s; b.material.color.set(col); b.material.blending = add ? THREE.AdditiveBlending : THREE.NormalBlending; b.material.depthTest = !add; b.material.needsUpdate = true; }
+  burst(n, col, y, s = .13, sp = 2.4, add, U) { const p = U ? U.P : this.eP; for (let i = 0; i < n; i++) { const a = Math.random() * TAU; this.bit(p.x + (Math.random() - .5) * .3, y + (Math.random() - .5) * .4, p.z + .55, Math.cos(a) * sp * Math.random(), 1 + Math.random() * sp, Math.random() * sp * .7, col, s * (.6 + Math.random() * .8), .35 + Math.random() * .3, add); } }
+  slash(col, big, rot, U) { const m = this.slashes[this.si = ((this.si || 0) + 1) % 8], p = U ? U.P : this.eP; m.visible = true; m.l = m.L = .22; m.material.color.set(col); m.position.set(p.x - .1, ((U ? U.F : this.foe)?.h || 1.5) * .52, p.z + .9); m.rotation.set(0, 0, rot); m.b = big; }
   ring(col, side) { this.fx.push({ col, side, t: 0 }); const p = side === 'h' ? this.hP : this.eP; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; this.bit(p.x + Math.cos(a) * .55, .1, p.z + Math.sin(a) * .55, 0, 1.6 + Math.random() * 1.6, 0, col, .22, .75, true); } }
   event(ev, m) {
-    const later = (d, f) => this.q.push({ at: this.t + d, f }), F = this.foe, y = (F?.h || 1.5) * .55;
-    if (ev.type === 'use') { const k = ev.k; this.useT = this.t; this.useK = k; if (['krosshugg', 'avrattning', 'manual', 'rivsar', 'blodfrossa'].includes(k)) this.h.over = { t: this.t, d: .15 }; if (k === 'skoldslag') this.h.bashT = this.t; if (k === 'stridsrop') { this.ring('#ffb84c', 'h'); this.shake = 4; } if (k === 'raseri') this.ring('#ff3a20', 'h'); if (k === 'vedergallning') this.ring('#9fd8ff', 'h'); }
-    if (ev.type === 'hit') { const dot = ev.k === 'Blödning' || ev.k === 'Malmhjärta', auto = ev.k === 'Autoattack', veng = ev.k === 'Vedergällning', ab = !dot && !auto && !veng, big = ev.crit || ['Krosshugg', 'Avrättning', 'Dråpslag', 'Blodfrossa'].includes(ev.k);
-      later(ab ? .15 : 0, () => { const n = Math.max(1, Math.round(ev.d)); this.num.push({ side: 'e', x: (this.nx = -(this.nx || 1)) * (.62 + Math.random() * .2) * (F?.h > 2.2 ? 1.5 : 1), y: (F?.h || 1.5) * (dot ? .4 : ab ? .8 : .62), t: 0, txt: ab ? `${n}` : String(n), sub: ab ? ev.k : '', col: dot ? '#ff6a5a' : ab || veng ? '#ffe04a' : '#ffffff', big: (ev.crit ? 1.6 : ab ? 1.2 : dot ? .8 : 1), crit: ev.crit });
-        if (dot) { this.burst(3, ev.k === 'Blödning' ? '#c81e1e' : '#ff9a4c', y, .1, 1); return; } this.e.hurt = Math.max(this.e.hurt, big ? 1.25 : .9); this.e.flash = big ? .9 : .55; if (auto) this.slash('#fff2d0', .75, -.9 + Math.random() * .5); this.burst(big ? 12 : 6, F?.stone ? '#d8b48c' : '#c82a22', y); this.burst(big ? 5 : 2, '#fff0b0', y, .28, 1.2, true);
-        const C2 = { Krosshugg: ['#ffd070', 1.25, -.9], 'Rivsår': ['#ff5a48', .85, .5], 'Avrättning': ['#ff8a4c', 1.6, -1.3], 'Dråpslag': ['#fff0b0', 1.7, -.6], Blodfrossa: ['#ff2c2c', 1.3, .2], 'Sköldslag': null }[ev.k]; if (C2) { this.slash(...C2); if (ev.k === 'Rivsår') this.slash(C2[0], .7, .15); } if (big) { this.shake = Math.max(this.shake, ev.crit ? 7 : 4.5); this.freeze = .05; } }); }
+    const later = (d, f) => this.q.push({ at: this.t + d, f }), U = this.us.get(ev.u), F = U?.F || this.foe, X = U?.E || this.act(), y = (F?.h || 1.5) * .55;
+    if (ev.type === 'use') { const k = ev.k; this.useT = this.t; this.useK = k; if (k === 'virvelvind') { this.h.spinT = this.t; this.shake = Math.max(this.shake, 3); } if (k === 'markslag') { later(.15, () => { this.shockT = this.t; this.shake = 9; for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; this.bit(this.hP.x + Math.cos(a) * .7, .08, this.hP.z + Math.sin(a) * .7, Math.cos(a) * 3, 1.1 + Math.random(), Math.sin(a) * 3, '#c8a878', .3, .6, false, .6); } }); }
+      if (['krosshugg', 'avrattning', 'manual', 'rivsar', 'blodfrossa', 'klyvning', 'markslag'].includes(k)) this.h.over = { t: this.t, d: .15 }; if (k === 'skoldslag') this.h.bashT = this.t; if (k === 'stridsrop') { this.ring('#ffb84c', 'h'); this.shake = 4; } if (k === 'raseri') this.ring('#ff3a20', 'h'); if (k === 'vedergallning') this.ring('#9fd8ff', 'h'); }
+    if (ev.type === 'hit') { const dot = ev.k === 'Blödning' || ev.k === 'Malmhjärta', auto = ev.k === 'Autoattack', veng = ev.k === 'Vedergällning', ab = !dot && !auto && !veng, big = ev.crit || ['Krosshugg', 'Avrättning', 'Dråpslag', 'Blodfrossa'].includes(ev.k), aoe = ['Klyvning', 'Markslag', 'Virvelvind'].includes(ev.k);
+      later(ab ? .15 : 0, () => { const n = Math.max(1, Math.round(ev.d)); this.num.push({ side: 'e', p: U?.P, x: (this.nx = -(this.nx || 1)) * (.62 + Math.random() * .2) * (aoe ? 0 : F?.h > 2.2 ? 1.5 : 1), y: (F?.h || 1.5) * (aoe ? 1 : dot ? .4 : ab ? .8 : .62) + (aoe ? .1 : 0), t: 0, txt: ab ? `${n}` : String(n), sub: ab && !ev.more ? ev.k : '', col: dot ? '#ff6a5a' : ab || veng ? '#ffe04a' : '#ffffff', big: (ev.crit ? 1.6 : ab ? 1.2 : dot ? .8 : 1), crit: ev.crit });
+        if (dot) { this.burst(3, ev.k === 'Blödning' ? '#c81e1e' : '#ff9a4c', y, .1, 1, false, U); return; } X.hurt = Math.max(X.hurt, big || aoe ? 1.25 : .9); X.flash = big || aoe ? .9 : .55; if (auto) this.slash('#fff2d0', .75, -.9 + Math.random() * .5, U); this.burst(big ? 12 : 6, F?.stone ? '#d8b48c' : '#c82a22', y, .13, 2.4, false, U); this.burst(big ? 5 : 2, '#fff0b0', y, .28, 1.2, true, U); if (ev.k === 'Klyvning' && !ev.more) this.slash('#ffe08a', 2.6, .12, U); if (ev.k === 'Virvelvind') this.slash('#d8f0ff', 1.1, .05, U);
+        const C2 = { Krosshugg: ['#ffd070', 1.25, -.9], 'Rivsår': ['#ff5a48', .85, .5], 'Avrättning': ['#ff8a4c', 1.6, -1.3], 'Dråpslag': ['#fff0b0', 1.7, -.6], Blodfrossa: ['#ff2c2c', 1.3, .2], 'Sköldslag': null }[ev.k]; if (C2) { this.slash(...C2, U); if (ev.k === 'Rivsår') this.slash(C2[0], .7, .15, U); } if (big) { this.shake = Math.max(this.shake, ev.crit ? 7 : 4.5); this.freeze = .05; } }); }
     if (ev.type === 'hurt') { this.num.push({ side: 'h', x: -.12 + (Math.random() - .5) * .3, y: 1.8, t: 0, txt: ev.block ? `Block ${Math.max(1, Math.round(ev.d))}` : '−' + Math.max(1, Math.round(ev.d)), col: ev.block ? '#bfe0ff' : '#ff5a48', big: ev.big ? 1.6 : .95 }); this.h.hurt = ev.block ? .2 : ev.big ? 1.5 : .7; this.h.flash = ev.block ? 0 : .5; if (ev.block) this.h.blockT = this.t; if (ev.big) { this.shake = 13; this.freeze = .08; } else if (!ev.block) this.shake = Math.max(this.shake, 2); }
-    if (ev.type === 'heal') { this.num.push({ side: 'h', x: -.3, y: 1.7, t: 0, txt: '+' + Math.round(ev.d), col: '#6aff5a', big: .95 }); } if (ev.type === 'interrupt') { this.num.push({ side: 'e', x: 0, y: (F?.h || 1.5) + .1, t: 0, txt: 'Avbruten!', col: '#ffffff', big: 1.4 }); this.shake = 9; this.e.hurt = 1.6; this.ring('#a8e8ff', 'e'); }
+    if (ev.type === 'heal') { this.num.push({ side: 'h', x: -.3, y: 1.7, t: 0, txt: '+' + Math.round(ev.d), col: '#6aff5a', big: .95 }); } if (ev.type === 'interrupt') { this.num.push({ side: 'e', p: U?.P, x: 0, y: (F?.h || 1.5) + .1, t: 0, txt: 'Avbruten!', col: '#ffffff', big: 1.4 }); this.shake = 9; X.hurt = 1.6; this.ring('#a8e8ff', 'e'); }
+    if (ev.type === 'kill' && U) U.dead = true; if (ev.type === 'pull') { this.num.push({ side: 'h', x: 0, y: 2.05, t: 0, txt: 'Kom an!', col: '#ffd35a', big: .95 }); this.ring('#ffd35a', 'h'); }
   }
-  // st: { area, phase, left, f, sub, foe, cor, corT, gear, lvl, shakeOn }
+  // st: { area, phase, left, f, sub, units, cur, corT, gear, shakeOn }
   draw(st, dt) {
-    if (!this.size()) return; this.t += dt; const t = this.t, h = this.h, e = this.e; if (this.area !== st.area) { this.enter(st.area); if (this.co) { this.give(this.co); this.co = null; } } this.hero(st.gear); const by = st.area === 'by', scr = by ? 0 : this.scroll; this.village(by, dt); this.hP = this.hf.g.position; this.eP ||= new V3(.5, 0, -2.9);
+    if (!this.size()) return; this.t += dt; const t = this.t, h = this.h; if (this.area !== st.area) { this.enter(st.area); this.clear(); } this.hero(st.gear); const by = st.area === 'by', scr = by ? 0 : this.scroll; this.village(by, dt); this.hP = this.hf.g.position; this.eP ||= new V3(.5, 0, -2.9);
     // fienden som dog blir liggande, nästa väntar längre fram på vägen
-    if (this.fresh) { this.fresh = false; if (this.foe) { if (st.cor && this.foe.name === st.cor.namn && st.corT < .5) { this.give(this.co); this.co = this.foe; this.coS = this.scroll; this.co.ph = Math.random() * 6; } else this.give(this.foe); this.foe = null; } this.e = this.act(); this.num = this.num.filter(n => n.side !== 'e' || n.t < .9); }
-    if (st.foe && !this.foe) this.foe = this.take(st.foe.namn); this.q = this.q.filter(q => q.at > t || (q.f(), false));
-    const fight = st.phase === 'fight' && st.f, walking = st.phase === 'walk' && !(st.cor && st.corT < .7), SP = 5.2; if (walking) this.scroll += dt * SP * (st.speed > 1 ? Math.min(st.speed, 3) : 1);
-    const sw = (n, a, int) => { const wl = Math.min(.6, int * .42); let w = n < wl ? ez(1 - cl(n / wl)) : 0, s = a < .09 ? cl(.55 + a / .09 * .45) : a < .45 ? 1 - ez((a - .09) / .36) : 0; if (a < .2) w = 0; return [w, s]; }; let hw = 0, hs = 0, ew = 0, es = 0, chg = 0;
-    if (fight) { const f = st.f, T = f.t + st.sub, spd = f.s.int / (1 + f.s.hast / 100 + (f.t < f.rasEnd ? .35 : 0)); [hw, hs] = sw(f.pNext - T, T - f.pLast, spd); if (f.charging) { chg = 1 - cl((f.charging - T) / 3); ew = .55 + chg * .45; } else[ew, es] = sw(f.eNext - T, T - f.eLast, f.mob.int); }
+    for (const [id, U] of this.us) if (!st.units.some(e => e.id === id)) { this.us.delete(id); if (U.dead) this.cos.push({ F: U.F, x: U.P.x, z: U.P.z, sc: this.scroll, t0: t, ph: U.ph }); else this.give(U.F); }
+    for (const e of st.units) if (!this.us.has(e.id)) this.unit(e); const cur = this.us.get(st.cur) || this.us.values().next().value; this.foe = cur ? cur.F : null; this.q = this.q.filter(q => q.at > t || (q.f(), false));
+    const fight = st.phase === 'fight' && st.f, walking = st.phase === 'walk' && st.corT >= .7, SP = 5.2; if (walking) this.scroll += dt * SP * (st.speed > 1 ? Math.min(st.speed, 3) : 1);
+    const sw = (n, a, int) => { const wl = Math.min(.6, int * .42); let w = n < wl ? ez(1 - cl(n / wl)) : 0, s = a < .09 ? cl(.55 + a / .09 * .45) : a < .45 ? 1 - ez((a - .09) / .36) : 0; if (a < .2) w = 0; return [w, s]; }; let hw = 0, hs = 0;
+    if (fight) { const f = st.f, T = f.t + st.sub, spd = f.s.int / (1 + f.s.hast / 100 + (f.t < f.rasEnd ? .35 : 0)); [hw, hs] = sw(f.pNext - T, T - f.pLast, spd); }
+    const sp0 = t - (h.spinT ?? -9), spin = sp0 < .5 ? ez(sp0 / .5) * TAU : 0; if (spin) { hw = 0; hs = .9; }
     if (h.over) { const a = t - h.over.t; if (a < h.over.d) { hw = cl(a / h.over.d * 1.7); hs = 0; } else if (a < .45) { hw = 0; hs = a < .25 ? 1 : 1 - ez((a - .25) / .2); } else h.over = null; }
-    const E = this.e, to = (o, p, v, r) => { o[p] += (v - o[p]) * Math.min(1, dt * r); }; to(h, 'w', hw, 30); to(h, 's', hs, 42); to(E, 'w', ew, 24); to(E, 's', es, 38); for (const a of [h, E]) { to(a, 'hurt', 0, 8); to(a, 'flash', 0, 10); } to(h, 'walk', walking ? 1 : 0, 10); to(h, 'rest', st.phase === 'rest' ? 1 : 0, 6); h.block = Math.max(0, 1 - (t - (h.blockT ?? -9)) / .35); if (fight && st.f.t < st.f.vedEnd) h.block = Math.max(h.block, .7); { const a = t - (h.bashT ?? -9); h.bash = a < .34 ? Math.sin(a / .34 * Math.PI) : 0; }
+    const to = (o, p, v, r) => { o[p] += (v - o[p]) * Math.min(1, dt * r); }; to(h, 'w', hw, 30); to(h, 's', hs, 42); to(h, 'hurt', 0, 8); to(h, 'flash', 0, 10); to(h, 'walk', walking ? 1 : 0, 10); to(h, 'rest', st.phase === 'rest' ? 1 : 0, 6); h.block = Math.max(0, 1 - (t - (h.blockT ?? -9)) / .35); if (fight && st.f.t < st.f.vedEnd) h.block = Math.max(h.block, .7); { const a = t - (h.bashT ?? -9); h.bash = a < .34 ? Math.sin(a / .34 * Math.PI) : 0; }
     // placering: krigaren närmast till vänster, monstret framför
-    const wideS = this.W / this.H > 1.3, hx = lerp(wideS ? -.75 : -.62, -.25, h.walk * .5 + h.rest * .4), HF = this.hf, dead = st.phase === 'dead', bigF = this.foe ? this.foe.h : 1.5, ez0 = -2.05 - Math.max(0, bigF - 1.5) * .62; this.eP.set(wideS ? .55 : .47, 0, ez0); HF.g.position.set(hx, 0, 0); HF.g.rotation.set(0, Math.PI - (by ? .32 : Math.atan2(this.eP.x - hx, -this.eP.z)) * (1 - h.walk) + (st.phase === 'rest' ? .5 * h.rest : 0), 0); HF.pose({ ...h, t }); HF.flash(h.flash); const da = dead ? ez(cl((20 - st.left) / .6)) : 0; if (dead) { HF.g.rotation.x = da * 1.45; HF.g.position.y = da * .16; HF.g.position.z = da * .6; }
-    if (this.foe) { const F = this.foe, L = Math.max(0, Math.min(st.left, 2)), near = st.phase === 'walk' && L < 1.5 && L > .05, off = st.phase === 'walk' ? L * SP + Math.min(L, 1.5) * 1.7 : 0; to(E, 'walk', near ? 1 : 0, 9); F.g.position.set(this.eP.x, 0, this.eP.z - off); F.g.rotation.set(0, Math.atan2(hx - this.eP.x, -this.eP.z) * .8 + .5 * cl((off - 9) / 2), 0); F.pose({ ...E, w: Math.max(E.w, st.phase === 'walk' && L < .4 ? .25 : 0), t: t + 3, charge: chg }); F.flash(Math.max(E.flash, chg * (.25 + Math.sin(t * 16) * .15))); }
-    if (this.co) { const F = this.co, q = ez(cl(st.corT / .5)), z = this.eP.z + (this.scroll - this.coS); F.pose({ ...this.act(), hurt: 1 - q * .5, t: F.ph }); const sink = Math.max(0, z + .6) * .7 + Math.max(0, st.corT - 9) * .25; F.g.position.set(this.eP.x + q * .3, (F.stone ? -q * .25 : q * .22 * F.g.scale.x) - sink, z); F.g.rotation.set(F.stone ? -q * .5 : 0, .2, F.stone ? -q * .35 : q * -1.5); F.flash(0); if (sink > 1.6) { this.give(F); this.co = null; } }
-    this.loot.forEach((s, i) => { s.visible = !!this.co && st.corT > .5 && st.corT < 9; if (s.visible) { const p = this.co.g.position, a = (t * .9 + i / 5) % 1; s.position.set(p.x + .5 + Math.sin(i * 2.4) * .5, .3 + a * .55, p.z + .3); s.scale.setScalar(.2 * Math.sin(a * Math.PI)); } });
-    this.trH.step(HF, fight ? Math.max(hs, h.s > .12 ? h.s : 0) : 0, dt, HF.g.position, h.over ? { avrattning: '#ff8a4c', blodfrossa: '#ff3c3c', rivsar: '#ff6a58' }[this.useK] || '#ffd070' : '#fff0cc'); this.trE.step(this.foe, fight ? (es > .1 ? es * .8 : 0) : 0, dt, this.eP, '#ffd8c0');
-    this.shH.position.set(HF.g.position.x, .02, HF.root.position.z * -.8 + (dead ? .7 : 0)); this.shH.scale.set(1.35, 1, 1.35); const F = this.foe; this.shE.visible = this.ringE.visible = !!F; if (F) { const r = 1.5 + F.h * .35; this.shE.position.set(F.g.position.x, .021, F.g.position.z + F.root.position.z * .8); this.shE.scale.set(r, 1, r * 1.1); this.ringE.position.set(F.g.position.x, .03, F.g.position.z); const rr = r * .5 * (chg ? 1.7 - chg * .7 : 1); this.ringE.scale.set(rr, 1, rr); this.ringE.material.opacity = st.phase === 'walk' ? 0 : chg ? .7 + Math.sin(t * 16) * .3 : .2; }
+    const wideS = this.W / this.H > 1.3, hx = lerp(wideS ? -.75 : -.62, -.25, h.walk * .5 + h.rest * .4), HF = this.hf, dead = st.phase === 'dead', bigF = Math.max(1.5, ...[...this.us.values()].map(u => u.F.h)); if (cur) this.eP.lerp(cur.P, Math.min(1, dt * 9)); HF.g.position.set(hx, 0, 0); HF.g.rotation.set(0, Math.PI - (by ? .32 : Math.atan2(this.eP.x - hx, -this.eP.z)) * (1 - h.walk) + (st.phase === 'rest' ? .5 * h.rest : 0) + spin, 0); HF.pose({ ...h, t }); if (spin) HF.root.position.z = 0; HF.flash(h.flash); const da = dead ? ez(cl((20 - st.left) / .6)) : 0; if (dead) { HF.g.rotation.x = da * 1.45; HF.g.position.y = da * .16; HF.g.position.z = da * .6; }
+    const n = st.units.length; this.shE.forEach(m => m.visible = false); const live = new Set(); let chgU = null, chg = 0;
+    for (const e of st.units) {
+      const U = this.us.get(e.id), F = U.F, E = U.E, P = U.P; this.spot(U); let w = 0, a = 0, c = 0, off = 0, run = false;
+      if (fight) { const T = st.f.t + st.sub, w8 = e.at - T; if (w8 > 0) { off = w8 * 7.5; run = true; } else if (e.charging) { c = 1 - cl((e.charging - T) / 3); w = .55 + c * .45; chgU = U; chg = c; } else[w, a] = sw(e.eNext - T, T - e.eLast, e.mob.int); }
+      else { const L = Math.max(0, st.left); off = L * SP + Math.min(L, 1.5) * 1.7; run = L < 1.5 && L > .05; if (L < .4) w = .25; }
+      to(E, 'w', w, 24); to(E, 's', a, 38); to(E, 'hurt', 0, 8); to(E, 'flash', 0, 10); to(E, 'walk', run ? 1 : 0, 9);
+      F.g.position.set(P.x, 0, P.z - off); F.g.rotation.set(0, Math.atan2(hx - P.x, -P.z) * .8 + (fight ? 0 : .5 * cl((off - 9) / 2)), 0); F.pose({ ...E, t: t + U.ph, charge: c }); F.flash(Math.max(E.flash, c * (.25 + Math.sin(t * 16) * .15)));
+      const m = this.shE[U.slot], q = 1.5 + F.h * .35; m.visible = true; m.position.set(F.g.position.x, .021, F.g.position.z + F.root.position.z * .8); m.scale.set(q, 1, q * 1.1); this.trE[U.slot].step(F, a > .1 ? a * .8 : 0, dt, P, '#ffd8c0'); live.add(U.slot);
+      if (e.bleed && Math.random() < dt * e.bleed * 2.4) this.bit(P.x + (Math.random() - .5) * .5, F.h * .5, P.z + .35, .01, -.2, 0, '#c81818', .09, .6);
+    }
+    this.trE.forEach((x, i) => live.has(i) || x.step(null, 0, dt, this.eP));
+    // de fallna ligger kvar vid sidan av vägen en stund
+    this.cos = this.cos.filter(o => { const F = o.F, age = t - o.t0, q = ez(cl(age / .5)), z = o.z + (this.scroll - o.sc), sink = Math.max(0, z + .6) * .7 + Math.max(0, age - 7) * .35, dir = o.x < 0 ? -1 : 1; F.pose({ ...this.act(), hurt: 1 - q * .5, t: o.ph }); F.g.position.set(o.x + q * .3 * dir, (F.stone ? -q * .25 : q * .22 * F.g.scale.x) - sink, z); F.g.rotation.set(F.stone ? -q * .5 : 0, .2, F.stone ? -q * .35 * dir : q * -1.5 * dir); F.flash(0); if (sink > 1.6) { this.give(F); return false; } return true; }); while (this.cos.length > 8) this.give(this.cos.shift().F); const co = this.cos[this.cos.length - 1], coT = co ? t - co.t0 : 9;
+    if (this.shockT != null) { const a = (t - this.shockT) / .55; this.shock.visible = a < 1; if (a < 1) { const k = .6 + ez(a) * 4.6; this.shock.position.set(hx, .05, 0); this.shock.scale.set(k, 1, k); this.shock.material.opacity = (1 - a) * .45; } }
+    this.loot.forEach((s, i) => { s.visible = coT > .5 && coT < 7; if (s.visible) { const p = co.F.g.position, a = (t * .9 + i / 5) % 1; s.position.set(p.x + .5 + Math.sin(i * 2.4) * .5, .3 + a * .55, p.z + .3); s.scale.setScalar(.2 * Math.sin(a * Math.PI)); } });
+    this.trH.step(HF, fight ? Math.max(hs, h.s > .12 ? h.s : 0) : 0, dt, HF.g.position, spin ? '#d8f0ff' : h.over ? { avrattning: '#ff8a4c', blodfrossa: '#ff3c3c', rivsar: '#ff6a58' }[this.useK] || '#ffd070' : '#fff0cc');
+    this.shH.position.set(HF.g.position.x, .02, HF.root.position.z * -.8 + (dead ? .7 : 0)); this.shH.scale.set(1.35, 1, 1.35); const rU = chgU || cur, F = rU?.F; this.ringE.visible = !!F; if (F) { const q = 1.5 + F.h * .35, rr = q * .5 * (chgU ? 1.7 - chg * .7 : 1); this.ringE.position.set(F.g.position.x, .03, F.g.position.z); this.ringE.scale.set(rr, 1, rr); this.ringE.material.opacity = st.phase === 'walk' ? 0 : chgU ? .7 + Math.sin(t * 16) * .3 : n > 1 ? .6 : .2; }
     this.fire.g.visible = h.rest > .3; if (this.fire.g.visible) { this.fire.g.position.set(HF.g.position.x + .45, 0, -1); const fp = this.fire.g.position;
       this.fl.forEach((f, i) => { const a = (t * 1.25 + f.o) % 1, k = 1 - a; f.position.set(Math.sin(i * 2.4 + t * 2) * .09 * k + Math.sin(i * 5) * .05, .16 + a * .5, Math.cos(i * 2.4) * .07 * k); const z = (.2 + .22 * Math.sin(Math.min(1, a * 2.2 + .25) * Math.PI)) * (.45 + k * .75); f.scale.set(z, z * 1.9, 1); f.material.color.set(a < .3 ? '#ffd070' : a < .6 ? '#ff9a38' : '#e8481c'); f.material.opacity = Math.min(1, k * 1.5) * .55; });
       this.bed.material.opacity = .34 + Math.sin(t * 11) * .04 + Math.sin(t * 7.3) * .04; if (Math.random() < dt * 9) this.bit(fp.x + (Math.random() - .5) * .2, .5, fp.z, .01 + (Math.random() - .5) * .5, 1.8 + Math.random() * 1.4, (Math.random() - .5) * .4, '#ffb04c', .06, .8, true); if (Math.random() < dt * 5) this.bit(fp.x + (Math.random() - .5) * .12, .95, fp.z, 0, .55 + Math.random() * .25, 0, '#8a8480', .42, 1.7, false, .2); }
@@ -704,14 +743,14 @@ class Stage {
     this.ld.ch.forEach((c, i) => c.position.z = (scr % LEN) - LEN * i + LEN * .35); const S = AREA3[st.area]; for (const m of this.motes) { const p = m.p, up = st.area === 'borg' ? 1 : -.4; m.position.set((p[0] - .5) * 9 + Math.sin(t * .5 + p[3]) * .5, ((p[1] * 4 + up * t * (.1 + p[2] * .25)) % 4 + 4) % 4, ((p[2] * 9 + this.scroll) % 9) - 7); m.scale.setScalar(.05 + p[2] * .07); m.material.opacity = .5 + Math.sin(t * 2 + p[3]) * .4; }
     for (const b of this.bits) if (b.visible) { b.l -= dt; if (b.l <= 0) { b.visible = false; continue; } b.v[1] -= dt * 6 * (b.v[0] ? 1 : 0); b.position.x += b.v[0] * dt; b.position.y = Math.max(.03, b.position.y + b.v[1] * dt); b.position.z += b.v[2] * dt; const q = b.l / b.L; b.scale.setScalar(b.s * (.4 + q * .6)); b.material.opacity = Math.min(1, q * 2) * b.op; }
     for (const m of this.slashes) if (m.visible) { m.l -= dt; if (m.l <= 0) { m.visible = false; continue; } const q = 1 - m.l / m.L; m.scale.set(m.b * (.5 + q * .8), m.b * (1.3 - q * .5), 1); m.material.opacity = 1 - q * q; }
-    if (fight && (st.f.t < st.f.rasEnd || st.f.t < st.f.ropEnd) && Math.random() < dt * 22) this.bit(hx + (Math.random() - .5) * .7, .1, (Math.random() - .5) * .6, 0, 1.4 + Math.random(), 0, st.f.t < st.f.rasEnd ? '#ff4a28' : '#ffb84c', .17, .7, true); if (fight && st.f.bleed && Math.random() < dt * st.f.bleed * 2.4) this.bit(this.eP.x + (Math.random() - .5) * .5, bigF * .5, this.eP.z + .35, .01, -.2, 0, '#c81818', .09, .6); if (chg && Math.random() < dt * 40) { const a = Math.random() * TAU; this.bit(this.eP.x + Math.cos(a) * 1.1, .1, this.eP.z + Math.sin(a) * 1.1, 0, 2 + Math.random() * 2, 0, '#ff5a28', .22, .6, true); }
+    if (fight && (st.f.t < st.f.rasEnd || st.f.t < st.f.ropEnd) && Math.random() < dt * 22) this.bit(hx + (Math.random() - .5) * .7, .1, (Math.random() - .5) * .6, 0, 1.4 + Math.random(), 0, st.f.t < st.f.rasEnd ? '#ff4a28' : '#ffb84c', .17, .7, true); if (chg && Math.random() < dt * 40) { const a = Math.random() * TAU; this.bit(this.eP.x + Math.cos(a) * 1.1, .1, this.eP.z + Math.sin(a) * 1.1, 0, 2 + Math.random() * 2, 0, '#ff5a28', .22, .6, true); }
     // kamera bakom krigarens axel
-    const tall = Math.max(0, bigF - 1.7), cp = [wideS ? .62 : .6, 1.95 + tall * .1, 2.95 + tall * .85], cl0 = [wideS ? -.02 : -.06, .93 + tall * .58, -2]; if (st.phase === 'rest') { cp[0] = 1.5; cp[1] = 1.75; cp[2] = 2.35; cl0[1] = .65; cl0[2] = -1; } if (by && st.phase === 'by') { cp[0] = .15; cp[1] = 1.95; cp[2] = 3.1; cl0[0] = .45; cl0[1] = 1.05; cl0[2] = -2.6; } if (dead) { cp[0] = .9; cp[1] = 3.1; cp[2] = 4.2; cl0[1] = .3; cl0[2] = -.3; } if (walking) { cp[0] = .3; cp[2] += .25; } const k = Math.min(1, dt * 3.2); if (this.snap !== st.area) { this.snap = st.area; this.camP.set(...cp); this.camL.set(...cl0); } this.camP.lerp(new V3(...cp), k); this.camL.lerp(new V3(...cl0), k); this.shake *= Math.exp(-dt * 10); const sk = this.calm || !st.shakeOn ? 0 : this.shake * .011; this.cam.position.copy(this.camP); this.cam.position.x += Math.sin(t * 73) * sk + Math.sin(t * .5) * .03; this.cam.position.y += Math.cos(t * 61) * sk + (walking ? Math.sin(t * 18) * .018 : 0); this.cam.lookAt(this.camL); this.sky.position.copy(this.cam.position);
+    const tall = Math.max(0, bigF - 1.7), cp = [wideS ? .62 : .6, 1.95 + tall * .1, 2.95 + tall * .85], cl0 = [wideS ? -.02 : -.06, .93 + tall * .58, -2]; if (fight && n > 1) { const k = n - 1; cp[0] += k * .04; cp[1] += k * .2; cp[2] += k * .4; cl0[0] += Math.min(.34, k * .16); } if (st.phase === 'rest') { cp[0] = 1.5; cp[1] = 1.75; cp[2] = 2.35; cl0[1] = .65; cl0[2] = -1; } if (by && st.phase === 'by') { cp[0] = .15; cp[1] = 1.95; cp[2] = 3.1; cl0[0] = .45; cl0[1] = 1.05; cl0[2] = -2.6; } if (dead) { cp[0] = .9; cp[1] = 3.1; cp[2] = 4.2; cl0[1] = .3; cl0[2] = -.3; } if (walking) { cp[0] = .3; cp[2] += .25; } const k = Math.min(1, dt * 3.2); if (this.snap !== st.area) { this.snap = st.area; this.camP.set(...cp); this.camL.set(...cl0); } this.camP.lerp(new V3(...cp), k); this.camL.lerp(new V3(...cl0), k); this.shake *= Math.exp(-dt * 10); const sk = this.calm || !st.shakeOn ? 0 : this.shake * .011; this.cam.position.copy(this.camP); this.cam.position.x += Math.sin(t * 73) * sk + Math.sin(t * .5) * .03; this.cam.position.y += Math.cos(t * 61) * sk + (walking ? Math.sin(t * 18) * .018 : 0); this.cam.lookAt(this.camL); this.sky.position.copy(this.cam.position);
     this.r.render(this.sc, this.cam); this.text(dt);
   }
   text(dt) { const c = this.c, o = this.od; c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, this.W, this.H); c.textAlign = 'center'; c.lineJoin = 'round';
     if (this.area === 'by' && this.shop) { const v = this.shop.npc.head.getWorldPosition(new V3()); v.y += .42; v.project(this.cam); const x = (v.x + 1) / 2 * this.W, y = Math.max(92, (1 - v.y) / 2 * this.H); for (const [s, px, yy, col] of [[BY.handlare, 18, y - 15, '#7af05a'], ['<Handelsvaror>', 14, y, '#d8f0c8']]) { c.font = `800 ${px}px "Alegreya Sans", system-ui, sans-serif`; c.lineWidth = 3.5; c.strokeStyle = '#1a0c04'; c.strokeText(s, x, yy); c.fillStyle = col; c.fillText(s, x, yy); } }
-    this.num = this.num.filter(n => (n.t += dt) < 1.15).slice(-14); const v = new V3(); for (const n of this.num) { const p = n.side === 'h' ? this.hP : this.eP; v.set(p.x + n.x, n.y, p.z).project(this.cam); const a = n.t, pop = n.crit ? (a < .12 ? .6 + a * 9 : Math.max(1, 1.7 - (a - .12) * 5)) : a < .08 ? .7 + a * 4 : 1, x = cl((v.x + 1) / 2 * this.W, 40, this.W - 40), z = 22 * n.big * pop, y = Math.max(78 + z * .8 + (n.sub ? 14 : 0), (1 - v.y) / 2 * this.H - a * 40); c.globalAlpha = a > .8 ? 1 - (a - .8) / .35 : 1; const w = (s, px, yy) => { c.font = `800 ${Math.round(px)}px "Alegreya Sans", system-ui, sans-serif`; c.lineWidth = Math.max(3, px * .2); c.strokeStyle = '#1a0c04'; c.strokeText(s, x, yy); c.fillStyle = n.col; c.fillText(s, x, yy); }; w(n.txt, z, y); if (n.sub) w(n.sub, 14, y - z * .85); } c.globalAlpha = 1; }
+    this.num = this.num.filter(n => (n.t += dt) < 1.15).slice(-14); const v = new V3(); for (const n of this.num) { const p = n.side === 'h' ? this.hP : n.p || this.eP; v.set(p.x + n.x, n.y, p.z).project(this.cam); const a = n.t, pop = n.crit ? (a < .12 ? .6 + a * 9 : Math.max(1, 1.7 - (a - .12) * 5)) : a < .08 ? .7 + a * 4 : 1, x = cl((v.x + 1) / 2 * this.W, 40, this.W - 40), z = 22 * n.big * pop, y = Math.max(78 + z * .8 + (n.sub ? 14 : 0), (1 - v.y) / 2 * this.H - a * 40); c.globalAlpha = a > .8 ? 1 - (a - .8) / .35 : 1; const w = (s, px, yy) => { c.font = `800 ${Math.round(px)}px "Alegreya Sans", system-ui, sans-serif`; c.lineWidth = Math.max(3, px * .2); c.strokeStyle = '#1a0c04'; c.strokeText(s, x, yy); c.fillStyle = n.col; c.fillText(s, x, yy); }; w(n.txt, z, y); if (n.sub) w(n.sub, 14, y - z * .85); } c.globalAlpha = 1; }
   // bild av ansikte eller plats, ritad åt sidan och läst tillbaka
   shot(cv, prep, clear) { const w = cv.width, h = cv.height, rt = new THREE.WebGLRenderTarget(w, h), cam = new THREE.PerspectiveCamera(30, w / h, .05, 160), px = new Uint8Array(w * h * 4), done = prep(cam); cam.updateProjectionMatrix(); this.r.setRenderTarget(rt); if (clear) this.r.setClearColor(0x000000, 0); this.r.clear(); this.r.render(done.sc, cam); this.r.setClearColor(0x000000, 1); this.r.readRenderTargetPixels(rt, 0, 0, w, h, px); this.r.setRenderTarget(null); rt.dispose(); done.end?.(); const c = cv.getContext('2d'), im = c.createImageData(w, h); for (let y = 0; y < h; y++) im.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); if (!clear) for (let i = 3; i < im.data.length; i += 4) im.data[i] = 255; c.putImageData(im, 0, 0); }
   face(cv, fig, bg) { if (!fig) return; this.shot(cv, cam => { const sc = new THREE.Scene(); sc.background = C(bg); const a = new THREE.HemisphereLight('#ffffff', '#8a7060', .75), b = new THREE.DirectionalLight('#fff0d0', .7); b.position.set(-2, 3, 4); sc.add(a, b); const par = fig.g.parent, p = fig.g.position.clone(), r = fig.g.rotation.clone(), v = fig.g.visible; fig.g.visible = true; fig.g.position.set(0, 0, 0); fig.g.rotation.set(0, 0, 0); fig.flash(0); fig.pose({ w: 0, s: 0, hurt: 0, walk: 0, rest: 0, block: 0, bash: 0, t: 1 }); sc.add(fig.g); fig.g.updateMatrixWorld(true); const o = fig.head.getWorldPosition(new V3()), s = fig.head.getWorldScale(new V3()).x, big = fig.stone ? 2.1 : 1; cam.position.set(o.x + .45 * s * big, o.y + .2 * s * big, o.z + 1.15 * s * big); cam.lookAt(o.x, o.y + (fig.stone ? .06 : .08) * s, o.z + .02); return { sc, end: () => { par ? par.add(fig.g) : sc.remove(fig.g); fig.g.position.copy(p); fig.g.rotation.copy(r); fig.g.visible = v; } }; }); }
@@ -729,7 +768,7 @@ class Game {
   constructor(save) {
     this.g = Object.assign({ v: 1, lvl: 1, xp: 0, guld: 0, area: 'skog', own: ['start'], gear: { vapen: 'start' }, plus: {}, prio: [], quest: {}, kills: {}, boss: {}, need: {}, seen: {}, rate: {}, total: { kills: 0, deaths: 0, time: 0 }, opt: { shake: true, speed: 1 }, last: Date.now() }, save || {});
     if (this.g.seen.Dimvarg) { this.g.seen.Skogsvarg = this.g.seen.Dimvarg; delete this.g.seen.Dimvarg; } this.g.prio = this.g.prio.filter(k => ABILITIES[k] && ABILITIES[k].niva <= this.g.lvl).slice(0, this.slots()); this.g.own = this.g.own.filter(item); if (!AREAS[this.g.area]) this.g.area = 'skog';
-    this.log = []; this.found = []; this.dmg = []; this.on = {}; this.fixBag(); this.corpse = null; this.corpseT = 9;
+    this.log = []; this.found = []; this.dmg = []; this.on = {}; this.fixBag(); this.corpseT = 9;
     this.h = { hp: 1, rage: 0, cd: {} }; this.refresh(); this.h.hp = Math.min(this.s.hp, this.g.hp ?? this.s.hp); this.wantRest = !!this.g.vilar && this.h.hp < this.s.hp; if (this.g.dod != null) { this.phase = 'dead'; this.pt = this.g.dod; this.h.hp = 0; } this.onward();
   }
   // Väskan: en lista med platser, { id, n } eller null. Sparfiler från före väskan får det de äger utlagt i den.
@@ -783,7 +822,7 @@ class Game {
   worn(over = {}) { const o = {}, G = { ...this.g.gear, ...over }; for (const k in G) if (G[k]) o[k] = { ...item(G[k]), plus: this.g.plus[k] || 0 }; return o; }
   // Uppståndelsesjuka: efter en förlust är krigaren svagare en stund. Tiden går bara medan spelet är igång.
   calc(gear) { const s = stats(this.g.lvl, gear), k = 1 - RULES.sickPart; if (this.g.sjuk > 0) { s.hp = Math.round(s.hp * k); s.swing *= k; s.str *= k; } return s; }
-  refresh() { this.gear = this.worn(); this.s = this.calc(this.gear); this.h.hp = Math.min(this.h.hp, this.s.hp); if (this.f) this.f.s = this.s; }
+  refresh() { this.gear = this.worn(); this.s = this.calc(this.gear); this.h.hp = Math.min(this.h.hp, this.s.hp); if (this.f) { this.f.s = this.s; this.f.level = this.g.lvl; } }
   need() { return this.g.lvl >= RULES.maxLevel ? 0 : RULES.xpFor(this.g.lvl); }
   unlocked(a) { const i = AREA_IDS.indexOf(a); return i === 0 || !!this.g.boss[AREA_IDS[i - 1]]; }
   slots() { return SLOT_LEVELS.filter(l => l <= this.g.lvl).length; }
@@ -794,24 +833,37 @@ class Game {
   bossReady() { return (this.g.kills[this.g.area] || 0) >= this.bossNeed(); }
   canCast(k) { const a = ABILITIES[k]; return a && a.niva <= this.g.lvl && (!a.skold || this.s.block > 0); }
 
-  startWalk() { this.eating = this.wantFood = false; this.pt = 0; this.f = null; if (this.g.by) { this.phase = 'by'; this.isBoss = this.isRare = this.wantBoss = false; this.emit('foe'); this.emit('state'); return; } this.phase = 'walk'; const A = AREAS[this.g.area]; this.isBoss = false; this.isRare = false;
+  startWalk() { this.uid = (this.uid || 0) + 1000; this.eating = this.wantFood = false; this.pt = 0; this.f = null; if (this.g.by) { this.phase = 'by'; this.isBoss = this.isRare = this.wantBoss = false; this.emit('foe'); this.emit('state'); return; } this.phase = 'walk'; const A = AREAS[this.g.area]; this.isBoss = false; this.isRare = false;
     if (this.wantBoss && this.bossReady()) { this.next = A.boss; this.isBoss = true; } else if (Math.random() < RULES.rareChance) { this.next = A.rare; this.isRare = true; } else this.next = pickMob(this.g.area, this.g.lvl, this.quest()?.mob); this.wantBoss = false; this.emit('foe'); }
-  startFight() { this.phase = 'fight'; this.pt = 0; this.f = createFight(this.g.lvl, this.s, this.g.prio, this.next, this.h, { boss: this.isBoss }); if (this.isRare) this.say(this.next.namn + ' dyker upp!', 'rare'); this.emit('foe'); }
+  units() { return this.phase === 'fight' ? this.f.foes : this.phase === 'walk' ? [{ id: this.uid, mob: this.next }] : []; }
+  roam() { const A = AREAS[this.g.area], rare = Math.random() < RULES.rareChance; return { mob: rare ? A.rare : pickMob(this.g.area, this.g.lvl, this.quest()?.mob), rare }; }
+  startFight() {
+    this.phase = 'fight'; this.pt = 0; this.f = createFight(this.g.lvl, this.s, this.g.prio, this.next, this.h, { boss: this.isBoss, rare: this.isRare, id: this.uid }); if (this.isRare) this.say(this.next.namn + ' dyker upp!', 'rare');
+    this.pullAt = 0; this.addAt = !this.isBoss && this.g.lvl >= 3 && Math.random() < RULES.addChance ? 2 + Math.random() * 4 : 0; this.emit('foe');
+  }
+  // Fler fiender: spelaren ropar in dem med flit, men ibland kommer någon ändå
+  canPull() { const f = this.f; return this.phase === 'fight' && !f.boss && f.foes.length < RULES.maxFoes; }
+  pull() {
+    if (!this.canPull()) { if (this.phase === 'fight') this.emit('note', this.f.boss ? 'Inte under en bosstrid' : 'Fler än fem går inte'); return; } if (this.f.t < this.pullAt) return; this.pullAt = this.f.t + RULES.pullCd;
+    const a = this.roam(); this.f.join(a.mob, a); this.emit('ev', { type: 'pull' }); if (a.rare) this.say(a.mob.namn + ' dyker upp!', 'rare');
+    if (Math.random() < RULES.pullExtra && this.canPull()) { const b = this.roam(); this.f.join(b.mob, { rare: b.rare, wait: RULES.runIn + .5 }); this.say(`Aj då. ${b.mob.namn} följde med`, 'bad'); this.emit('note', 'Aj då, två kom!'); }
+  }
   onward() { this.f = null; if (this.phase === 'dead') return; if (this.wantRest && this.h.hp < this.s.hp) this.startRest(); else { this.wantRest = false; this.startWalk(); } }
   callBoss() { if (this.isBoss || this.g.by || this.phase === 'dead') return; this.wantRest = false; this.wantBoss = true; this.onward(); }
   flee() { if (this.isBoss) { this.isBoss = false; this.say('Du drar dig ur bosstriden'); this.onward(); } }
   travel(a) {
     const g = this.g; if (this.phase === 'dead') return this.emit('note', 'Vänta tills du är på benen'); if (a === 'by') { if (g.by) return; g.by = true; } else { if (!this.unlocked(a) || (a === g.area && !g.by)) return; g.by = false; g.area = a; }
-    this.wantBoss = this.wantRest = false; this.corpse = null; this.isBoss = false; this.onward(); this.say('Du reser till ' + this.place()); this.save();
+    this.wantBoss = this.wantRest = false; this.isBoss = false; this.onward(); this.say('Du reser till ' + this.place()); this.save();
   }
   place() { return this.g.by ? BY.namn : AREAS[this.g.area].namn; }
 
   tick(press) {
     const dt = .1, g = this.g, R = g.rate[g.area] ||= { t: 0, xp: 0, guld: 0, k: 0 }; g.total.time += dt; if (!g.by) R.t += dt; if (g.sjuk > 0 && this.phase !== 'dead' && (g.sjuk -= dt) <= 0) { g.sjuk = 0; this.refresh(); this.say('Uppståndelsesjukan har gått över'); this.emit('state'); } if (R.t > 900) for (const k in R) R[k] /= 2; this.corpseT += dt; this.pt += dt;
     if (this.phase === 'fight') {
-      const over = this.f.step(press);
-      for (const e of this.f.ev) { if (e.type === 'hit') this.track(e.k, e.d); this.emit('ev', e); } this.f.ev.length = 0;
-      if (over === 'win') this.win(); else if (over) this.lose();
+      const f = this.f, over = f.step(press), ev = f.ev.splice(0);
+      for (const e of ev) { if (e.type === 'hit') this.track(e.k, e.d); this.emit('ev', e); if (e.type === 'kill') this.kill(e.foe); }
+      if (over === 'win') { this.corpseT = 0; this.h.rage *= .8; this.onward(); this.save(true); this.emit('state'); } else if (over) this.lose();
+      else if (this.addAt && f.t >= this.addAt) { this.addAt = 0; if (this.canPull()) { const a = this.roam(); f.join(a.mob, a); this.say(a.mob.namn + ' hörde striden och kommer springande', 'bad'); this.emit('note', a.mob.namn + ' hörde striden!'); } }
       return;
     }
     for (const c in this.h.cd) this.h.cd[c] -= dt;
@@ -820,14 +872,15 @@ class Game {
     else if (this.phase === 'walk' && this.pt >= RULES.walkTime) this.startFight();
   }
   track(k, d) { const b = Math.floor(this.g.total.time / 5); let l = this.dmg[this.dmg.length - 1]; if (!l || l.b !== b) { this.dmg.push(l = { b, s: {} }); while (this.dmg.length && this.dmg[0].b < b - 11) this.dmg.shift(); } l.s[k] = (l.s[k] || 0) + d; }
-  win() {
-    const g = this.g, m = this.next, a = g.area, R = g.rate[a], Qn = this.quest(), xp = Math.round(m.xp * RULES.xpFactor(g.lvl, m.niva)); this.corpse = m; this.corpseT = 0; g.total.kills++; g.guld += m.guld; R.k++; R.guld += m.guld; R.xp += xp;
-    if (this.isBoss) { const first = !g.boss[a]; g.boss[a] = (g.boss[a] || 0) + 1; g.kills[a] = 0; delete g.need[a]; this.say(m.namn + ' är besegrad!', 'boss'); const n = AREA_IDS[AREA_IDS.indexOf(a) + 1]; if (first) this.emit('modal', n ? { h: m.namn + ' är besegrad', p: `Vägen till ${AREAS[n].namn} är öppen. Du reser dit från kartan. Bossen går att möta igen efter ${RULES.bossKills} nya fiender.` } : { h: 'Askkungen har fallit', p: 'Alla tre platserna är klarade. Kvar finns allt du inte hittat än, och de builds du inte provat.' }); }
+  // En fiende faller. Striden fortsätter så länge någon är kvar.
+  kill(e) {
+    const g = this.g, m = e.mob, a = g.area, R = g.rate[a], Qn = this.quest(), xp = Math.round(m.xp * RULES.xpFactor(g.lvl, m.niva)); g.total.kills++; g.guld += m.guld; R.k++; R.guld += m.guld; R.xp += xp;
+    if (e.boss) { const first = !g.boss[a]; g.boss[a] = (g.boss[a] || 0) + 1; g.kills[a] = 0; delete g.need[a]; this.say(m.namn + ' är besegrad!', 'boss'); const n = AREA_IDS[AREA_IDS.indexOf(a) + 1]; if (first) this.emit('modal', n ? { h: m.namn + ' är besegrad', p: `Vägen till ${AREAS[n].namn} är öppen. Du reser dit från kartan. Bossen går att möta igen efter ${RULES.bossKills} nya fiender.` } : { h: 'Askkungen har fallit', p: 'Alla tre platserna är klarade. Kvar finns allt du inte hittat än, och de builds du inte provat.' }); }
     else { g.kills[a] = (g.kills[a] || 0) + 1; const s = g.seen[m.namn] = (g.seen[m.namn] || 0) + 1; if (g.kills[a] === this.bossNeed(a)) this.say(AREAS[a].boss.namn + ' väntar på dig', 'boss'); }
     if (Qn && Qn.mob === m.namn && !Qn.done) { g.quest[a].n++; this.say(`${m.namn}: ${g.quest[a].n} av ${Qn.n}`, 'quest'); if (g.quest[a].n >= Qn.n) this.emit('questdone', Qn); }
-    this.roll(a + (this.isBoss ? ':boss' : this.isRare ? ':rare' : '')); this.gain(xp);
-    const J = !this.isBoss && THINGS.find(t => t.mob === m.namn); if (J && Math.random() < RULES.junkChance) { if (this.put(J.id)) this.emit('note', 'Väskan är full'); else this.say(J.namn, 'Skräp'); }
-    this.h.rage *= .8; this.onward(); this.save(true); this.emit('state');
+    this.roll(a + (e.boss ? ':boss' : e.rare ? ':rare' : '')); this.gain(xp);
+    const J = !e.boss && THINGS.find(t => t.mob === m.namn); if (J && Math.random() < RULES.junkChance) { if (this.put(J.id)) this.emit('note', 'Väskan är full'); else this.say(J.namn, 'Skräp'); }
+    this.save(true); this.emit('state');
   }
   roll(src) { for (const i of ITEMS) if (i.src === src && Math.random() < i.p) this.loot(i); }
   loot(i) {
@@ -849,7 +902,7 @@ class Game {
   cost(slot) { return 15 * this.g.lvl * ((this.g.plus[slot] || 0) + 1); }
   upgrade(slot) { const p = this.g.plus[slot] || 0, c = this.cost(slot); if (p >= 5 || this.g.guld < c) return; this.g.guld -= c; this.g.plus[slot] = p + 1; this.refresh(); this.emit('state'); this.save(); }
   gain(xp) { const g = this.g; if (!this.need()) return; g.xp += xp; while (this.need() && g.xp >= this.need()) { g.xp -= this.need(); g.lvl++; this.refresh(); this.h.hp = this.s.hp; this.say('Nivå ' + g.lvl + '!', 'level'); const a = Object.keys(ABILITIES).filter(k => ABILITIES[k].niva === g.lvl); for (const k of a) { this.say('Ny ability: ' + ABILITIES[k].namn, 'level'); if (g.prio.length < this.slots() && (!ABILITIES[k].skold || this.s.block)) g.prio.push(k); } for (const k in RANKS) { const i = RANKS[k].findIndex(r => r[0] === g.lvl); if (i > 0) this.say(`${ABILITIES[k].namn} når rang ${i + 1}`, 'level'); } if (g.lvl === MANUAL.niva) this.say('Ny knapp: Dråpslag', 'level'); this.emit('level', a); } if (!this.need()) g.xp = 0; }
-  lose() { const g = this.g; g.total.deaths++; if (this.isBoss) { g.need[g.area] = Math.max(0, (g.kills[g.area] || 0)) + 10; this.say(this.next.namn + ' var för stark. Besegra 10 till och försök igen.', 'bad'); } else this.say('Du föll mot ' + this.next.namn, 'bad'); this.f = null; this.wantRest = this.wantFood = false; this.phase = 'dead'; this.pt = 0; this.isBoss = false; this.corpse = null; this.save(); this.emit('state'); }
+  lose() { const g = this.g; g.total.deaths++; if (this.isBoss) { g.need[g.area] = Math.max(0, (g.kills[g.area] || 0)) + 10; this.say(this.next.namn + ' var för stark. Besegra 10 till och försök igen.', 'bad'); } else { const n = this.f?.foes.length || 1; this.say(n > 1 ? `Du föll mot ${n} fiender` : 'Du föll mot ' + (this.f?.mob || this.next).namn, 'bad'); } this.f = null; this.wantRest = this.wantFood = false; this.phase = 'dead'; this.pt = 0; this.isBoss = false; this.save(); this.emit('state'); }
   setPrio(p) { this.g.prio = p; if (this.f) this.f.prio = p; this.emit('state'); this.save(); }
   perHour(a) { const R = this.g.rate[a]; return R && R.t > 45 ? { xp: R.xp / R.t * 3600, guld: R.guld / R.t * 3600, k: R.k / R.t * 3600 } : null; }
 
@@ -882,12 +935,15 @@ Object.assign(ICON, {
   hem: svg(`<path fill="currentColor" d="M16 2l11 8-3 15-8 5-8-5L5 10z"/><path fill="none" stroke="#2a4a78" stroke-width="2.4" stroke-linecap="round" d="M16 20a4 4 0 114-4c0 4-4 7-8 5s-5-7-2-11 9-4 12-1"/>`), mat: svg(`<path fill="currentColor" d="M3 18C3 10 10 6 17 6s12 4 12 10c0 7-6 10-14 10S3 24 3 18z"/><path fill="none" stroke="#7a4a1c" stroke-width="2.2" stroke-linecap="round" d="M10 12l3 5M16 10l3 5M22 11l2 4"/>`),
   dryck: svg(`<path fill="currentColor" d="M12 3h8v3h-1v6c5 2 7 5 7 9 0 5-4 8-10 8S6 26 6 21c0-4 2-7 7-9V6h-1z"/><path fill="#e02c44" d="M9 20c4-2 9 2 14 0 0 4-2 6-7 6s-7-2-7-6z"/>`), vaska: svg(`<path fill="currentColor" d="M10 9c0-8 12-8 12 0h3l3 16c0 3-2 4-4 4H8c-2 0-4-1-4-4L7 9zm3 0h6c0-4-6-4-6 0z"/><path fill="none" stroke="#5a3618" stroke-width="2" d="M7 16h18"/><circle cx="16" cy="18" r="2.4" fill="#5a3618"/>`),
   klo: svg(`<path fill="currentColor" d="M24 3c4 10-1 23-16 26 6-6 6-10 5-15C12 8 17 3 24 3z"/>`), mynt: svg(`<ellipse cx="13" cy="20" rx="10" ry="7" fill="currentColor"/><ellipse cx="13" cy="18" rx="6" ry="3.6" fill="#4a4038"/><circle cx="23" cy="10" r="6" fill="currentColor"/><circle cx="23" cy="10" r="2.6" fill="#4a4038"/>`), sten: svg(`<path fill="currentColor" d="M4 21l5-12 10-4 9 9-2 11-13 4z"/><path fill="none" stroke="#4a4038" stroke-width="2" d="M9 9l6 8 13-3M15 17l-2 12"/>`), bok: svg(`<path fill="currentColor" d="M5 4h18a4 4 0 014 4v20H9a4 4 0 01-4-4z"/><path fill="none" stroke="#4a4038" stroke-width="2" d="M6 24h20M12 10h9M12 15h9"/>`),
+  pulla: svg(`<circle cx="9" cy="8" r="4" fill="currentColor"/><circle cx="23" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M3 20c0-8 12-8 12 0zM17 20c0-8 12-8 12 0z"/><path ${ln} d="M16 22v8M11 26l5 5 5-5"/>`),
+  klyvning: svg(`<path fill="currentColor" d="M2 21C6 7 19 2 30 8c-9 0-17 5-20 16z"/><path ${ln} d="M15 27l3-6M21 26l2-7M27 24l1-7"/>`), markslag: svg(`<path fill="currentColor" d="M12 2h8v9h5l-9 9-9-9h5z"/><path ${ln} d="M3 21c3 7 23 7 26 0M8 28h1M16 30h1M24 28h1"/>`), virvelvind: svg(`<path ${ln} d="M27 9C22 1 7 3 5 13c-1 8 7 14 14 11 6-2 7-10 1-12-4-1-7 2-6 5"/><path fill="currentColor" d="M30 3l-1 10-9-3z"/>`),
   vila: svg(`<path fill="currentColor" d="M17 2c1 6 7 8 7 14a8 8 0 01-16 0c0-4 2-5 3-8 2 1 3 3 3 4 2-3 3-6 3-10z"/><path ${ln} d="M5 29l22-5M27 29L5 24"/>`), upp: svg(`<path ${ln} d="M16 28V5M7 14l9-9 9 9"/>`),
 });
 const icoOf = i => i.typ ? ICON[i.ik || i.typ] : i.slot === 'vapen' ? (i.tva ? ICON.yxa : i.int < 2 ? ICON.dolk : ICON.vapen) : ICON[i.slot];
 const qc = q => 'q-' + { 'Skräp': 'j', Vanlig: 'v', Ovanlig: 'o', 'Sällsynt': 's', Episk: 'e' }[q];
 const DESC = {
-  krosshugg: l => { const r = rankOf('krosshugg', l); return `Ett tungt slag för ${Math.round(r[1] * 100)} % slagskada. Ignorerar ${Math.round(100 - r[2] * 100)} % av rustningen.`; }, rivsar: '30 % slagskada och 1 blödning. Passivt: autoattacker har 30 % chans att ge blödning.', stridsrop: '+25 ilska och 15 % mer skada i 12 s.',
+  krosshugg: l => { const r = rankOf('krosshugg', l); return `Ett tungt slag för ${Math.round(r[1] * 100)} % slagskada. Ignorerar ${Math.round(100 - r[2] * 100)} % av rustningen.`; }, klyvning: 'Träffar upp till tre fiender för 95 % slagskada. Används när minst två är framme.', markslag: 'Träffar alla för 50 % slagskada plus lite till från styrka. Fienderna slår 35 % långsammare i 8 s. Används när minst två är framme.', virvelvind: 'Snurrar och träffar alla fiender för 110 % slagskada. Används när minst två är framme.',
+  rivsar: '30 % slagskada och 1 blödning. Passivt: autoattacker har 30 % chans att ge blödning.', stridsrop: '+25 ilska och 15 % mer skada i 12 s.',
   skoldslag: 'Skada från block, rustning och styrka. Fienden slår 20 % svagare i 4 s.', avrattning: l => { const r = rankOf('avrattning', l); return `${Math.round(r[1] * 100)} % slagskada på fiender under 30 % liv. Ignorerar ${Math.round(100 - r[2] * 100)} % av rustningen.`; }, blodfrossa: 'Kräver 4 blödningar. Förbrukar dem för stor skada och läker 2 % per blödning.',
   vedergallning: '+50 % blockchans i 7 s. Passivt: varje block slår tillbaka.', raseri: '35 % snabbare slag i 10 s, men 10 % mer skada mottagen.',
 };
@@ -964,7 +1020,7 @@ const quick = ref => { const [f, k] = ref, x = at(ref); if (!x) return; const i 
 function drawAbil() {
   const g = G.g, p = g.prio;
   $('#prio').innerHTML = p.map((k, i) => `<li class="${G.canCast(k) ? '' : 'no'}"><span class="ico a-${k}">${ICON[k]}</span><div><strong>${ABILITIES[k].namn}</strong><span>${G.canCast(k) ? `${ABILITIES[k].rage ? ABILITIES[k].rage + ' ilska, ' : ''}${ABILITIES[k].cd} s cooldown` : 'Kräver sköld'}</span></div><button data-mv="${i},-1" ${i ? '' : 'disabled'} aria-label="Flytta upp">${svg(`<path ${ln} d="M7 20l9-9 9 9"/>`)}</button><button data-mv="${i},1" ${i < p.length - 1 ? '' : 'disabled'} aria-label="Flytta ner">${svg(`<path ${ln} d="M7 12l9 9 9-9"/>`)}</button></li>`).join('') || `<li class="mut">${g.lvl < 2 ? 'Du kan bara slå vanliga slag än. Första abilityn kommer på nivå 2.' : 'Inga valda. Krigaren slår bara vanliga slag.'}</li>`; $('#slotinfo').textContent = G.slots() < 4 ? `Du har ${G.slots()} av 4 platser. Nästa öppnas på nivå ${SLOT_LEVELS[G.slots()]}.` : 'Krigaren använder den översta som är redo.';
-  $('#abils').innerHTML = Object.entries(ABILITIES).map(([k, a]) => { const has = p.includes(k), lk = a.niva > g.lvl; return `<div class="alt${lk ? ' lock' : ''}"><span class="ico a-${k}">${ICON[k]}</span><div><strong>${a.namn}${rk(k)}</strong><span>${desc(k)}</span><span class="mut">${a.rage ? a.rage + ' ilska, ' : ''}${a.cd} s cooldown${a.skold ? ', kräver sköld' : ''}</span></div>${lk ? `<span class="mut">Nivå ${a.niva}</span>` : `<button class="${has ? 'ghost' : ''}" data-tog="${k}" ${!has && p.length >= G.slots() ? 'disabled' : ''}>${has ? 'Ta bort' : 'Välj'}</button>`}</div>`; }).join('');
+  $('#abils').innerHTML = Object.entries(ABILITIES).map(([k, a]) => { const has = p.includes(k), lk = a.niva > g.lvl; return `<div class="alt${lk ? ' lock' : ''}"><span class="ico a-${k}">${ICON[k]}</span><div><strong>${a.namn}${rk(k)}</strong><span>${desc(k)}</span><span class="mut">${a.rage ? a.rage + ' ilska, ' : ''}${a.cd} s cooldown${a.skold ? ', kräver sköld' : ''}${a.aoe ? ', flera mål' : ''}</span></div>${lk ? `<span class="mut">Nivå ${a.niva}</span>` : `<button class="${has ? 'ghost' : ''}" data-tog="${k}" ${!has && p.length >= G.slots() ? 'disabled' : ''}>${has ? 'Ta bort' : 'Välj'}</button>`}</div>`; }).join('');
   drawDmg();
 }
 function drawDmg() { const s = {}; for (const b of G.dmg) for (const k in b.s) s[k] = (s[k] || 0) + b.s[k]; const r = Object.entries(s).sort((a, b) => b[1] - a[1]), t = r.reduce((a, b) => a + b[1], 0); $('#dmg').innerHTML = r.length ? r.map(([k, v]) => `<div class="dr"><span>${k}</span><div class="bar"><i style="width:${v / r[0][1] * 100}%"></i></div><b>${Math.round(v / t * 100)} %</b></div>`).join('') : '<p class="mut">Slåss en stund så visas det här.</p>'; }
@@ -998,7 +1054,7 @@ function settings() {
   <h4>Totalt</h4><p>Besegrade fiender: ${nf(T.kills)}. Förluster: ${nf(T.deaths)}. Speltid: ${kd(T.time / 3600)} h.</p><button class="ghost" id="rst">Börja om från början</button>`, 'Stäng');
 }
 function boot(save, ms) {
-  G = new Game(save); G.on = { ev: e => stage.event(e, G.next), foe: () => { stage.newFoe(); drawIf('strid'); }, log: () => (tab === 'strid' || wideQ.matches) && drawLog(), state: () => redraw(), level: a => { stage.ring('#ffe0a0', 'h'); if (a.length) $('[data-t=abil] u').hidden = false; const n = [...a.map(k => ABILITIES[k].namn), ...(G.g.lvl === MANUAL.niva ? ['Dråpslag'] : [])]; levelUp(G.g.lvl, n); }, questdone: q => toast('Uppdrag klart: ' + q.h, 'quest'), loot: ({ i }) => toast(i.namn, qc(i.kval)), note: t => toast(t), home: () => show('strid'), modal: m => modal(m.h, `<p>${m.p}</p>`) };
+  stage.clear(); G = new Game(save); G.on = { ev: e => stage.event(e, G.next), foe: () => drawIf('strid'), log: () => (tab === 'strid' || wideQ.matches) && drawLog(), state: () => redraw(), level: a => { stage.ring('#ffe0a0', 'h'); if (a.length) $('[data-t=abil] u').hidden = false; const n = [...a.map(k => ABILITIES[k].namn), ...(G.g.lvl === MANUAL.niva ? ['Dråpslag'] : [])]; levelUp(G.g.lvl, n); }, questdone: q => toast('Uppdrag klart: ' + q.h, 'quest'), loot: ({ i }) => toast(i.namn, qc(i.kval)), note: t => toast(t), home: () => show('strid'), modal: m => modal(m.h, `<p>${m.p}</p>`) };
   if (save && ms) G.away(ms);
   redraw(true); show(tab); if (!save) questModal(G.quest());
 }
@@ -1009,14 +1065,18 @@ let toastT; function toast(t, c = '') { const e = $('#toast'); e.textContent = t
 /* ---------- loop ---------- */
 function bars() {
   const f = G.f, h = G.h, s = G.s, set = (id, v) => { $(id).style.transform = `scaleX(${cl(v)})`; }; set('#hhp', h.hp / s.hp); $('#hhpt').textContent = `${nf(Math.max(0, h.hp))} / ${nf(s.hp)}`; set('#hrg', h.rage / 100); $('#hrgt').textContent = `Ilska ${Math.floor(h.rage)}`;
-  const m = G.next, on = G.phase === 'fight' || (G.phase === 'walk' && G.pt > .7); $('#foe').classList.toggle('off', !on); if (on) { $('#fn').textContent = m.namn; $('#fl').textContent = m.niva; $('#fl').className = 'lv ' + (m.niva > G.g.lvl + 2 ? 'hard' : m.niva < G.g.lvl - 2 ? 'easy' : ''); $('#fn').className = G.isBoss ? 'boss' : G.isRare ? 'rare' : ''; set('#ehp', f ? f.ehp / m.hp : 1); $('#ehpt').textContent = nf(Math.max(0, f ? f.ehp : m.hp)); $('#bl').textContent = f && f.bleed ? 'Blödning ' + f.bleed : ''; }
+  const m = f ? f.mob : G.next, u = f && f.cur, on = G.phase === 'fight' || (G.phase === 'walk' && G.pt > .7); $('#foe').classList.toggle('off', !on); if (on) { $('#fn').textContent = m.namn; $('#fl').textContent = m.niva; $('#fl').className = 'lv ' + (m.niva > G.g.lvl + 2 ? 'hard' : m.niva < G.g.lvl - 2 ? 'easy' : ''); $('#fn').className = (u ? u.boss : G.isBoss) ? 'boss' : (u ? u.rare : G.isRare) ? 'rare' : ''; set('#ehp', f ? f.ehp / m.hp : 1); $('#ehpt').textContent = nf(Math.max(0, f ? f.ehp : m.hp)); $('#bl').textContent = f && f.bleed ? 'Blödning ' + f.bleed : ''; }
   $('#st').textContent = G.phase === 'rest' ? (G.eating ? 'Äter' : 'Vilar') : G.phase === 'dead' ? `Uppe om ${Math.ceil(RULES.deathPause - G.pt)} s` : 'Krigaren'; $('#stage').classList.toggle('dead', G.phase === 'dead'); $('#stage').classList.toggle('by', !!G.g.by); actBar();
+  // övriga fiender: små plåtar att trycka på för att byta mål
+  const L = f ? f.foes.filter(e => e !== f.cur) : [], ak = L.map(e => e.id + (f.t < e.at ? '~' : '')).join(); if (ak !== addK) { addK = ak; $('#adds').innerHTML = L.map(e => `<button data-aim="${e.id}" class="${f.t < e.at ? 'come' : ''}${e.rare ? ' rare' : ''}" aria-label="Byt mål till ${e.mob.namn}"><i></i><span>${e.mob.namn}</span></button>`).join(''); } L.forEach((e, i) => $('#adds').children[i].firstChild.style.transform = `scaleX(${cl(e.ehp / e.mob.hp)})`);
   const sj = G.g.sjuk > 0 && G.phase !== 'dead' ? Math.ceil(G.g.sjuk) : 0; if ($('#deb').dataset.left !== '' + sj) { $('#deb').dataset.left = sj; $('#deb').hidden = !sj; $('#deb b').textContent = `${sj / 60 | 0}:${String(sj % 60).padStart(2, '0')}`; }
   const chg = f && f.charging; $('#chg').hidden = !chg; if (chg) $('#chg i').style.width = (1 - (f.charging - f.t) / RULES.chargeTime) * 100 + '%';
   const cd = Math.max(0, h.cd.manual || 0), b = $('#drap'); b.classList.toggle('ready', cd <= 0 && G.phase === 'fight'); b.classList.toggle('now', !!chg && cd <= 0); $('#drap i').style.height = cd / MANUAL.cd * 100 + '%'; $('#drap').hidden || ($('#drap small').textContent = cd > 0 ? Math.ceil(cd) + ' s' : chg ? 'Avbryt nu!' : '180 % slagskada');
   if (tab === 'strid' || wideQ.matches) document.querySelectorAll('[data-ab]').forEach(e => { const k = e.dataset.ab, c = Math.max(0, h.cd[k] || 0); e.querySelector('i').style.height = c / ABILITIES[k].cd * 100 + '%'; e.querySelector('b').textContent = c > .05 ? Math.ceil(c) : ''; e.classList.toggle('hot', stage.useK === k && stage.t - stage.useT < .35); });
 }
+let addK = '', pullK = '';
 let actK = ''; function actBar() {
+  const pn = G.f ? G.f.foes.length : 0, pc = G.canPull(), pk = pn + '' + pc; if (pk !== pullK) { pullK = pk; const b = $('#pull'); b.hidden = !!G.g.by; b.disabled = !pc; b.innerHTML = `${ICON.pulla}<small>Pulla</small><b>${pn}/${RULES.maxFoes}</b>`; } if ($('#pull').hidden !== !!G.g.by) $('#pull').hidden = !!G.g.by;
   const h = G.h, R = G.phase === 'rest', f = h.hp / G.s.hp, n = G.count('dryck'), c = Math.max(0, h.cd.dryck || 0), dead = G.phase === 'dead', fu = h.hp >= G.s.hp, k = [R, G.wantRest, f < .4, n, Math.ceil(c), dead, fu].join(); if (k === actK) return; actK = k;
   const a = $('#rest'), b = $('#pot'); a.innerHTML = ICON.vila + `<small>${R ? 'Res dig' : G.wantRest ? 'Efteråt' : 'Vila'}</small>`; a.className = 'act' + (R || G.wantRest ? ' on' : f < .4 && !dead ? ' need' : ''); a.setAttribute('aria-pressed', !!(R || G.wantRest)); a.disabled = dead || (fu && !R && !G.wantRest);
   b.innerHTML = `<i style="height:${c / RULES.potionCd * 100}%"></i>${ICON.dryck}<small>${c > 0 ? Math.ceil(c) + ' s' : 'Dryck'}</small><b>${n}</b>`; b.disabled = !n || c > 0 || dead || fu;
@@ -1029,7 +1089,7 @@ function frame(now) {
   if (stage.freeze > 0 && sp === 1) { stage.freeze -= dt; dt = dt * .08; }
   acc += dt * sp; let n = 0; while (acc >= .1 && n++ < 12) { acc -= .1; G.tick(press); press = false; } if (acc > .1) acc = 0;
   const p = G.phase, pt = G.pt + acc;
-  stage.draw({ area: G.g.by ? 'by' : G.g.area, phase: p, left: (p === 'dead' ? RULES.deathPause : RULES.walkTime) - pt, f: G.f, sub: Math.min(acc, .1), foe: p === 'fight' || p === 'walk' ? G.next : null, cor: G.corpse, corT: G.corpseT + acc, gear: G.gear, speed: sp, shakeOn: G.g.opt.shake }, dt); foeFace(); if (stage.hk !== pk) portraits();
+  stage.draw({ area: G.g.by ? 'by' : G.g.area, phase: p, left: (p === 'dead' ? RULES.deathPause : RULES.walkTime) - pt, f: G.f, sub: Math.min(acc, .1), units: G.units(), cur: p === 'fight' ? G.f.cur?.id : G.uid, corT: G.corpseT + acc, gear: G.gear, speed: sp, shakeOn: G.g.opt.shake }, dt); foeFace(); if (stage.hk !== pk) portraits();
   bars(); if ((slow += dt) > 5) { slow = 0; drawIf('abil'); G.save(true); }
 }
 document.addEventListener('click', e => {
@@ -1037,7 +1097,7 @@ document.addEventListener('click', e => {
   if (d.t) show(d.t); else if (d.tab) show(d.tab); else if (d.do) act(d.do); else if (d.sl) { if (!dragged || !e.detail) openTip(d.sl.split(':')); } else if (d.shop) { shopTab = d.shop; drawShop(); } else if (d.eq) G.equip(d.eq); else if (d.keep) { G.found = G.found.filter(x => x !== d.keep); redraw(); }
   else if (d.mv) { const [i, s] = d.mv.split(',').map(Number), p = [...G.g.prio]; [p[i], p[i + s]] = [p[i + s], p[i]]; G.setPrio(p); drawAbil(); } else if (d.tog) { const p = G.g.prio; G.setPrio(p.includes(d.tog) ? p.filter(x => x !== d.tog) : [...p, d.tog]); drawAbil(); }
   else if (d.go) { G.travel(d.go); redraw(true); show('strid'); } else if (d.sp) { G.g.opt.speed = +d.sp; document.querySelectorAll('[data-sp]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-  else if (b.id === 'call') { G.callBoss(); drawStrid(); $('#p-strid').scrollTop = 0; } else if (b.id === 'flee') { G.flee(); drawStrid(); } else if (b.id === 'cog') settings(); else if (b.id === 'deb') modal('Uppståndelsesjuka', `<p>Du föll i strid. I ${RULES.sickTime / 60} minuter har du ${RULES.sickPart * 100} % mindre liv, styrka och slagskada.</p><p class="mut">Tiden står stilla när spelet är stängt. Faller du igen börjar den om.</p>`, 'Stäng'); else if (b.id === 'rest') G.rest(); else if (b.id === 'pot') G.use('dryck'); else if (b.id === 'readq') questModal(G.quest(), '', 'Stäng'); else if (b.id === 'claim') { const q = G.claim(), n = G.quest(); if (n) questModal(n, `<p class="got">Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld.</p>`); else modal('Alla uppdrag klara', `<p>Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld. ${AREAS[G.g.area].namn} har inget mer att be dig om.</p>`, 'Fortsätt', 'parch'); } else if (b.id === 'mok') $('#dlg').close();
+  else if (b.id === 'call') { G.callBoss(); drawStrid(); $('#p-strid').scrollTop = 0; } else if (b.id === 'flee') { G.flee(); drawStrid(); } else if (b.id === 'cog') settings(); else if (b.id === 'deb') modal('Uppståndelsesjuka', `<p>Du föll i strid. I ${RULES.sickTime / 60} minuter har du ${RULES.sickPart * 100} % mindre liv, styrka och slagskada.</p><p class="mut">Tiden står stilla när spelet är stängt. Faller du igen börjar den om.</p>`, 'Stäng'); else if (b.id === 'pull') G.pull(); else if (d.aim) G.f?.aim(+d.aim); else if (b.id === 'rest') G.rest(); else if (b.id === 'pot') G.use('dryck'); else if (b.id === 'readq') questModal(G.quest(), '', 'Stäng'); else if (b.id === 'claim') { const q = G.claim(), n = G.quest(); if (n) questModal(n, `<p class="got">Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld.</p>`); else modal('Alla uppdrag klara', `<p>Du fick ${nf(q.xp)} XP och ${nf(q.guld)} guld. ${AREAS[G.g.area].namn} har inget mer att be dig om.</p>`, 'Fortsätt', 'parch'); } else if (b.id === 'mok') $('#dlg').close();
   else if (b.id === 'cpy') { const t = $('#sav'); t.select(); (navigator.clipboard?.writeText(t.value) || Promise.reject()).then(() => $('#smsg').textContent = 'Kopierad.', () => $('#smsg').textContent = 'Markerad. Kopiera den själv från rutan.'); }
   else if (b.id === 'imp') { try { const s = JSON.parse(atob($('#sav').value.trim())); if (s.v !== 1 || !Array.isArray(s.own)) throw 0; $('#dlg').close(); boot(s, 0); G.save(); } catch { $('#smsg').textContent = 'Texten gick inte att läsa. Klistra in hela sparfilen.'; } }
   else if (b.id === 'rst') { if (b.dataset.sure) { $('#dlg').close(); boot(null, 0); G.save(); show('strid'); } else { b.dataset.sure = 1; b.textContent = 'Säker? Allt försvinner. Tryck igen.'; } }
@@ -1058,7 +1118,7 @@ document.addEventListener('click', e => {
 }
 $('#drap').addEventListener('pointerdown', e => { e.preventDefault(); if (G.phase === 'fight') press = true; });
 $('#drap').addEventListener('keydown', e => { if (e.key === 'Enter' && G.phase === 'fight') press = true; });
-document.addEventListener('keydown', e => { if (e.code === 'Space' && !document.querySelector('dialog[open]') && !/TEXTAREA|INPUT/.test(e.target.tagName)) { e.preventDefault(); if (G.phase === 'fight' && !e.repeat) press = true; } });
+document.addEventListener('keydown', e => { if (e.code === 'KeyE' && !e.repeat && !document.querySelector('dialog[open]') && !/TEXTAREA|INPUT/.test(e.target.tagName)) G.pull(); if (e.code === 'Space' && !document.querySelector('dialog[open]') && !/TEXTAREA|INPUT/.test(e.target.tagName)) { e.preventDefault(); if (G.phase === 'fight' && !e.repeat) press = true; } });
 document.addEventListener('change', e => { if (e.target.id === 'oshake') { G.g.opt.shake = e.target.checked; G.save(); } });
 let hid = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { hid = Date.now(); G.save(); } else if (hid) { const ms = Date.now() - hid; hid = 0; lastT = performance.now(); G.away(ms); redraw(true); } });
 addEventListener('pagehide', () => G.save()); wideQ.addEventListener('change', () => redraw(true));
