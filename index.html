@@ -1748,7 +1748,7 @@ function settings() {
   const o = G.g.opt, T = G.g.total; modal('Inställningar', `<button class="ghost" id="bytk">Byt karaktär</button><label class="chk"><input type="checkbox" id="oshake" ${o.shake ? 'checked' : ''}> Skärmen skakar vid tunga slag</label>
   <h4>Testläge: hastighet</h4><div class="seg">${[1, 3, 10].map(v => `<button data-sp="${v}" aria-pressed="${o.speed === v}">${v}×</button>`).join('')}</div><p class="mut">Snabbspolar hela spelet, för att prova senare nivåer utan att vänta.</p>
   <h4>Sparfil</h4><textarea id="sav" rows="3" spellcheck="false" aria-label="Sparfil som text">${btoa(JSON.stringify(G.data()))}</textarea><div class="btns"><button id="cpy">Kopiera</button><button class="ghost" id="imp">Läs in texten</button></div><p class="mut" id="smsg">Sparas automatiskt i den här webbläsaren.</p>
-  <h4>Totalt</h4><p>Besegrade fiender: ${nf(T.kills)}. Förluster: ${nf(T.deaths)}. Speltid: ${kd(T.time / 3600)} h.</p><button class="ghost" id="rst">Börja om med ${KL.namn.toLowerCase()}</button>`, 'Stäng');
+  <h4>Totalt</h4><p>Besegrade fiender: ${nf(T.kills)}. Förluster: ${nf(T.deaths)}. Speltid: ${kd(T.time / 3600)} h.</p><p class="mut">Spelets version: ${new Date(document.lastModified).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })}</p><button class="ghost" id="rst">Börja om med ${KL.namn.toLowerCase()}</button>`, 'Stäng');
 }
 function boot(save, ms, kl) {
   stage.clear(); for (const k in sel) delete sel[k]; G = new Game(save, kl); mem(AKTIV, KL.id); G.on = { ev: e => stage.event(e, G.next), foe: () => drawIf('strid'), log: () => (tab === 'strid' || wideQ.matches) && drawLog(), state: () => redraw(), level: a => { stage.ring('#ffe0a0', 'h'); if (a.length) $('[data-t=abil] u').hidden = false; const n = [...a.map(k => ABILITIES[k].namn), ...(G.g.lvl === MANUAL.niva ? [MANUAL.namn] : []), ...(isHax() && G.g.lvl === RULES.petLvl ? ['att frammana en demon'] : [])]; if (G.g.lvl === RULES.talLvl) G.say(`Talanger är upplåsta: ${G.talFree()} poäng att lägga ut`, 'level'); levelUp(G.g.lvl, n); }, mast: n => { stage.ring('#ffe0a0', 'h'); toast(`Mästarnivå ${n}: +1 % liv och skada`, 'quest'); }, questdone: q => toast('Uppdrag klart: ' + q.h, 'quest'), loot: ({ i }) => toast(i.namn, qc(i.kval)), note: t => toast(t), home: () => show('strid'), auto: autoModal, modal: m => modal(m.h, `<p>${m.p}</p>`) };
@@ -1882,6 +1882,21 @@ const start = d => {
 $('#dlg').addEventListener('cancel', e => { if ($('#dlg').classList.contains('pick')) e.preventDefault(); });
 window.claude?.hot?.snapshot?.(() => G ? G.data() : {}); window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
 
+</script>
+<script>
+// Appen kan ligga kvar i minnet i dagar. Finns en nyare version på nätet sparas spelet och sidan laddas om, mellan två strider.
+if (location.protocol.startsWith('http')) {
+  const mina = [...document.scripts].filter(s => !s.src && s !== document.currentScript).map(s => s.textContent); let sist = 0, ny = false;
+  const kolla = async () => {
+    if (ny || document.hidden || Date.now() - sist < 60000) return; sist = Date.now();
+    try {
+      const r = await fetch(location.pathname, { cache: 'no-cache' }); if (!r.ok) return; const t = (await r.text()).replace(/\r\n?/g, '\n'); if (!t.includes('id="app"') || !t.trimEnd().endsWith('</html>') || mina.every(m => t.includes(m))) return;
+      const id = (r.headers.get('last-modified') || '') + t.length; if (sessionStorage.getItem('krigaren.laddad') === id) return; // en omladdning per version räcker
+      ny = true; const byt = setInterval(() => { if (G.fighting() || document.querySelector('dialog[open]')) return; clearInterval(byt); sessionStorage.setItem('krigaren.laddad', id); G.save(); location.reload(); }, 500);
+    } catch { }
+  };
+  kolla(); setInterval(kolla, 300000); document.addEventListener('visibilitychange', kolla); addEventListener('pageshow', kolla);
+}
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
