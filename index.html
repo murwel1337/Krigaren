@@ -1677,7 +1677,7 @@ class Game {
   fighting() { return this.phase === 'fight'; }
   rest() {
     if (this.phase === 'dead') return; if (this.phase === 'rest') { this.wantRest = false; this.startWalk(); this.save(); return; } if (this.fighting()) return this.emit('note', 'Du kan inte vila i strid');
-    if (!this.low()) this.emit('note', 'Du är redan utvilad'); else { this.wantRest = true; this.onward(); } this.emit('state');
+    if (!this.low()) this.emit('note', 'Du är redan utvilad'); else { this.wantRest = true; if (this.phase === 'walk' && this.isBoss && !this.g.grotta) this.wantBoss = true; this.onward(); } this.emit('state');
   }
   startRest() { this.phase = 'rest'; this.pt = 0; this.f = null; this.wantRest = this.eating = false; this.isBoss = this.isRare = false; this.emit('foe'); if (this.wantFood) this.eat(); }
   emit(n, x) { this.on[n]?.(x); }
@@ -1709,9 +1709,11 @@ class Game {
   canCast(k) { const a = ABILITIES[k]; return a && a.niva <= this.g.lvl && (!a.skold || this.s.block > 0); }
 
   startWalk() { this.uid = (this.uid || 0) + 1000; this.eating = this.wantFood = false; this.pt = 0; this.f = null; if (this.g.by) { this.phase = 'by'; this.isBoss = this.isRare = this.wantBoss = false; this.emit('foe'); this.emit('state'); return; } this.phase = 'walk'; const A = zone(this.zid()); this.isBoss = false; this.isRare = false; this.flock = [];
-    if (this.g.grotta) this.nastaDjup(); else if (this.wantBoss && this.bossHere()) { this.next = AREAS[this.g.area].boss; this.isBoss = true; } else if (Math.random() < RULES.rareChance) { this.next = A.rare; this.isRare = true; } else this.next = pickMob(this.zid(), this.g.lvl, this.quest()?.mob); this.wantBoss = false; this.emit('foe'); }
+    if (this.g.grotta) this.nastaDjup(); else if (this.wantBoss && this.bossHere()) { this.next = AREAS[this.g.area].boss; this.isBoss = true; } else this.nasta(A); this.wantBoss = false; this.emit('foe'); }
+  // Fienden som väntar på en plats är bestämd tills striden börjar. Den byts inte ut om man vilar, reser bort eller startar om spelet.
+  nasta(A) { const V = this.g.vantar ||= {}, z = this.zid(), v = V[z]; let m = v && (v.r ? A.rare : A.mobs.find(m => m.namn === v.n)); if (m) this.isRare = !!v.r; else { this.isRare = Math.random() < RULES.rareChance; m = this.isRare ? A.rare : pickMob(z, this.g.lvl, this.quest()?.mob); V[z] = this.isRare ? { r: 1 } : { n: m.namn }; } this.next = m; }
   // Avgrunden: g.grotta = { n: djup, s: vilken av de åtta striderna }. g.djup.max är det djupaste som klarats.
-  nastaDjup() { const { n, s } = this.g.grotta, k = AVGRUND.steg[s], ny = () => djupMob(MOBB(AVGRUND.mobs[Math.random() * AVGRUND.mobs.length | 0]), n); this.wantBoss = false; if (k === 'p') { this.next = ny(); this.flock = Array.from({ length: s < 3 ? 1 : 2 }, ny); } else { this.next = djupMob(AVGRUND.boss[k], n, true); this.isBoss = true; } }
+  nastaDjup() { const { n, s } = this.g.grotta, k = AVGRUND.steg[s], V = this.g.vantar ||= {}; this.wantBoss = false; if (k === 'p') { if (V.djup?.k !== n + ':' + s || !V.djup.L.every(MOBB)) V.djup = { k: n + ':' + s, L: Array.from({ length: s < 3 ? 2 : 3 }, () => AVGRUND.mobs[Math.random() * AVGRUND.mobs.length | 0]) }; [this.next, ...this.flock] = V.djup.L.map(m => djupMob(MOBB(m), n)); } else { this.next = djupMob(AVGRUND.boss[k], n, true); this.isBoss = true; } }
   djupOppet() { return !!this.g.boss.borg && this.g.lvl >= RULES.maxLevel; }
   djupVidare() {
     const g = this.g, G = g.grotta; if (++G.s < AVGRUND.steg.length) return; const n = G.n, ny = n > g.djup.max, guld = Math.round(400 * (1 + .25 * n)), xp = Math.round(3000 * (1 + .1 * n)); g.djup.max = Math.max(g.djup.max, n); g.guld += guld; this.say(`Avgrunden, djup ${n} är klarat!`, 'boss'); this.gain(xp); g.grotta = { n: n + 1, s: 0 };
@@ -1721,6 +1723,7 @@ class Game {
   units() { return this.phase === 'fight' ? this.f.foes : this.phase === 'walk' ? [this.next, ...this.flock].map((mob, i) => ({ id: this.uid + i, mob })) : []; }
   roam() { const A = zone(this.zid()), rare = Math.random() < RULES.rareChance; return { mob: rare ? A.rare : pickMob(this.zid(), this.g.lvl, this.quest()?.mob), rare }; }
   startFight() {
+    if (!this.isBoss) delete this.g.vantar?.[this.g.grotta ? 'djup' : this.zid()];
     this.phase = 'fight'; this.pt = 0; this.f = createFight(this.g.lvl, this.s, this.g.prio, this.next, this.h, { boss: this.isBoss, rare: this.isRare, id: this.uid, auto: this.autoOn() }); const hw = KL.id === 'hax'; this.flock.forEach((m, i) => this.f.join(m, { wait: (hw ? RULES.range : 0) + .5 * (i + 1), sen: .5 * (i + 1), idle: hw })); if (this.pre) { this.f.cast(this.pre); this.pre = null; } if (this.isRare) this.say(this.next.namn + ' dyker upp!', 'rare');
     this.pullAt = 0; this.addAt = !this.isBoss && !this.g.grotta && this.g.lvl >= 3 && Math.random() < RULES.addChance ? 2 + Math.random() * 4 : 0; this.emit('foe');
   }
