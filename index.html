@@ -579,7 +579,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   // Häxmästaren: formler går genom rustning. Bultar flyger en stund innan de träffar.
   const ELD = ['Antändning', 'Eldregn', 'Skuggbränna'], tick = k => DOTS[k].tick / (T('klocka') ? 1.3 : 1); f.tick = tick;
   const spell = (e, k, namn, o) => hitE(e, f.s.sp * k * (T('kraft') && petUp() ? 1 + .04 * T('kraft') : 1) * (ELD.includes(namn) ? 1 + .12 * T('elds') : 1), namn, { noarm: 1, ...o }), addDot = (e, k) => { wake(e); const D = DOTS[k]; e.dots[k] = { next: f.t + tick(k), end: f.t + D.dur + .01, n: 0 }; };
-  const shoot = (e, k, fn) => { const w = .12 + Math.max(0, e.at - f.t) * e.vel / 26; f.shots.push({ at: f.t + w, e, fn }); emit('shot', { k, u: e.id, w }); };
+  const shoot = (e, k, fn) => { const w = .12 + Math.max(0, e.at - f.t) * e.vel / 26; f.shots.push({ at: f.t + w, e, k, fn }); emit('shot', { k, u: e.id, w }); };
   f.dotDmg = (k, n) => f.s.sp * DOTS[k].k * (RANKS[k] ? rankOf(k, f.level)[1] : 1) * (k === 'plaga' ? .5 + Math.min(n, 8) * .125 : 1) * (1 + .07 * T('rota')) * (k === 'antand' ? 1 + .12 * T('elds') : 1);
   f.cost = k => Math.round((ABILITIES[k].mana || 0) * baseMana(f.level) * (1 - .06 * T('spar'))); f.castTime = k => k === 'skuggbult' && f.kaos ? .01 : ABILITIES[k].cast / (1 + f.s.hast / 100 + (f.t < f.rasEnd ? .3 : 0)) * (f.t < f.kylEnd ? 1.25 : 1);
   const tung = () => 1 + .08 * T('tung');
@@ -609,7 +609,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   const whyHx = (k, a, auto) => {
     const e = f.cur, D = DOTS[k], S = f.s.sp; if (h.mana < f.cost(k)) return 'För lite mana'; if (!e || !can(e)) return 'Ingen fiende inom räckhåll'; if (k === 'livstapp' && h.hp < f.s.hp * .2) return 'Du har för lite liv'; if (k === 'skrack' && e.boss) return 'Bossar går inte att skrämma';
     if (k === 'skuggbranna' && e.ehp > e.mob.hp * (f.s.unik.has('fjader') ? .4 : .25)) return 'Fienden har för mycket liv'; if (!auto) return null;
-    if (D && (e.dots[k] || e.ehp < S * (k === 'plaga' ? 5 : 3.5))) return 'Ligger redan på'; if (k === 'livstapp' && (h.mana > f.s.mana * .3 || h.hp < f.s.hp * .5)) return 'Behövs inte'; if (k === 'skrack' && (near().length < 2 || e.fear > f.t)) return 'Väntar på fler fiender'; if (k === 'livsstold' && h.hp > f.s.hp * .65) return 'Behövs inte'; if (a.aoe && f.foes.filter(can).length < 2) return 'Väntar på fler fiender'; return null;
+    if (D && (e.dots[k] || f.shots.some(x => x.k === k && x.e === e) || e.ehp < S * (k === 'plaga' ? 5 : 3.5))) return 'Ligger redan på'; if (k === 'livstapp' && (h.mana > f.s.mana * .3 || h.hp < f.s.hp * .5)) return 'Behövs inte'; if (k === 'skrack' && (near().length < 2 || e.fear > f.t)) return 'Väntar på fler fiender'; if (k === 'livsstold' && h.hp > f.s.hp * .65) return 'Behövs inte'; if (a.aoe && f.foes.filter(can).length < 2) return 'Väntar på fler fiender'; return null;
   };
   f.why = (k, auto) => {
     const a = ABILITIES[k], e = f.cur; if (!a || a.niva > f.level) return 'Den kan du inte än'; if (f.run) return 'Du flyr'; if (a.skold && !f.s.block) return 'Kräver sköld'; if (h.cd[k] > 1e-6) return 'Inte redo än'; if (hx) return whyHx(k, a, auto); if (h.rage < a.rage) return 'För lite ilska'; if (!e || !here(e)) return 'Ingen fiende framme';
