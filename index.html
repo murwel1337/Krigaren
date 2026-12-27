@@ -123,7 +123,7 @@ const RULES = {
   manaRegen: .03, manaFight: .012, range: 2.8, // häxmästaren: mana per sekund (andel), och hur många sekunder fienden behöver springa för att nå fram
   petLvl: 2, petHp: .65, petBorta: 15, petRegen: .04, petTank: .5, petFart: 9, // petFart: meter per sekund när den springer mot målet. demonen: nivå, liv jämfört med dig, sekunder borta, läkning per sekund utanför strid, andel av slagen den tar
   mastXp: m => 24000 + 2000 * m, // efter högsta nivån: XP till nästa mästarnivå
-  talLvl: 5, // talangerna låses upp, med poängen för alla nivåer hittills
+  talLvl: 5, // första talangpoängen, sedan en per nivå
   talKost: l => 5 * l * l, // guld för att glömma talangerna
   xpFor: l => Math.round(280 * Math.pow(l, 2)),
   xpFactor: (hero, mob) => Math.max(0.1, 1 - 0.2 * Math.max(0, hero - mob - 2)), // svagare fiender ger mindre XP
@@ -179,7 +179,7 @@ const rankOf = (k, lvl) => RANKS[k][rank(k, lvl)];
 
 // Talanger: låses upp på nivå 5 med fyra poäng, sedan en per nivå. Tre inriktningar per klass. [id, namn, högst, ikon, text]
 // De två första är öppna direkt, nästa två kräver 3 poäng i inriktningen och den sista 6.
-const TALREQ = [0, 0, 3, 3, 6];
+const TALREQ = [0, 0, 3, 3, 5]; // på högsta nivån har man sex poäng, så mästartalangen går precis att nå
 const TALANG = {
   krigare: [
     { id: 'vapen', namn: 'Vapen', om: 'Hårda hugg och djupa sår.', t: [
@@ -1372,10 +1372,10 @@ class Game {
   }
   zid(a = this.g.area) { return a + ':' + this.g.zon[a]; }
   // Talanger
-  talPts() { return this.g.lvl < RULES.talLvl ? 0 : this.g.lvl - 1; }
+  talPts() { return Math.max(0, this.g.lvl - RULES.talLvl + 1); }
   talIn(T) { return T.t.reduce((a, t) => a + (this.g.tal[t[0]] || 0), 0); }
   talFree() { return this.talPts() - TALANG[KL.id].reduce((a, T) => a + this.talIn(T), 0); }
-  fixTal() { const o = {}; for (const T of TALANG[KL.id]) for (const t of T.t) { const n = Math.min(t[2], this.g.tal[t[0]] | 0); if (n > 0) o[t[0]] = n; } this.g.tal = o; if (this.talFree() < 0) this.g.tal = {}; }
+  fixTal() { const o = {}; for (const T of TALANG[KL.id]) for (const t of T.t) { const n = Math.min(t[2], this.g.tal[t[0]] | 0); if (n > 0) o[t[0]] = n; } this.g.tal = o; if (this.talFree() < 0) { this.g.tal = {}; this.nyTal = true; } } // fler utlagda än man har rätt till: börja om gratis
   talWhy(id) { const R = talRad(KL.id, id); if (!R) return 'Finns inte'; if ((this.g.tal[id] || 0) >= R.t[2]) return 'Fullt'; const q = TALREQ[R.i], n = this.talIn(R.T); if (n < q) return `Kräver ${q} poäng i ${R.T.namn}`; return this.talFree() > 0 ? null : 'Inga poäng kvar'; }
   addTal(id) { if (this.talWhy(id)) return; this.g.tal = { ...this.g.tal, [id]: (this.g.tal[id] || 0) + 1 }; this.refresh(); this.changed(); }
   resetTal() { const k = RULES.talKost(this.g.lvl); if (this.fighting()) return this.emit('note', 'Inte mitt i en strid'); if (this.g.guld < k) return this.emit('note', 'Du har inte råd'); this.g.guld -= k; this.g.tal = {}; this.refresh(); this.changed(); return true; }
@@ -1681,7 +1681,7 @@ const quick = ref => { const [f, k] = ref, x = at(ref); if (!x) return; const i 
 let abTab = 'abil', talT = 0, talSure = false;
 function drawTal() {
   const g = G.g, L = TALANG[KL.id], free = G.talFree(), T = L[talT], n = G.talIn(T), kst = RULES.talKost(g.lvl);
-  $('#tal').innerHTML = `<p class="${free ? 'q-o' : 'mut'}">${free ? `Du har <strong>${free} talangpoäng</strong> att lägga ut.` : g.lvl < RULES.talLvl ? `Talanger låses upp på nivå ${RULES.talLvl}. Då får du ${RULES.talLvl - 1} poäng på en gång, sedan en per nivå. Titta gärna redan nu.` : g.lvl < RULES.maxLevel ? 'Alla poäng är utlagda. Nästa kommer med nästa nivå.' : 'Alla poäng är utlagda.'}</p>
+  $('#tal').innerHTML = `<p class="${free ? 'q-o' : 'mut'}">${free ? `Du har <strong>${free} talangpoäng</strong> att lägga ut.` : g.lvl < RULES.talLvl ? `Talanger låses upp på nivå ${RULES.talLvl}. Då får du din första poäng, sedan en per nivå. Titta gärna redan nu.` : g.lvl < RULES.maxLevel ? 'Alla poäng är utlagda. Nästa kommer med nästa nivå.' : 'Alla poäng är utlagda.'}</p>
     <div class="seg">${L.map((x, i) => `<button data-tal="t${i}" aria-pressed="${i === talT}">${x.namn} ${G.talIn(x)}</button>`).join('')}</div><p class="mut">${T.om}</p>
     ${T.t.map(([id, namn, max, ik, txt], i) => { const tx = n => txt(n).replace(/ %/g, '\u00a0%'), v = g.tal[id] || 0, w = G.talWhy(id), lk = n < TALREQ[i], head = TALREQ[i] !== TALREQ[i - 1] && i ? `<h4>${i === 4 ? 'Mästartalang' : 'Fördjupning'}<small>${lk ? `Kräver ${TALREQ[i]} poäng i ${T.namn}, du har ${n}` : 'Öppen'}</small></h4>` : ''; return `${head}<div class="alt${lk ? ' lock' : ''}${v ? ' tagen' : ''}"><span class="ico a-${ik}">${ICON[ik]}</span><div><strong>${namn}</strong><span class="pips" aria-label="${v} av ${max}">${Array.from({ length: max }, (_, k) => `<i class="${k < v ? 'on' : ''}"></i>`).join('')}</span><span>${tx(Math.max(1, v))}</span>${v && v < max ? `<span class="mut">Nästa: ${tx(v + 1)}</span>` : ''}</div>${v >= max ? '<span class="mut">Fullt</span>' : `<button data-tal="${id}" ${w ? 'disabled' : ''} aria-label="Lägg en poäng i ${namn}">+1</button>`}</div>`; }).join('')}
     ${Object.keys(g.tal).length ? `<button class="ghost" id="talr" data-tal="glom" ${g.guld < kst ? 'disabled' : ''}>${talSure ? 'Säker? Tryck igen' : `Glöm alla talanger (${nf(kst)} guld)`}</button>` : ''}`;
@@ -1752,7 +1752,7 @@ function settings() {
 }
 function boot(save, ms, kl) {
   stage.clear(); for (const k in sel) delete sel[k]; G = new Game(save, kl); mem(AKTIV, KL.id); G.on = { ev: e => stage.event(e, G.next), foe: () => drawIf('strid'), log: () => (tab === 'strid' || wideQ.matches) && drawLog(), state: () => redraw(), level: a => { stage.ring('#ffe0a0', 'h'); if (a.length) $('[data-t=abil] u').hidden = false; const n = [...a.map(k => ABILITIES[k].namn), ...(G.g.lvl === MANUAL.niva ? [MANUAL.namn] : []), ...(isHax() && G.g.lvl === RULES.petLvl ? ['att frammana en demon'] : [])]; if (G.g.lvl === RULES.talLvl) G.say(`Talanger är upplåsta: ${G.talFree()} poäng att lägga ut`, 'level'); levelUp(G.g.lvl, n); }, mast: n => { stage.ring('#ffe0a0', 'h'); toast(`Mästarnivå ${n}: +1 % liv och skada`, 'quest'); }, questdone: q => toast('Uppdrag klart: ' + q.h, 'quest'), loot: ({ i }) => toast(i.namn, qc(i.kval)), note: t => toast(t), home: () => show('strid'), auto: autoModal, modal: m => modal(m.h, `<p>${m.p}</p>`) };
-  if (save && ms) G.away(ms); if (G.nyTal && G.talFree()) { G.nyTal = false; modal('Talanger', `<p>Du får en talangpoäng för varje ny nivå. Du har <strong>${G.talFree()}</strong> att lägga ut.</p><p class="mut" style="margin-top:8px">Du hittar dem under Abilities, Talanger. Där väljer du mellan tre inriktningar. Mot guld går det att göra om.</p>`, 'Bra'); G.save(); }
+  if (save && ms) G.away(ms); if (G.nyTal && G.talFree()) { G.nyTal = false; modal('Talanger', `<p>Du får din första talangpoäng på nivå ${RULES.talLvl}, sedan en för varje ny nivå. Du har <strong>${G.talFree()}</strong> att lägga ut.</p><p class="mut" style="margin-top:8px">Du hittar dem under Abilities, Talanger. Där väljer du mellan tre inriktningar. Mot guld går det att göra om.</p>`, 'Bra'); G.save(); }
   redraw(true); show(tab); if (!save) questModal(G.quest()); if (G.refund) { modal('Uppgraderingar borttagna', `<p>Det går inte längre att uppgradera utrustning med guld. Du har fått tillbaka ${nf(G.refund)} guld för det du hade uppgraderat.</p>`); G.refund = 0; G.save(); }
 }
 const drawIf = k => (tab === k || wideQ.matches) && DRAW[k]();
