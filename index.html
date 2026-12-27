@@ -117,7 +117,7 @@ const RULES = {
   bossKills: 25, rareChance: 0.03,
   chargeEvery: 14, chargeTime: 3, chargeMult: 3,
   maxFoes: 5, pullCd: 1.5, runIn: 1.6, pullExtra: 0.12, addChance: 0.08, // flera fiender: tak, tid mellan rop, hur fort de kommer, risk för ovälkomna
-  autoLevel: 5, gcd: .5, queue: 1.2, // nivån då autocast lärs ut, global cooldown efter varje ability (efter kasttiden om den har en), hur länge ett tryck på en ability väntar på sin tur
+  autoLevel: 5, gcd: .5, queue: 1.2, // nivån då autocast lärs ut, global cooldown som startar när man börjar kasta, hur länge ett tryck på en ability väntar på sin tur
   fleeMin: 4, fleeMax: 7, fleeBoss: 3, breather: 3, dazeChance: .3, dazeTime: 3, // flykt: så länge jagar de, och risken att bli omtöcknad av en träff i ryggen
   regen: .01, rageDecay: 2.5, // utanför strid: liv och ilska per sekund
   manaRegen: .03, manaFight: .012, range: 2.8, // häxmästaren: mana per sekund (andel), och hur många sekunder fienden behöver springa för att nå fram
@@ -631,8 +631,8 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   // Flykt: krigaren vänder ryggen till. Var och en jagar en stund och ger sedan upp.
   const casting = () => { // en formel som kastas: klar, tickar (Livsstöld) eller avbruten för att målet dog
     const c = f.casting; if (!c) return; if (c.e.ehp <= 0 && !ABILITIES[c.k].aoe) { f.casting = null; emit('stop'); return; }
-    if (c.ch) { while (f.casting && f.t >= c.next - 1e-6 && c.next <= c.end + 1e-6) { c.next += c.step; const b = c.e.ehp; spell(c.e, 1.15, 'Livsstöld'); heal((b - Math.max(0, c.e.ehp)) * .7); if (c.e.ehp <= 0) break; } if (f.t >= c.end) { f.casting = null; f.gcd = RULES.gcd; emit('stop'); } }
-    else if (f.t >= c.end) { f.casting = null; if (h.mana < f.cost(c.k)) return emit('stop'); f.gcd = RULES.gcd; pay(c.k); emit('use', { k: c.k, u: c.e.id }); use[c.k](c.e); }
+    if (c.ch) { while (f.casting && f.t >= c.next - 1e-6 && c.next <= c.end + 1e-6) { c.next += c.step; const b = c.e.ehp; spell(c.e, 1.15, 'Livsstöld'); heal((b - Math.max(0, c.e.ehp)) * .7); if (c.e.ehp <= 0) break; } if (f.t >= c.end) { f.casting = null; emit('stop'); } }
+    else if (f.t >= c.end) { f.casting = null; if (h.mana < f.cost(c.k)) return emit('stop'); pay(c.k); emit('use', { k: c.k, u: c.e.id }); use[c.k](c.e); }
   };
   f.flee = on => { if (on === f.run) return; f.run = on; f.want = null; if (on) for (const e of f.foes) { e.cast = null; e.tgt = 'h'; } if (on && f.casting) { f.casting = null; emit('stop'); } if (on) for (const e of f.foes) e.leash = Math.max(f.t, e.at) + RULES.fleeMin + R() * (RULES.fleeMax - RULES.fleeMin) + (e.boss ? RULES.fleeBoss : 0); else { f.pNext = f.t + .4; f.dazeEnd = 0; } };
   const take = (e, d, nob) => {
