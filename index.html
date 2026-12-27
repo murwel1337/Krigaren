@@ -49,7 +49,7 @@ header.top{display:flex;align-items:center;gap:10px;padding:2px 4px 2px 14px;bac
 <div class="fxs" id="hfx"></div><div class="fxs" id="efx"></div>
 <div id="adds"></div>
 <div id="castb" hidden><i></i><span></span></div>
-<div id="acts"><button id="swap" class="act" aria-label="Byt mål" hidden></button><button id="pull" class="act" aria-label="Pulla en fiende till"></button><button id="rest" class="act" aria-label="Vila"></button><button id="pot" class="act" aria-label="Drick läkedryck"></button></div>
+<div id="acts"><button id="swap" class="act" aria-label="Byt mål" hidden></button><button id="pull" class="act" aria-label="Tagga en fiende till"></button><button id="rest" class="act" aria-label="Vila"></button><button id="pot" class="act" aria-label="Drick läkedryck"></button></div>
 <div id="chg" hidden>Laddar ett tungt slag<div><i></i></div></div><div id="ding" role="status"></div><div id="toast" role="status"></div><div id="nogl" hidden>Spelet behöver 3D-stöd (WebGL) och internet första gången. Ladda om sidan, eller prova en annan webbläsare.</div></main>
 <div id="xpb"><i id="xp"></i><span id="xpt"></span></div>
 <style>
@@ -1592,7 +1592,7 @@ function openFx(b) { if (fxOpen === b.dataset.fx) return closeFx(); fxOpen = b.d
 function closeFx() { fxOpen = null; $('#fxt').hidden = true; }
 let addK = '', pullK = ''; $('#swap').innerHTML = ICON.byt + '<small>Byt mål</small>';
 let actK = ''; function actBar() {
-  const pn = G.f ? G.f.foes.length : 0, pc = G.canPull(), pk = pn + '' + pc; if (pk !== pullK) { pullK = pk; const b = $('#pull'); b.hidden = !!G.g.by; b.disabled = !pc; b.innerHTML = `${ICON.pulla}<small>Pulla</small><b>${pn}/${RULES.maxFoes}</b>`; } if ($('#pull').hidden !== !!G.g.by) $('#pull').hidden = !!G.g.by;
+  const pn = G.f ? G.f.foes.length : 0, pc = G.canPull(), pk = pn + '' + pc; if (pk !== pullK) { pullK = pk; const b = $('#pull'); b.hidden = !!G.g.by; b.disabled = !pc; b.innerHTML = `${ICON.pulla}<small>Tagga</small><b>${pn}/${RULES.maxFoes}</b>`; } if ($('#pull').hidden !== !!G.g.by) $('#pull').hidden = !!G.g.by;
   const h = G.h, R = G.phase === 'rest', f = h.hp / G.s.hp, n = G.count('dryck'), c = Math.max(0, h.cd.dryck || 0), dead = G.phase === 'dead', fu = !G.low(), hf = h.hp >= G.s.hp, F = G.fighting(), run = F && G.f.run, k = [R, F, run, f < .4, n, Math.ceil(c), dead, fu, hf].join(); if (k === actK) return; actK = k;
   const a = $('#rest'), b = $('#pot'), lb = F ? run ? 'Vänd om' : 'Fly' : R ? 'Res dig' : 'Vila'; a.innerHTML = ICON[F ? run ? 'vand' : 'fly' : 'vila'] + `<small>${lb}</small>`; a.setAttribute('aria-label', lb); a.className = 'act' + (F ? ' fly' : '') + (R || run ? ' on' : f < .4 && !dead ? ' need' : ''); a.disabled = dead || (fu && !R && !F);
   b.innerHTML = `<i style="height:${c / RULES.potionCd * 100}%"></i>${ICON.dryck}<small>${c > 0 ? Math.ceil(c) + ' s' : 'Dryck'}</small><b>${n}</b>`; b.disabled = !n || c > 0 || dead || hf;
