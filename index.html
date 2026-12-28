@@ -132,7 +132,7 @@ const RULES = {
   liv: 80, // liv som alla har från början, utöver uthålligheten
   yta: 4, // abilities som träffar alla gör full skada på så här många, är de fler delar de på skadan
   bossKills: 25, rareChance: 0.03,
-  chargeEvery: 14, chargeTime: 3, chargeMult: 3,
+  chargeEvery: 14, chargeTime: 3, chargeMult: 6, hets: 1.6, // bossarnas tunga slag, och hur mycket hårdare fienderna slår när någon hetsat dem. Allt som går att avbryta ska kännas om man låter bli
   maxFoes: 7, pullCd: .3, autoTaggHp: .5, runIn: 1.6, pullExtra: 0.12, addChance: 0.08, // flera fiender: tak, tid mellan rop, hur fort de kommer, risk för ovälkomna. autoTaggHp: under så mycket liv taggas ingen automatiskt
   autoLevel: 5, gcd: .5, queue: 1.2, // nivån då autocast lärs ut, global cooldown som startar när man börjar kasta, hur länge ett tryck på en ability väntar på sin tur
   fleeMin: 4, fleeMax: 7, fleeBoss: 3, breather: 3, dazeChance: .3, dazeTime: 3, // flykt: så länge jagar de, och risken att bli omtöcknad av en träff i ryggen
@@ -684,27 +684,27 @@ const AREAS = {
 // Åtta nya utrustningsplatser gör hjälten starkare, så fiender över nivå 5 är lite tåligare och slår lite hårdare. Alla fiender och bossar har dessutom 10 % mer liv.
 // NIVK jämnar ut svårigheten: gånger liv och skada för fiender på nivå 1, 2, 3 och så vidare. Målet är att en ny spelare hela vägen klarar en fiende på sin egen nivå utan problem och två med viss risk, och att en
 // erfaren med rätt abilities, talanger och utrustning klarar tre eller fyra, och ännu fler med de bästa föremålen på nivå 10.
-const NIVK = { hp: [.85, .95, 1, 1.05, 1.1, 1.1, 1.1, .95, .95, 1], dmg: [.8, .95, 1.05, 1.1, 1.25, 1.15, 1.05, .75, .85, 1.05] };
+const NIVK = { hp: [.85, .95, 1, 1.05, 1.1, 1.1, 1.1, .95, .95, 1], dmg: [.8, .95, 1.05, 1.1, 1.25, 1.15, 1.05, .7, .85, 1.05] };
 const TUFF = m => { const n = Math.max(0, m.niva - 5), i = Math.min(NIVK.hp.length, m.niva) - 1; m.hp = Math.round(m.hp * 1.1 * (1 + .02 * n) * NIVK.hp[i]); m.dmg = Math.round(m.dmg * (1 + .04 * n) * NIVK.dmg[i] * 10) / 10; return m; };
 for (const A of Object.values(AREAS)) { TUFF(A.boss); for (const z of Object.values(A.z)) { z.mobs.forEach(TUFF); TUFF(z.rare); } }
 // Fiendernas egna formler och bossarnas moment. cast = går att avbryta, var = sekunder mellan gångerna, vid = andel liv kvar när det sker, p = chans per slag.
-// bolt: träffar på håll. hela: läker den mest skadade (sj: bara sig själv). skold: suger upp skada. hets: alla slår hårdare. kyla: du blir långsammare. gift: skada över tid. kalla: ropar på hjälp. vrede: rasande.
+// bolt: träffar på håll. hela: läker den mest skadade (sj: bara sig själv). skold: suger upp skada. hets: alla slår hårdare. kyla: som bolt, och du blir långsammare. gift: skada över tid. kalla: ropar på hjälp. vrede: rasande.
 const VREDE = v => ({ t: 'vrede', vid: [v] }), GIFT = (namn, p, k, ik = 'gift') => ({ t: 'gift', namn, p, k, ik });
 const KAN = {
-  'Vätte': [{ t: 'bolt', namn: 'Häxglöd', cast: 2, var: 9, k: 1.7, col: '#8aff6a' }], Skogsspindel: [GIFT('Spindelgift', .3, .12)], Spindelmodern: [GIFT('Spindelgift', .45, .12)],
+  'Vätte': [{ t: 'bolt', namn: 'Häxglöd', cast: 2, var: 9, k: 4.5, col: '#8aff6a' }], Skogsspindel: [GIFT('Spindelgift', .3, .12)], Spindelmodern: [GIFT('Spindelgift', .45, .12)],
   'Rövarkämpe': [VREDE(.3)], Brunbjörn: [VREDE(.3)], 'Rövarhövdingen': [{ t: 'kalla', vid: [.5], mob: 'Rövarhund', n: 2, k: .6, ord: 'Till mig, hundar!' }],
-  Rotvandrare: [{ t: 'hela', sj: 1, namn: 'Suger näring', cast: 2.5, var: 11, k: .14 }], Svampvandrare: [GIFT('Sporer', .35, .1)], Skuggspindel: [GIFT('Skugggift', .3, .12)],
+  Rotvandrare: [{ t: 'hela', sj: 1, namn: 'Suger näring', cast: 2.5, var: 11, k: .3 }], Svampvandrare: [GIFT('Sporer', .35, .1)], Skuggspindel: [GIFT('Skugggift', .3, .12)],
   'Kristallväktare': [{ t: 'skold', namn: 'Kristallsköld', var: 14, del: .14, tid: 8 }], Kristallgolem: [{ t: 'skold', namn: 'Kristallsköld', var: 14, del: .14, tid: 8 }], Fladderdrottningen: [{ t: 'kalla', vid: [.5], mob: 'Grottfladder', n: 2, k: .6 }],
-  Trollsmed: [{ t: 'hets', namn: 'Glödgar vapnen', cast: 2, var: 14, tid: 8 }], Askkultist: [{ t: 'bolt', namn: 'Askeld', cast: 2.2, var: 8, k: 2.4, col: '#ff8a3c' }], 'Vålnad': [{ t: 'kyla', namn: 'Gravkyla', cast: 1.8, var: 12, tid: 6 }],
-  Benherren: [{ t: 'bolt', namn: 'Själsbrand', cast: 2.2, var: 9, k: 2.4, col: '#7aff6a' }, { t: 'kalla', vid: [.5], mob: 'Benvakt', n: 2, k: .5, ord: 'Res er!' }], 'Askpräst': [{ t: 'hela', namn: 'Askans nåd', cast: 2.5, var: 10, k: .25 }], 'Glödgap': [GIFT('Glöd', .25, .12, 'brand')],
-  'Askängeln': [{ t: 'hela', sj: 1, namn: 'Helig glöd', cast: 2.5, var: 14, k: .08 }, { t: 'bolt', namn: 'Ljuslans', cast: 2, var: 10, k: 2.2, col: '#ffe08a' }], 'Svarte riddaren': [VREDE(.3)],
+  Trollsmed: [{ t: 'hets', namn: 'Glödgar vapnen', cast: 2, var: 14, tid: 8 }], Askkultist: [{ t: 'bolt', namn: 'Askeld', cast: 2.2, var: 10, k: 6.5, col: '#ff8a3c' }], 'Vålnad': [{ t: 'kyla', namn: 'Gravkyla', cast: 1.8, var: 12, tid: 6, k: 5, col: '#a8e0ff' }],
+  Benherren: [{ t: 'bolt', namn: 'Själsbrand', cast: 2.2, var: 9, k: 6, col: '#7aff6a' }, { t: 'kalla', vid: [.5], mob: 'Benvakt', n: 2, k: .5, ord: 'Res er!' }], 'Askpräst': [{ t: 'hela', namn: 'Askans nåd', cast: 2.5, var: 10, k: .4 }], 'Glödgap': [GIFT('Glöd', .25, .12, 'brand')],
+  'Askängeln': [{ t: 'hela', sj: 1, namn: 'Helig glöd', cast: 2.5, var: 14, k: .15 }, { t: 'bolt', namn: 'Ljuslans', cast: 2, var: 10, k: 6, col: '#ffe08a' }], 'Svarte riddaren': [VREDE(.3)],
   // Bossarna
   'Gråtand': [{ t: 'kalla', vid: [.65, .35], mob: 'Gråvarg', n: 1, k: .5, ord: 'Auuuu!' }, VREDE(.2)],
   Malmkungen: [{ t: 'skold', namn: 'Malmhud', var: 20, forst: 9, del: .06, tid: 9, laker: .05 }, VREDE(.2)],
   Askkungen: [{ t: 'kalla', vid: [.5], mob: 'Askknekt', n: 1, k: .45, ord: 'Vakter!' }, GIFT('Askbrand', .07, .2, 'brand'), VREDE(.15)],
   Nattmodern: [{ t: 'kalla', vid: [.75, .5, .25], mob: 'Skuggspindel', n: 1, k: .8, ord: 'Ät, mina små' }, GIFT('Nattgift', .3, .1)],
-  'Kristallhjärtat': [{ t: 'skold', namn: 'Kristallhud', var: 18, forst: 7, del: .07, tid: 9, laker: .06 }, { t: 'bolt', namn: 'Kristallregn', cast: 2.4, var: 11, k: 1.5, col: '#8ff0ff' }],
-  Djupfursten: [{ t: 'kalla', vid: [.6], mob: 'Askhund', n: 2, k: .6, ord: 'Jaga!' }, { t: 'hela', sj: 1, namn: 'Själsmåltid', cast: 3, var: 17, forst: 8, k: .08 }, GIFT('Avgrundseld', .18, .12, 'brand'), VREDE(.25)],
+  'Kristallhjärtat': [{ t: 'skold', namn: 'Kristallhud', var: 18, forst: 7, del: .07, tid: 9, laker: .06 }, { t: 'bolt', namn: 'Kristallregn', cast: 2.4, var: 11, k: 4, col: '#8ff0ff' }],
+  Djupfursten: [{ t: 'kalla', vid: [.6], mob: 'Askhund', n: 2, k: .6, ord: 'Jaga!' }, { t: 'hela', sj: 1, namn: 'Själsmåltid', cast: 3, var: 17, forst: 8, k: .1 }, GIFT('Avgrundseld', .18, .12, 'brand'), VREDE(.25)],
 };
 const TUNGT = { 'Gråtand': 'Krossande bett', Malmkungen: 'Bergslag', Askkungen: 'Kungens dom', Nattmodern: 'Käftarna', 'Kristallhjärtat': 'Kristallkross', Djupfursten: 'Avgrundsslag' };
 const MOBB = namn => { for (const A of Object.values(AREAS)) for (const z of Object.values(A.z)) for (const m of z.mobs) if (m.namn === namn) return m; };
@@ -993,7 +993,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   const take = (e, d, nob) => {
     if (f.t < f.bubEnd) return emit('immun', { u: e.id });
     if (!nob && ((U('t_svans') && R() < .1) || (U('t_nit') && ++u.slag % 6 === 0))) return emit('undvek', { u: e.id, nit: U('t_nit') }); d *= uTal(nob);
-    d *= over(e) * (1 - armor(f.s.rust, e.mob.niva)) * (f.t < e.weakEnd ? .8 : 1) * (e.vred ? 1.15 : 1) * (f.t < e.hetsEnd ? 1.3 : 1) * (f.t < f.rasEnd ? 1.1 : 1);
+    d *= over(e) * (1 - armor(f.s.rust, e.mob.niva)) * (f.t < e.weakEnd ? .8 : 1) * (e.vred ? 1.15 : 1) * (f.t < e.hetsEnd ? RULES.hets : 1) * (f.t < f.rasEnd ? 1.1 : 1);
     let block = false;
     if (!nob && !f.run && f.s.block && R() < RULES.blockBase + .05 * T('skoldm') + (f.t < f.vedEnd ? pl ? .25 : .5 : 0)) {
       block = true;
@@ -1014,7 +1014,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   const KLAR = {
     bolt: (e, K) => { f.esh.push({ at: f.t + .4, e, d: e.mob.dmg * K.k }); emit('ebolt', { u: e.id, col: K.col, w: .4 }); },
     hela: (e, K) => { const x = K.sj ? e : sarad(); const b = x.ehp; x.ehp = Math.min(x.mob.hp, x.ehp + x.mob.hp * K.k); emit('ehela', { u: x.id, d: x.ehp - b }); },
-    hets: (e, K) => { for (const x of f.foes) x.hetsEnd = f.t + K.tid; emit('hets', { u: e.id }); }, kyla: (e, K) => { f.kylEnd = f.t + K.tid; emit('kyla', { u: e.id }); },
+    hets: (e, K) => { for (const x of f.foes) x.hetsEnd = f.t + K.tid; emit('hets', { u: e.id }); }, kyla: (e, K) => { KLAR.bolt(e, K); f.kylEnd = f.t + K.tid; emit('kyla', { u: e.id }); },
     skold: (e, K) => { const x = e.mob.hp * K.del; e.sk = { hp: x, max: x, end: f.t + K.tid, laker: K.laker || 0 }; emit('skold', { u: e.id, namn: K.namn }); }, kalla, vrede: e => { e.vred = true; emit('vrede', { u: e.id }); },
   };
   const sarad = () => f.foes.reduce((a, x) => x.ehp / x.mob.hp < a.ehp / a.mob.hp ? x : a), VILL = { hela: (e, K) => (K.sj ? e : sarad()).ehp < (K.sj ? e : sarad()).mob.hp * .8, hets: e => f.t >= e.hetsEnd };
@@ -1024,7 +1024,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     if (e.cast) { if (t < e.cast.end) return true; const K = e.cast.K; e.cast = null; e.eNext = Math.max(e.eNext, t + e.mob.int * .5); KLAR[K.t](e, K); return false; } if (e.charging) return false;
     for (let i = 0; i < e.kan.length; i++) { const K = e.kan[i];
       if (K.vid) { const n = K.vid.filter(v => e.ehp <= e.mob.hp * v).length; if (n > (e.mo[i] || 0)) { e.mo[i] = n; return go(K); } }
-      else if (K.var) { e.kn[i] ??= t + (K.forst || 2 + R() * 3); if (t >= e.kn[i] && (!VILL[K.t] || VILL[K.t](e, K))) { e.kn[i] = t + K.var; return go(K); } } }
+      else if (K.var) { e.kn[i] ??= t + (K.forst || .5 + R() * 2); if (t >= e.kn[i] && (!VILL[K.t] || VILL[K.t](e, K))) { e.kn[i] = t + K.var; return go(K); } } }
     return false;
   };
   // press: spelaren trycker på Dråpslag i det här steget
@@ -2696,7 +2696,7 @@ const UNIK = { horn: 'Blödning kan krita', malm: 'Varje träff du tar skadar fi
 const UNIKP = { horn: 'Helgad mark kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Vredens hammare fungerar från 40 % liv', kung: 'Block läker 1,5 % av ditt liv, högst en gång i sekunden' };
 const UNIKH = { horn: 'Skada över tid kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Skuggbränna fungerar från 40 % liv', kung: 'Skuggbult läker 1,5 % av ditt liv' };
 // vad en fiende kan, till kartans bestiarium
-const kanText = m => { const f = 'Avbryt med ' + MANUAL.namn; return [...new Set((KAN[m.namn] || []).map(K => ({ bolt: `Kastar ${K.namn}. ${f}`, hela: K.sj ? `Läker sig själv. ${f}` : `Läker andra. ${f}, eller ta den först`, skold: 'Skapar en sköld som suger upp skada', hets: `Får alla att slå hårdare. ${f}`, kyla: `Kyler ner dig så att allt går långsammare. ${f}`, gift: K.ik === 'brand' ? 'Kan sätta eld på dig' : 'Kan förgifta dig', kalla: 'Ropar på hjälp', vrede: 'Blir rasande när den är svårt skadad' })[K.t]))].join('. '); };
+const kanText = m => { const f = 'Avbryt med ' + MANUAL.namn; return [...new Set((KAN[m.namn] || []).map(K => ({ bolt: `Kastar ${K.namn}. ${f}`, hela: K.sj ? `Läker sig själv. ${f}` : `Läker andra. ${f}, eller ta den först`, skold: 'Skapar en sköld som suger upp skada', hets: `Får alla att slå hårdare. ${f}`, kyla: `Skadar dig och kyler ner dig så att allt går långsammare. ${f}`, gift: K.ik === 'brand' ? 'Kan sätta eld på dig' : 'Kan förgifta dig', kalla: 'Ropar på hjälp', vrede: 'Blir rasande när den är svårt skadad' })[K.t]))].join('. '); };
 const TRAIT = m => isHax() ? m.int <= 1.5 ? 'Många snabba slag som stör dina formler' : m.rust >= 150 ? 'Tung rustning, men skuggor går rakt igenom' : m.dmg / m.int > m.niva * 1.5 ? 'Slår hårt, håll den borta' : 'Inget särskilt' : m.rust >= 150 ? isPala() ? 'Tung rustning, men heligt ljus går rakt igenom' : 'Tung rustning, blöder knappt' : m.blod >= 2 && !isPala() ? 'Blöder kraftigt' : m.int <= 1.5 ? 'Många snabba slag' : 'Inget särskilt';
 
 
@@ -3034,7 +3034,7 @@ function effects(side) {
     if (t < e.fear) add('skrack', 'skrack', 'Skräck', 'Skugga', e.fear - t, 0, 'Fienden flyr och kan inte slå.', 1);
     if (e.vred) add('vrede', 'vrede', 'Rasande', 'Vrede', 0, 0, 'Fienden slår snabbare och 15 % hårdare tills den faller.');
     if (e.sk) add('skoldad', 'skoldad', e.kan.find(K => K.t === 'skold')?.namn || 'Sköld', 'Skydd', e.sk.end - t, 0, `Suger upp ${nf(e.sk.hp)} skada till. Slår du sönder skölden tappar fienden fattningen en stund.${e.sk.laker ? ' Hinner du inte läker fienden.' : ''}`);
-    if (t < e.hetsEnd) add('hets', 'hets', 'Glödgade vapen', 'Förstärkning', e.hetsEnd - t, 0, 'Fienden gör 30 % mer skada.');
+    if (t < e.hetsEnd) add('hets', 'hets', 'Glödgade vapen', 'Förstärkning', e.hetsEnd - t, 0, `Fienden gör ${Math.round((RULES.hets - 1) * 100)} % mer skada.`);
     if (t < e.weakEnd) add('weak', 'skoldslag', 'Sköldslag', 'Försvagning', e.weakEnd - t, 0, 'Fienden gör 20 % mindre skada.', 1);
     if (e.ub) add('ub', e.ub.id === 't_gift' ? 'gift' : 'brand', e.ub.namn, 'Talisman', e.ub.end - t, 0, `Tar ${nf(f.ubDmg(e))} skada i sekunden. Rustning hjälper inte.`, 1);
     if (t < e.slowEnd) add('slow', 'markslag', e.snarjd === e.slowEnd ? item('t_nat').namn : 'Markslag', 'Försvagning', e.slowEnd - t, 0, 'Fienden slår 35 % långsammare.', 1);
