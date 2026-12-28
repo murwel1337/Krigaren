@@ -1,5 +1,5 @@
 // Nätet först, så att nya versioner syns direkt. Cachen används offline.
-const PREFIX = 'krigaren-', CACHE = PREFIX + 'v16';
+const PREFIX = 'krigaren-', CACHE = PREFIX + 'v17';
 const FILES = ['./', 'manifest.webmanifest', 'vendor/three.min.js', 'icons/abilities.webp', 'icons/items_alla.webp', 'icons/items_hax.webp', 'icons/items_pala.webp', 'icons/portratt.webp', 'icons/karta.webp', 'icons/platser.webp', 'icons/lindby.webp', 'icons/torn.webp', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // Andra spel kan dela domän: rensa bara våra egna gamla cachar.
