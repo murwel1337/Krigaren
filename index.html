@@ -128,7 +128,9 @@ const RULES = {
   maxLevel: 10, slots: 4, rageMax: 100, critMult: 2,
   walkTime: 4.5, restPerSec: 0.05, foodMult: 2.5, deathPause: 20, wakeHp: 0.5, sickTime: 300, sickPart: 0.25,
   potionHeal: 0.4, potionCd: 60, junkChance: 0.35, questChance: 0.65, bagBase: 16,
-  bleedMax: 5, bleedDur: 10, bleedTick: 2, blockBase: 0.25,
+  bleedMax: 5, bleedDur: 10, bleedTick: 2, blockBase: 0.25, blockMin: .4, // blockMin: så stor del av ett blockat slag går alltid igenom
+  liv: 80, // liv som alla har från början, utöver uthålligheten
+  yta: 4, // abilities som träffar alla gör full skada på så här många, är de fler delar de på skadan
   bossKills: 25, rareChance: 0.03,
   chargeEvery: 14, chargeTime: 3, chargeMult: 3,
   maxFoes: 7, pullCd: .3, autoTaggHp: .5, runIn: 1.6, pullExtra: 0.12, addChance: 0.08, // flera fiender: tak, tid mellan rop, hur fort de kommer, risk för ovälkomna. autoTaggHp: under så mycket liv taggas ingen automatiskt
@@ -204,7 +206,7 @@ const RANKS = {
   rivsar: [[4, .7], [7, 1]],        // blödningens styrka
   skoldslag: [[5, .8], [9, 1]],
   avrattning: [[6, 1.8, .7], [9, 2.2, .6]],
-  korshugg: [[1, .9], [6, 1]], domslut: [[2, 1.7], [8, 2]], dom: [[3, .8], [7, .95]], heligtljus: [[4, .16], [9, .2]], vhammare: [[6, 1.4], [10, 1.7]], // slagskada, för Heligt ljus andel av livet
+  korshugg: [[1, .9], [6, 1]], domslut: [[2, 1.7], [8, 2]], dom: [[3, .8], [7, .95]], heligtljus: [[4, .11], [9, .13]], vhammare: [[6, 1.4], [10, 1.7]], // slagskada, för Heligt ljus andel av livet
   skuggbult: [[1, 1.3], [5, 1.45], [8, 1.75]], forfall: [[2, 1], [7, 1.3]], plaga: [[4, 1], [9, 1.3]], // skada gånger trolldomen
 };
 const rank = (k, lvl) => { const r = RANKS[k]; let i = 0; if (r) while (r[i + 1] && r[i + 1][0] <= lvl) i++; return i; };
@@ -671,7 +673,7 @@ const AREAS = {
       mobs: [M('Malmgolem', 6, 270, 32, 3.8, 290, .35, 50, 11), M('Slaggkrypare', 7, 310, 27, 2.7, 260, .35, 61, 12), M('Trollsmed', 7, 330, 36, 3.4, 180, 1, 62, 18)] } } },
   borg: { namn: 'Askborgen', niva: '7–10', boss: M('Askkungen', 11, 4300, 20, 1.4, 120, 1, 1300, 600), z: {
     s: { namn: 'Brända porten', niva: '7–8', text: 'Porten föll först. Askan ligger fortfarande varm.', rare: M('Glödgap', 9, 1200, 28, 1.2, 80, 1.5, 420, 150),
-      mobs: [M('Askhund', 7, 400, 21, 1.1, 60, 1, 74, 12), M('Askkorp', 7, 350, 18, 1, 30, 1.5, 71, 9), M('Askknekt', 8, 460, 34, 1.9, 130, 1, 84, 22)] },
+      mobs: [M('Askhund', 7, 340, 11.5, 1.1, 60, 1, 74, 12), M('Askkorp', 7, 298, 10, 1, 30, 1.5, 71, 9), M('Askknekt', 8, 460, 34, 1.9, 130, 1, 84, 22)] },
     v: { namn: 'Katakomberna', niva: '8–9', text: 'De döda låg i lugn och ro i trehundra år.', rare: M('Benherren', 10, 1500, 31, 1.4, 110, .4, 500, 260),
       mobs: [M('Benvakt', 8, 430, 28, 1.5, 100, .4, 83, 14), M('Askkultist', 8, 450, 27, 1.3, 70, 1, 84, 19), M('Vålnad', 9, 440, 30, 1.4, 20, .3, 97, 15)] },
     o: { namn: 'Vapengården', niva: '8–9', text: 'Garnisonen övar än. Ingen har sagt åt dem att sluta.', rare: M('Svarte riddaren', 10, 1700, 44, 1.9, 200, 1, 520, 280),
@@ -680,7 +682,10 @@ const AREAS = {
       mobs: [M('Gargoyle', 9, 500, 26, 1.3, 220, .35, 100, 18), M('Askpräst', 10, 520, 31, 1.4, 70, 1, 116, 30), M('Eldbärare', 10, 640, 50, 2.5, 200, .35, 118, 22)] } } },
 };
 // Åtta nya utrustningsplatser gör hjälten starkare, så fiender över nivå 5 är lite tåligare och slår lite hårdare. Alla fiender och bossar har dessutom 10 % mer liv.
-const TUFF = m => { const n = Math.max(0, m.niva - 5); m.hp = Math.round(m.hp * 1.1 * (1 + .02 * n)); m.dmg = Math.round(m.dmg * (1 + .04 * n) * 10) / 10; return m; };
+// NIVK jämnar ut svårigheten: gånger liv och skada för fiender på nivå 1, 2, 3 och så vidare. Målet är att en ny spelare hela vägen klarar en fiende på sin egen nivå utan problem och två med viss risk, och att en
+// erfaren med rätt abilities, talanger och utrustning klarar tre eller fyra, och ännu fler med de bästa föremålen på nivå 10.
+const NIVK = { hp: [.85, .95, 1, 1.05, 1.1, 1.1, 1.1, .95, .95, 1], dmg: [.8, .95, 1.05, 1.1, 1.25, 1.15, 1.05, .75, .85, 1.05] };
+const TUFF = m => { const n = Math.max(0, m.niva - 5), i = Math.min(NIVK.hp.length, m.niva) - 1; m.hp = Math.round(m.hp * 1.1 * (1 + .02 * n) * NIVK.hp[i]); m.dmg = Math.round(m.dmg * (1 + .04 * n) * NIVK.dmg[i] * 10) / 10; return m; };
 for (const A of Object.values(AREAS)) { TUFF(A.boss); for (const z of Object.values(A.z)) { z.mobs.forEach(TUFF); TUFF(z.rare); } }
 // Fiendernas egna formler och bossarnas moment. cast = går att avbryta, var = sekunder mellan gångerna, vid = andel liv kvar när det sker, p = chans per slag.
 // bolt: träffar på håll. hela: läker den mest skadade (sj: bara sig själv). skold: suger upp skada. hets: alla slår hårdare. kyla: du blir långsammare. gift: skada över tid. kalla: ropar på hjälp. vrede: rasande.
@@ -811,13 +816,14 @@ function stats(level, gear, tal = {}, mast = 0) {
   }
   s.krit += 2 * (T('vass') + T('prec')); s.hast += 3 * (T('snabb') + T('fart')); s.rust *= 1 + .08 * T('plat');
   if (KL.id === 'hax') { // sp = trolldom, skada per sekund innan varje formels egen styrka
-    s.hp = Math.round(s.sta * 9 * mk); s.mana += 100 + s.iq * 5; s.sp = (s.dps * (s.tva ? 1.12 : 1) + s.iq / 4) * mk; s.int = 1.6; s.swing = s.sp * s.int * .75; return s;
+    s.hp = Math.round((s.sta * 9 + RULES.liv) * mk); s.mana += 100 + s.iq * 5; s.sp = (s.dps * (s.tva ? 1.12 : 1) + s.iq / 4) * mk; s.int = 1.6; s.swing = s.sp * s.int * .75; return s;
   }
-  if (KL.id === 'pala') s.mana += 100 + s.iq * 5; s.hp = Math.round(s.sta * 10 * mk * (1 + .04 * T('seg')));
+  if (KL.id === 'pala') s.mana += 100 + s.iq * 5; s.hp = Math.round((s.sta * 10 + RULES.liv) * mk * (1 + .04 * T('seg')));
   s.swing = s.int * (s.dps * (s.tva ? 1.12 : 1) + s.str / 4) * mk; s.norm = s.swing / s.int * RULES.norm[KL.id][s.tva ? 1 : 0];
   return s;
 }
-const armor = (a, lvl) => a / (a + 60 + 25 * lvl);
+// Hur stor del av ett slag som rustningen tar: hjältens, och fiendernas. Hjältens växer långsammare, annars skyddar några få plagg redan på nivå 2 mot halva skadan.
+const armor = (a, lvl) => a / (a + 150 + 35 * lvl), mrust = (a, lvl) => a / (a + 60 + 25 * lvl);
 
 // En strid som stegas 0,1 s i taget. h = { hp, rage, cd } följer med mellan strider.
 // f.foes är alla som är med, upp till sju. f.cur är den krigaren slår på. En fiende som ropats in springer fram och räknas först när f.t når dess at.
@@ -894,7 +900,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   const hitE = (e, d, k, o = {}) => {
     if (e.ehp <= 0) return false; wake(e); if (!hx && T('bark') && h.hp < f.s.hp * .5) d *= 1.2; if (!o.rak) d *= uGor(e, o) * RULES.overUt(f.level, e.mob.niva); const crit = !o.nocrit && R() * 100 < f.s.krit;
     d *= (crit ? RULES.critMult : 1) * (o.rak ? 1 : (f.t < f.ropEnd ? 1.15 : 1) * (f.t < f.vingEnd ? 1.2 : 1));
-    if (!o.noarm) d *= 1 - armor(e.mob.rust * (o.pen || 1), f.level);
+    if (!o.noarm) d *= 1 - mrust(e.mob.rust * (o.pen || 1), f.level);
     let left = d; if (e.sk) { const a = Math.min(e.sk.hp, d); e.sk.hp -= a; left = d - a; }
     e.ehp -= left; f.src[k] = (f.src[k] || 0) + d; emit('hit', { k, d, crit, u: e.id, more: o.more, dot: o.dot, abs: left <= 0 }); if (e.sk && e.sk.hp <= 0) { e.sk = null; e.eNext = Math.max(e.eNext, f.t + 2.5); emit('krossad', { u: e.id }); }
     if (o.dot && T('sug')) h.hp = Math.min(f.s.hp, h.hp + d * .05 * T('sug')); if (!o.dot && !o.proc) uTraff(e, d, crit); return crit;
@@ -909,7 +915,8 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   // Paladinen: helig skada går genom rustning. Som krigarens räknas de på f.s.norm, slagskadan vid en fast vapenhastighet. Bara autoattacken räknas på själva slaget. Helig kraft byggs upp av vissa slag och förbrukas av de stora.
   const kraft = n => { if (pl) h.kraft = Math.min(RULES.kraftMax, (h.kraft || 0) + n); }, storDom = () => { if (T('gnista')) heal(f.s.hp * .02 * T('gnista')); if (T('syfte') && R() < .25) { kraft(RULES.kraftMax); emit('syfte'); } };
   const helig = (e, k, namn, o) => hitE(e, f.s.norm * k * (['Dom', 'Domslut', 'Vredens hammare'].includes(namn) ? 1 + .08 * T('domare') : 1) * (['Helgad mark', 'Gudomlig storm'].includes(namn) ? 1 + .12 * T('vida') : 1), namn, { noarm: 1, ...o });
-  const sweep = (L, d, k, o) => { L().forEach((e, i) => hitE(e, d * (1 + .12 * T('svep')), k, { ...o, more: i > 0 })); return true; };
+  const ytan = n => Math.min(1, RULES.yta / n); // många framme delar på skadan
+  const sweep = (L, d, k, o) => { L().forEach((e, i, A) => hitE(e, d * ytan(A.length) * (1 + .12 * T('svep')), k, { ...o, more: i > 0 })); return true; };
   // Häxmästaren: formler går genom rustning. Bultar flyger en stund innan de träffar.
   const ELD = ['Antändning', 'Eldregn', 'Skuggbränna'], tick = k => DOTS[k].tick / (T('klocka') ? 1.3 : 1); f.tick = tick;
   const spell = (e, k, namn, o) => hitE(e, f.s.sp * k * (T('kraft') && petUp() ? 1 + .04 * T('kraft') : 1) * (ELD.includes(namn) ? 1 + .12 * T('elds') : 1), namn, { noarm: 1, ...o }), addDot = (e, k) => { wake(e); const D = DOTS[k]; e.dots[k] = { next: f.t + tick(k), end: f.t + D.dur + .01, n: 0 }; };
@@ -924,7 +931,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     forfall: e => addDot(e, 'forfall'), plaga: e => addDot(e, 'plaga'), antand: e => shoot(e, 'antand', () => { spell(e, 1.5, 'Antändning'); addDot(e, 'antand'); }),
     livstapp: () => { const d = f.s.hp * .1; h.hp -= d; h.mana = Math.min(f.s.mana, h.mana + f.s.mana * .3); emit('tapp', { d }); },
     skrack: e => { wake(e); e.fear0 = f.t; e.fear = f.t + 6; bryt(e); e.eNext = Math.max(e.eNext, e.fear + .3); },
-    eldregn: () => { for (const e of f.foes.filter(can)) spell(e, 2.6, 'Eldregn', { more: e !== f.cur }); },
+    eldregn: () => { f.foes.filter(can).forEach((e, i, A) => spell(e, 2.6 * ytan(A.length), 'Eldregn', { more: e !== f.cur })); },
     skuggbranna: e => shoot(e, 'skuggbranna', () => spell(e, 4.5, 'Skuggbränna')), morkbradska: () => { f.rasEnd = f.t + 12; },
     hjaltehugg: e => { hitE(e, f.s.norm * rankOf('hjaltehugg', f.level)[1] * tung(), 'Hjältehugg'); return true; },
     krosshugg: e => { const r = rankOf('krosshugg', f.level); hitE(e, f.s.norm * r[1] * tung(), 'Krosshugg', { pen: r[2] }); if (T('mastar')) { addBleed(e); addBleed(e); } return true; },
@@ -945,7 +952,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     rhammare: e => { helig(e, .5, 'Rättvisans hammare'); bryt(e); if (!e.boss) { e.stun = f.t + 3; e.eNext = Math.max(e.eNext, e.stun + .3); emit('stun', { u: e.id }); } },
     helgadmark: () => { f.mark = { next: f.t + .5, end: f.t + 8.2 }; },
     vhammare: e => { kraft(1); shoot(e, 'vhammare', () => helig(e, rankOf('vhammare', f.level)[1], 'Vredens hammare')); },
-    gstorm: () => { near().forEach((e, i) => helig(e, 1.25, 'Gudomlig storm', { more: i > 0 })); storDom(); },
+    gstorm: () => { near().forEach((e, i, A) => helig(e, 1.25 * ytan(A.length), 'Gudomlig storm', { more: i > 0 })); storDom(); },
     gskold: () => { f.bubEnd = f.t + 5; f.ont = {}; }, hskold: () => { f.vedEnd = f.t + 10; }, vingar: () => { f.vingEnd = f.t + 12; kraft(RULES.kraftMax); },
   };
   // Varför en ability inte går att använda nu, eller null om den går. auto: autocast sparar aoe tills minst två är framme.
@@ -988,10 +995,10 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     if (!nob && ((U('t_svans') && R() < .1) || (U('t_nit') && ++u.slag % 6 === 0))) return emit('undvek', { u: e.id, nit: U('t_nit') }); d *= uTal(nob);
     d *= over(e) * (1 - armor(f.s.rust, e.mob.niva)) * (f.t < e.weakEnd ? .8 : 1) * (e.vred ? 1.15 : 1) * (f.t < e.hetsEnd ? 1.3 : 1) * (f.t < f.rasEnd ? 1.1 : 1);
     let block = false;
-    if (!nob && !f.run && f.s.block && R() < RULES.blockBase + .05 * T('skoldm') + (f.t < f.vedEnd ? pl ? .35 : .5 : 0)) {
+    if (!nob && !f.run && f.s.block && R() < RULES.blockBase + .05 * T('skoldm') + (f.t < f.vedEnd ? pl ? .25 : .5 : 0)) {
       block = true;
-      d = Math.max(d * .2, d - f.s.block);
-      if (f.s.unik.has('kung')) heal(f.s.hp * .015);
+      d = Math.max(d * RULES.blockMin, d - f.s.block);
+      if (f.s.unik.has('kung') && f.t >= (u.kung || 0)) { u.kung = f.t + 1; heal(f.s.hp * .015); }
       if (pl) { if (f.t < f.vedEnd) hitE(e, (f.s.block + f.s.str * .3) * 1.4, 'Helig sköld', { noarm: 1 }); if (T('bastion') && R() < .5) kraft(1); }
       if (f.prio.includes('vedergallning') && f.level >= ABILITIES.vedergallning.niva) hitE(e, (f.s.block + f.s.str * .3) * (f.t < f.vedEnd ? 1.8 : .9), 'Vedergällning', { noarm: 1 });
     }
@@ -1026,7 +1033,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     f.t += dt; const t = f.t;
     for (const k in h.cd) h.cd[k] -= dt;
     f.gcd -= dt; if (hx) { h.mana = Math.min(f.s.mana, h.mana + f.s.mana * RULES.manaFight * dt); for (const e of f.foes) if (e.idle) { e.at = t + RULES.range + e.sen; e.eNext = e.at + e.mob.int * .3; } else if (e.hold) e.at = t + e.rest; petGar(); for (const e of f.foes) for (const k in e.dots) { const d = e.dots[k]; if (t >= d.next) { hitE(e, f.dotDmg(k, d.n++), DOTS[k].namn, { noarm: 1, dot: 1, nocrit: !f.s.unik.has('horn') }); d.next += tick(k); } if (t >= d.end) delete e.dots[k]; } for (const x of f.shots) if (t >= x.at) { x.done = 1; if (x.e.ehp > 0) x.fn(); } f.shots = f.shots.filter(x => !x.done); casting(); }
-    else if (pl) { h.mana = Math.min(f.s.mana, h.mana + f.s.mana * RULES.manaFight * dt); for (const x of f.shots) if (t >= x.at) { x.done = 1; if (x.e.ehp > 0) x.fn(); } f.shots = f.shots.filter(x => !x.done); const m = f.mark; if (m && t >= m.next) { m.next += 1; near().forEach((e, i) => helig(e, .24, 'Helgad mark', { dot: 1, more: i > 0, nocrit: !f.s.unik.has('horn') })); } if (m && t >= m.end) f.mark = null; casting(); }
+    else if (pl) { h.mana = Math.min(f.s.mana, h.mana + f.s.mana * RULES.manaFight * dt); for (const x of f.shots) if (t >= x.at) { x.done = 1; if (x.e.ehp > 0) x.fn(); } f.shots = f.shots.filter(x => !x.done); const m = f.mark; if (m && t >= m.next) { m.next += 1; near().forEach((e, i, A) => helig(e, .24 * ytan(A.length), 'Helgad mark', { dot: 1, more: i > 0, nocrit: !f.s.unik.has('horn') })); } if (m && t >= m.end) f.mark = null; casting(); }
     for (const e of f.foes) { if (e.bleed && t >= e.bleedNext) { hitE(e, bleedDmg(e) * e.bleed, 'Blödning', { noarm: 1, nocrit: !f.s.unik.has('horn') }); e.bleedNext += RULES.bleedTick; } if (e.bleed && t > e.bleedEnd) e.bleed = 0; }
     { const p = pet(); if (p && p.borta > 0 && (p.borta -= dt) <= 0) { p.hp = .5; emit('petupp'); }
       if (petUp() && t >= f.petNext && f.cur && (here(f.cur) || f.cur.hold) && nara(f.cur)) { f.petLast = t; f.petNext = t + 2; for (const x of T('furste') ? [f.cur, ...near().filter(x => x !== f.cur)].slice(0, 3) : [f.cur]) hitE(x, f.s.sp * .5 * (1 + .2 * T('hatsk')), 'Demonen', { noarm: 1, proc: 1 }); } }
@@ -2664,7 +2671,7 @@ const icoOf = i => { const id = i.bas || i.id, k = BILD[KL.id]?.includes(id) ? K
 const qc = q => 'q-' + { 'Skräp': 'j', Vanlig: 'v', Ovanlig: 'o', 'Sällsynt': 's', Episk: 'e', Unik: 'u' }[q];
 const DESC = {
   hjaltehugg: l => `Ett kraftigt hugg för ${Math.round(rankOf('hjaltehugg', l)[1] * 100)} % abilityskada, utöver dina vanliga slag.`,
-  krosshugg: l => { const r = rankOf('krosshugg', l); return `Ett tungt slag för ${Math.round(r[1] * 100)} % abilityskada. Ignorerar ${Math.round(100 - r[2] * 100)} % av rustningen.`; }, klyvning: 'Träffar upp till tre fiender för 95 % abilityskada. Autocast väntar tills minst två är framme.', markslag: 'Träffar alla för 50 % abilityskada plus lite till från styrka. Fienderna slår 35 % långsammare i 8 s. Autocast väntar tills minst två är framme.', virvelvind: 'Snurrar och träffar alla fiender för 110 % abilityskada. Autocast väntar tills minst två är framme.',
+  krosshugg: l => { const r = rankOf('krosshugg', l); return `Ett tungt slag för ${Math.round(r[1] * 100)} % abilityskada. Ignorerar ${Math.round(100 - r[2] * 100)} % av rustningen.`; }, klyvning: 'Träffar upp till tre fiender för 95 % abilityskada. Autocast väntar tills minst två är framme.', markslag: 'Träffar alla för 50 % abilityskada plus lite till från styrka. Fienderna slår 35 % långsammare i 8 s. Är fler än fyra framme delar de på skadan. Autocast väntar tills minst två är framme.', virvelvind: 'Snurrar och träffar alla fiender för 110 % abilityskada. Är fler än fyra framme delar de på skadan. Autocast väntar tills minst två är framme.',
   rivsar: '30 % abilityskada och 1 blödning. Passivt: autoattacker har 30 % chans att ge blödning.', stridsrop: '+25 ilska och 15 % mer skada i 12 s.',
   skoldslag: 'Skada från block, rustning och styrka. Fienden slår 20 % svagare i 4 s. Avbryter formler.', avrattning: l => { const r = rankOf('avrattning', l); return `${Math.round(r[1] * 100)} % abilityskada på fiender under 30 % liv. Ignorerar ${Math.round(100 - r[2] * 100)} % av rustningen.`; }, blodfrossa: 'Kräver 4 blödningar. Förbrukar dem för stor skada och läker 2 % per blödning.',
   vedergallning: '+50 % blockchans i 7 s. Passivt: varje block slår tillbaka.', raseri: '35 % snabbare slag i 10 s, men 10 % mer skada mottagen.',
@@ -2673,20 +2680,20 @@ const pct = x => Math.round(x * 100);
 Object.assign(DESC, {
   skuggbult: l => `Kastar en bult av skugga för ${pct(2.5 * rankOf('skuggbult', l)[1])} % av din trolldom. Autocast tar den när inget annat är redo.`, forfall: l => `Direkt. Tar ${pct(6 * DOTS.forfall.k * rankOf('forfall', l)[1])} % av din trolldom i skada under 12 s.`, plaga: l => `Direkt. Tar ${pct(DOTS.plaga.k * rankOf('plaga', l)[1] * 7.5)} % av din trolldom i skada under 18 s. Svag först, sedan allt värre.`,
   livstapp: 'Ger bort 10 % av ditt liv för 30 % av din mana. Autocast väntar tills manan är låg.', antand: 'Sätter eld på fienden för 150 % av din trolldom, och 225 % till under 10 s.', skrack: 'Fienden flyr i skräck i 6 s. Avbryter formler. Fungerar inte på bossar. Autocast väntar tills minst två är framme.',
-  livsstold: 'Suger 460 % av din trolldom ur fienden under 4 s. Du läker 70 % av skadan.', eldregn: 'Eld faller över alla fiender för 260 % av din trolldom. Autocast väntar tills minst två är med.', skuggbranna: 'Direkt. 450 % av din trolldom på fiender under 25 % liv.', morkbradska: 'Du kastar 30 % snabbare i 12 s.',
+  livsstold: 'Suger 460 % av din trolldom ur fienden under 4 s. Du läker 70 % av skadan.', eldregn: 'Eld faller över alla fiender för 260 % av din trolldom. Är de fler än fyra delar de på skadan. Autocast väntar tills minst två är med.', skuggbranna: 'Direkt. 450 % av din trolldom på fiender under 25 % liv.', morkbradska: 'Du kastar 30 % snabbare i 12 s.',
 });
 const isHax = () => KL.id === 'hax', kost = k => { const a = ABILITIES[k], c = a.mana ? Math.round(a.mana * baseMana(G.g.lvl) * (1 - .06 * (G.g.tal.spar || 0))) + ' mana' : a.rage ? a.rage + ' ilska' : a.kraft ? a.kraft + ' helig kraft' : ''; return [c, a.ch ? `kanaliseras i ${a.cast} s` : a.cast ? `${kd(a.cast)} s att kasta` : '', a.cd ? a.cd + ' s cooldown' : ''].filter(Boolean).join(', '); };
 const harMana = () => KL.res === 'Mana', isPala = () => KL.id === 'pala';
 Object.assign(DESC, {
   korshugg: l => `${pct(rankOf('korshugg', l)[1])} % abilityskada genom halva rustningen. Ger 1 helig kraft.`, domslut: l => `Ett dömande slag för ${pct(rankOf('domslut', l)[1])} % abilityskada. Heligt, så rustning hjälper inte.`, dom: l => `Ljus från ovan för ${pct(rankOf('dom', l)[1])} % abilityskada. Rustning hjälper inte. Ger 1 helig kraft.`,
   heligtljus: l => `Läker dig för ${pct(rankOf('heligtljus', l)[1])} % av ditt liv. Du slår inte medan du kastar. Autocast väntar tills du har under 60 % liv.`, rhammare: '50 % abilityskada. Bedövar fienden i 3 s och avbryter formler. Bossar blir inte bedövade. Autocast sparar den till en formel, flera fiender eller när du är skadad.',
-  helgadmark: 'Marken brinner av ljus i 8 s och tar 24 % abilityskada i sekunden från alla framme. Autocast väntar tills minst två är framme.', vhammare: l => `Kastas mot fiender under 30 % liv för ${pct(rankOf('vhammare', l)[1])} % abilityskada. Rustning hjälper inte. Ger 1 helig kraft.`, gstorm: 'Träffar alla för 125 % abilityskada. Rustning hjälper inte. Autocast väntar tills minst två är framme, och sparar då kraften från Domslut.',
-  gskold: 'Inget kan skada dig i 5 s, och gift och eld försvinner. Autocast väntar tills du har under 30 % liv.', hskold: '+35 % blockchans i 10 s. Varje block bränner fienden med heligt ljus.', vingar: 'Vingar av ljus i 12 s. Du gör 20 % mer skada, Heligt ljus läker 20 % mer och du får genast 3 helig kraft.',
+  helgadmark: 'Marken brinner av ljus i 8 s och tar 24 % abilityskada i sekunden från alla framme. Är de fler än fyra delar de på skadan. Autocast väntar tills minst två är framme.', vhammare: l => `Kastas mot fiender under 30 % liv för ${pct(rankOf('vhammare', l)[1])} % abilityskada. Rustning hjälper inte. Ger 1 helig kraft.`, gstorm: 'Träffar alla för 125 % abilityskada. Är fler än fyra framme delar de på skadan. Rustning hjälper inte. Autocast väntar tills minst två är framme, och sparar då kraften från Domslut.',
+  gskold: 'Inget kan skada dig i 5 s, och gift och eld försvinner. Autocast väntar tills du har under 30 % liv.', hskold: '+25 % blockchans i 10 s. Varje block bränner fienden med heligt ljus.', vingar: 'Vingar av ljus i 12 s. Du gör 20 % mer skada, Heligt ljus läker 20 % mer och du får genast 3 helig kraft.',
 });
 const slotNamn = k => k === 'skold' && isHax() ? 'Bok' : SLOTS[k];
 const desc = k => typeof DESC[k] === 'function' ? DESC[k](Math.max(G.g.lvl, ABILITIES[k].niva)) : DESC[k], rk = k => RANKS[k] && G.g.lvl >= ABILITIES[k].niva ? `, rang ${rank(k, G.g.lvl) + 1}` : '';
-const UNIK = { horn: 'Blödning kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Avrättning fungerar från 40 % liv', kung: 'Block läker 1,5 % av ditt liv' };
-const UNIKP = { horn: 'Helgad mark kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Vredens hammare fungerar från 40 % liv', kung: 'Block läker 1,5 % av ditt liv' };
+const UNIK = { horn: 'Blödning kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Avrättning fungerar från 40 % liv', kung: 'Block läker 1,5 % av ditt liv, högst en gång i sekunden' };
+const UNIKP = { horn: 'Helgad mark kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Vredens hammare fungerar från 40 % liv', kung: 'Block läker 1,5 % av ditt liv, högst en gång i sekunden' };
 const UNIKH = { horn: 'Skada över tid kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Skuggbränna fungerar från 40 % liv', kung: 'Skuggbult läker 1,5 % av ditt liv' };
 // vad en fiende kan, till kartans bestiarium
 const kanText = m => { const f = 'Avbryt med ' + MANUAL.namn; return [...new Set((KAN[m.namn] || []).map(K => ({ bolt: `Kastar ${K.namn}. ${f}`, hela: K.sj ? `Läker sig själv. ${f}` : `Läker andra. ${f}, eller ta den först`, skold: 'Skapar en sköld som suger upp skada', hets: `Får alla att slå hårdare. ${f}`, kyla: `Kyler ner dig så att allt går långsammare. ${f}`, gift: K.ik === 'brand' ? 'Kan sätta eld på dig' : 'Kan förgifta dig', kalla: 'Ropar på hjälp', vrede: 'Blir rasande när den är svårt skadad' })[K.t]))].join('. '); };
@@ -2747,7 +2754,7 @@ const statLista = s => [['hp', 'Liv', nf(s.hp)], ...(isHax() ? [['sp', 'Trolldom
 function statInfo(k) {
   const s = G.s, g = G.g, l = g.lvl, hx = isHax(), T = q => g.tal[q] || 0, W = Object.values(G.gear), sum = q => W.reduce((a, i) => a + (i[q] || 0), 0), v = W.find(i => i.slot === 'vapen'), mk = 1 + .01 * g.mast, sj = g.sjuk > 0 ? 1 - RULES.sickPart : 1, B = RULES.base(l), pc = x => kd(x * 100) + ' %', R = [], rad = (a, b) => R.push(`<div class="rad"><span>${a}</span><b>${b}</b></div>`), P = [], sek = s.int / (1 + s.hast / 100);
   const kalla = (n, bas, q) => { rad(n + ' från nivån', nf(bas)); rad(n + ' från utrustning', nf(sum(q))); }, mast = () => { if (g.mast) rad('Mästarnivå ' + g.mast, `+${g.mast} %`); if (sj < 1) rad('Uppståndelsesjuka', `−${RULES.sickPart * 100} %`); };
-  if (k === 'hp') { P.push('Så mycket skada du tål. Tar livet slut förlorar du striden.', `Vila ger tillbaka ${pc(RULES.restPerSec)} av livet per sekund, så mer liv gör inte vilan längre.`); kalla('Uthållighet', B.sta, 'sta'); rad('1 uthållighet ger', kd((hx ? 9 : 10) * mk * sj * (hx ? 1 : 1 + .04 * T('seg'))) + ' liv'); if (!hx && T('seg')) rad('Talang', `+${4 * T('seg')} %`); mast(); }
+  if (k === 'hp') { P.push('Så mycket skada du tål. Tar livet slut förlorar du striden.', `Vila ger tillbaka ${pc(RULES.restPerSec)} av livet per sekund, så mer liv gör inte vilan längre.`); rad('Alla har', nf(RULES.liv)); kalla('Uthållighet', B.sta, 'sta'); rad('1 uthållighet ger', kd((hx ? 9 : 10) * mk * sj * (hx ? 1 : 1 + .04 * T('seg'))) + ' liv'); if (!hx && T('seg')) rad('Talang', `+${4 * T('seg')} %`); mast(); }
   if (k === 'swing') { P.push('Skadan i ett vanligt slag, innan fiendens rustning dras av. Dina abilities räknas på abilityskadan i stället.'); rad('Skada per sekund', kd(s.swing / sek)); if (v) rad('Vapnet', kd(s.dps) + ' skada/s'); if (s.tva) rad('Tvåhandsvapen', '+12 % vapenskada'); kalla('Styrka', B.str, 'str'); rad('1 styrka ger', `${kd(s.int / 4 * mk * sj, 2)} slagskada`); mast(); }
   if (k === 'norm') { P.push('Skadan dina abilities räknas på, till exempel ' + (isPala() ? 'Ljushugg och Domslut' : 'Hjältehugg och Krosshugg') + '. Den bygger på vapnets skada per sekund och din styrka.', 'Hur fort vapnet slår spelar ingen roll här, så ett långsamt vapen ger inte starkare abilities.'); if (v) rad('Vapnet', kd(s.dps) + ' skada/s'); rad('Räknas som ett slag var', kd(RULES.norm[KL.id][s.tva ? 1 : 0]) + ' s'); if (s.tva) rad('Tvåhandsvapen', `+${Math.round((1.12 * RULES.norm[KL.id][1] / RULES.norm[KL.id][0] - 1) * 100)} % av vapnets del`); kalla('Styrka', B.str, 'str'); rad('1 styrka ger', kd(RULES.norm[KL.id][s.tva ? 1 : 0] / 4 * mk * sj, 2) + ' abilityskada'); mast(); }
   if (k === 'sp') { P.push('Styrkan i din magi. Alla formler, din spira och din demon räknas på den. Fiendens rustning stoppar inte magi.'); if (v) rad('Vapnet', '+' + kd(s.dps * (s.tva ? 1.12 : 1) * mk * sj)); if (s.tva) rad('Tvåhandsstav', '+12 %, redan inräknat'); kalla('Intelligens', 10 + 2 * l, 'iq'); rad('4 intelligens ger', kd(mk * sj, 2) + ' trolldom'); rad('Skuggbult gör ungefär', nf(s.sp * 2.5 * rankOf('skuggbult', l)[1]) + ' skada'); mast(); }
@@ -2756,7 +2763,7 @@ function statInfo(k) {
   if (k === 'rust') { const m = a => armor(a, l); P.push('Minskar skadan från fiendernas slag. Varje poäng hjälper lite mindre än den förra, och fiender på högre nivå slår lättare igenom.', 'För varje nivå en fiende är över dig gör den dessutom 10 % mer skada på dig, och du 5 % mindre på den.', 'Mot fiendernas formler räknas bara hälften av rustningen.'); rad(`Mot fiender på nivå ${l}`, `−${pc(m(s.rust))} skada`); rad(`Mot fiender på nivå ${l + 2}`, `−${pc(armor(s.rust, l + 2))} skada`); rad('Ett slag på 100 gör', nf(100 * (1 - m(s.rust))) + ' skada'); rad('50 rustning till ger', `−${pc(m(s.rust + 50))} skada`); rad('Utrustning', nf(sum('rust'))); if (T('plat')) rad('Talang', `+${8 * T('plat')} %`); }
   if (k === 'int') { P.push('Tiden mellan dina vanliga slag. Snabbhet gör den kortare.', 'Ett långsamt vapen slår hårdare per slag, men dina abilities blir inte starkare av det.'); rad('Vapnet', kd(s.int, 2) + ' s'); rad('Snabbhet', `+${kd(s.hast)} %`); rad('10 % snabbhet till ger', kd(s.int / (1 + (s.hast + 10) / 100), 2) + ' s'); rad('Utrustning', `+${kd(sum('hast'))} %`); if (T('snabb')) rad('Talang', `+${3 * T('snabb')} %`); if (isPala()) rad('Heligt ljus', 'kastas också snabbare'); }
   if (k === 'hast') { P.push('Snabbhet. Den gör att du kastar formler snabbare och att spiran skjuter oftare. Global cooldown påverkas inte.'); const c = ABILITIES.skuggbult.cast; rad('Skuggbult tar', s.hast ? `${kd(c / (1 + s.hast / 100), 2)} s i stället för ${kd(c, 2)} s` : kd(c, 2) + ' s'); rad('Spiran skjuter var', kd(sek, 2) + ' s'); rad('Utrustning', `+${kd(sum('hast'))} %`); if (T('fart')) rad('Talang', `+${3 * T('fart')} %`); }
-  if (k === 'block') { const c = RULES.blockBase + .05 * T('skoldm'); if (s.block) { P.push('Så mycket skada skölden tar bort när du blockar ett slag. Minst en femtedel av slaget går alltid igenom.', 'Fiendernas laddade slag och formler går inte att blocka.'); rad('Chans att blocka', pc(c)); rad('Ett blockat slag gör', nf(s.block) + ' mindre skada'); if (T('skoldm')) rad('Talang', `+${5 * T('skoldm')} % chans`); if (!isPala()) rad('Sköldslag', 'gör mer skada ju mer block du har'); } else P.push('Så mycket skada en sköld tar bort när du blockar ett slag.', s.tva ? 'Du bär ett tvåhandsvapen och har ingen hand över till en sköld, så du kan inte blocka.' : 'Du har ingen sköld på dig, så du kan inte blocka.'); }
+  if (k === 'block') { const c = RULES.blockBase + .05 * T('skoldm'); if (s.block) { P.push(`Så mycket skada skölden tar bort när du blockar ett slag. Minst ${RULES.blockMin * 100} % av slaget går alltid igenom.`, 'Fiendernas laddade slag och formler går inte att blocka.'); rad('Chans att blocka', pc(c)); rad('Ett blockat slag gör', nf(s.block) + ' mindre skada'); if (T('skoldm')) rad('Talang', `+${5 * T('skoldm')} % chans`); if (!isPala()) rad('Sköldslag', 'gör mer skada ju mer block du har'); } else P.push('Så mycket skada en sköld tar bort när du blockar ett slag.', s.tva ? 'Du bär ett tvåhandsvapen och har ingen hand över till en sköld, så du kan inte blocka.' : 'Du har ingen sköld på dig, så du kan inte blocka.'); }
   { const q = { hp: 'sta', swing: 'str', norm: 'str', sp: 'iq', mana: 'iq', krit: 'krit', rust: 'rust', int: 'hast', hast: 'hast' }[k], v = q && G.lyx(q); if (v) rad('Elixir', `+${v} ${{ sta: 'uthållighet', str: 'styrka', iq: 'intelligens', rust: 'rustning' }[q] || '%'}`); }
   const [, namn, varde] = statLista(s).find(x => x[0] === k); tip = null; $('#tip').className = 'stat'; $('#tip').innerHTML = `<h2>${namn}</h2><div class="tal">${varde}</div>${P.map(p => `<p>${p}</p>`).join('')}${R.join('')}<div class="btns"><button class="ghost" data-do="close">Stäng</button></div>`; if (!$('#tip').open) { $('#tip').showModal(); tipAt = performance.now(); }
 }
