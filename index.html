@@ -926,7 +926,11 @@ const AREAS = {
 // erfaren med rätt abilities, talanger och utrustning klarar tre eller fyra, och ännu fler med de bästa föremålen.
 const NIVK = { hp: [.85, .95, 1, 1.05, 1.1, 1.1, 1.1, .95, .95, 1, .9, .92, .9, .86, .82, .88], dmg: [.8, .95, 1.05, 1.1, 1.25, 1.15, 1.05, .7, .85, 1.05, .82, .84, .82, .76, .6, .8] };
 const TUFF = m => { const n = Math.max(0, m.niva - 5), i = Math.min(NIVK.hp.length, m.niva) - 1; m.hp = Math.round(m.hp * 1.1 * (1 + .02 * n) * NIVK.hp[i]); m.dmg = Math.round(m.dmg * (1 + .04 * n) * NIVK.dmg[i] * 10) / 10; return m; };
-for (const A of Object.values(AREAS)) { TUFF(A.boss); for (const z of Object.values(A.z)) { z.mobs.forEach(TUFF); TUFF(z.rare); } }
+// SVAR gör vanliga och sällsynta fiender från nivå 8 svårare: nivå: [gånger liv, gånger skada]. Där har hjälten så bra utrustning att fienderna annars faller på ett par sekunder.
+// Sällsynta fiender får bara hälften, eftersom de dyker upp utan att man valt det. Bossarna, det som ropas in och tornet har redan rätt svårighet och räknas utan den, se utanSvar.
+const SVAR = { 8: [1.25, 1.15], 9: [1.4, 1.2], 10: [1.7, 1.25], 11: [1.75, 1.3], 12: [1.75, 1.25], 13: [1.75, 1.25], 14: [1.75, 1.25], 15: [1.7, 1.2], 16: [1.5, 1.15] };
+const svara = (m, del = 1) => { const [a, b] = (SVAR[m.niva] || [1, 1]).map(x => 1 + (x - 1) * del); m.bas = { hp: m.hp, dmg: m.dmg }; m.hp = Math.round(m.hp * a); m.dmg = Math.round(m.dmg * b * 10) / 10; }, utanSvar = m => ({ ...m, ...m.bas });
+for (const A of Object.values(AREAS)) { TUFF(A.boss); for (const z of Object.values(A.z)) { z.mobs.forEach(m => svara(TUFF(m))); svara(TUFF(z.rare), .5); } }
 // Fiendernas egna formler och bossarnas moment. cast = går att avbryta, var = sekunder mellan gångerna, vid = andel liv kvar när det sker, p = chans per slag.
 // bolt: träffar på håll. hela: läker den mest skadade (sj: bara sig själv). skold: suger upp skada. hets: alla slår hårdare. kyla: som bolt, och du blir långsammare. gift: skada över tid. kalla: ropar på hjälp. vrede: rasande.
 const VREDE = v => ({ t: 'vrede', vid: [v] }), GIFT = (namn, p, k, ik = 'gift') => ({ t: 'gift', namn, p, k, ik });
@@ -973,7 +977,7 @@ const TORN = { namn: 'Tornet', krav: 8, start: 2, paus: 1, dropp: .035, vaning: 
   { namn: 'Stjärnspiran', text: 'Högre än så här kommer ingen utan vingar. De som står här har inga.', slag: ['Djupväktare', 'Frostriddare', 'Järnvakt'], kast: ['Norrskenspräst', 'Tidvattenpräst', 'Askpräst'], n: 28, takt: 7.5, ger: { item: 'torn10', guld: 3000 } },
 ] };
 const tornNiva = n => TORN.krav + n - 1;
-const tornMob = (m, n) => { const k = tornNiva(n) - m.niva; return { ...m, niva: tornNiva(n), hp: Math.round(m.hp * Math.pow(1.12, k) * 1.1), dmg: m.dmg * Math.pow(1.08, k) * 1.1, xp: Math.round(m.xp * Math.pow(1.15, k) * 1.1), guld: Math.round(m.guld * Math.pow(1.12, k) * 1.1) }; };
+const tornMob = (M, n) => { const m = utanSvar(M), k = tornNiva(n) - m.niva; return { ...m, niva: tornNiva(n), hp: Math.round(m.hp * Math.pow(1.12, k) * 1.1), dmg: m.dmg * Math.pow(1.08, k) * 1.1, xp: Math.round(m.xp * Math.pow(1.15, k) * 1.1), guld: Math.round(m.guld * Math.pow(1.12, k) * 1.1) }; };
 // Alla som kommer på en våning, i ordning
 const tornLed = (n, R = Math.random) => { const V = TORN.vaning[n - 1], en = L => L[R() * L.length | 0]; return Array.from({ length: V.n }, (_, i) => tornMob(MOBB(en(i % 3 === 1 ? V.kast : V.slag)), n)); };
 const zone = id => { const [a, d] = id.split(':'); return AREAS[a]?.z[d]; };
@@ -1312,7 +1316,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     if (f.s.unik.has('malm')) hitE(e, f.s.rust * .05, 'Malmhjärta', { noarm: 1, nocrit: 1, proc: 1 }); uFick(e);
   };
   // Fiendernas formler. Svarar true medan fienden kastar.
-  const kalla = (e, K) => { const m = MOBB(K.mob), s = e.mob.niva / m.niva; for (let i = 0; i < K.n && f.foes.length < RULES.maxFoes; i++) f.join({ ...m, niva: Math.max(m.niva, e.mob.niva - 1), hp: Math.round(m.hp * K.k * s), dmg: m.dmg * .6 * Math.min(1.6, s), xp: 0, guld: 0 }, { add: 1, wait: 1.4 + i * .5 }); emit('kalla', { u: e.id, ord: K.ord }); };
+  const kalla = (e, K) => { const m = utanSvar(MOBB(K.mob)), s = e.mob.niva / m.niva; for (let i = 0; i < K.n && f.foes.length < RULES.maxFoes; i++) f.join({ ...m, niva: Math.max(m.niva, e.mob.niva - 1), hp: Math.round(m.hp * K.k * s), dmg: m.dmg * .6 * Math.min(1.6, s), xp: 0, guld: 0 }, { add: 1, wait: 1.4 + i * .5 }); emit('kalla', { u: e.id, ord: K.ord }); };
   const ont = (namn, ik, d) => { const o = f.ont[namn] ||= { namn, ik, n: 0, next: f.t + 2, end: 0, d }; o.n = Math.min(5, o.n + 1); o.end = f.t + 8.01; o.d = d; };
   const KLAR = {
     bolt: (e, K) => { f.esh.push({ at: f.t + .4, e, d: e.mob.dmg * K.k }); emit('ebolt', { u: e.id, col: K.col, w: .4 }); },
