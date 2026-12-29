@@ -148,6 +148,7 @@ dialog{background:var(--pan);color:var(--ink);border:3px solid #c08a34;border-ra
 const RULES = {
   maxLevel: 15, slots: 5, slotVisa: 10, // slotVisa: från den nivån syns den femte platsen, så att den inte tar plats från början
   rageMax: 100, critMult: 2,
+  rageSlag: 3, rageFick: 2, // ilska per sekund av egna slag, och av varje fiende som slår på krigaren. En ensam fiende ger mindre än abilities kostar, flera ger mer
   walkTime: 4.5, restPerSec: 0.05, foodMult: 2.5, deathPause: 20, wakeHp: 0.5, sickTime: 300, sickPart: 0.25,
   potionHeal: 0.4, potionCd: 60, junkChance: 0.35, questChance: 0.65, bagBase: 16,
   bleedMax: 5, bleedDur: 10, bleedTick: 2, blockBase: 0.25, blockMin: .4, // blockMin: så stor del av ett blockat slag går alltid igenom
@@ -174,7 +175,7 @@ const RULES = {
 };
 
 const ABILITIES = {
-  hjaltehugg: { namn: 'Hjältehugg',  niva: 1, rage: 15, cd: 4 },
+  hjaltehugg: { namn: 'Hjältehugg',  niva: 1, rage: 20, cd: 3 },
   krosshugg:  { namn: 'Krosshugg',   niva: 2, rage: 15, cd: 6 },
   klyvning:   { namn: 'Klyvning',    niva: 3, rage: 15, cd: 5, aoe: true },
   rivsar:     { namn: 'Rivsår',      niva: 4, rage: 10, cd: 3 },
@@ -220,7 +221,7 @@ const ABILITIES = {
 const DOTS = { forfall: { namn: 'Förfall', dur: 12, tick: 2, k: .62 }, plaga: { namn: 'Plåga', dur: 18, tick: 2, k: .5 }, antand: { namn: 'Antändning', dur: 10, tick: 2, k: .45 } };
 const MANUAL = {}, SLOT_LEVELS = []; // Dråpslag eller Dödsgrepp, och nivå då varje abilityplats öppnas. Fylls i av setKlass
 const KLASS = {
-  krigare: { id: 'krigare', namn: 'Krigaren', klass: 'Krigare', res: 'Ilska', slots: [1, 2, 4, 6, 12], prio: ['hjaltehugg'], manual: { namn: 'Dråpslag', cd: 20, niva: 3, text: '180 % abilityskada' }, om: 'Står i främsta ledet med svärd, yxa och sköld. Tål mycket och bygger upp ilska av att slåss.' },
+  krigare: { id: 'krigare', namn: 'Krigaren', klass: 'Krigare', res: 'Ilska', slots: [1, 2, 4, 6, 12], prio: ['hjaltehugg'], manual: { namn: 'Dråpslag', cd: 20, niva: 3, text: '180 % abilityskada' }, om: 'Står i främsta ledet med svärd, yxa och sköld. Tål mycket och får ilska av sina egna slag och av att bli slagen, så ju fler fiender desto mer ilska.' },
   hax: { id: 'hax', namn: 'Häxmästaren', klass: 'Häxmästare', res: 'Mana', slots: [1, 2, 4, 6, 12], prio: ['skuggbult'], manual: { namn: 'Dödsgrepp', cd: 20, niva: 3, text: 'Skadar, läker och avbryter' }, om: 'Kastar skuggbultar på håll och lägger förbannelser som tar skada över tid. Gör mycket skada men tål mindre.' },
   pala: { id: 'pala', namn: 'Paladinen', klass: 'Paladin', res: 'Mana', slots: [1, 2, 4, 6, 12], prio: ['korshugg'], manual: { namn: 'Helig vrede', cd: 20, niva: 3, text: 'Avbryter, 3 helig kraft' }, om: 'Slåss med hammare och ljus. Samlar helig kraft till stora slag, läker sig själv och kan bli osårbar en stund.' },
 };
@@ -1336,7 +1337,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     }
     if (f.casting && !f.casting.ch && f.casting.pb < 2) { f.casting.pb++; f.casting.end += .25 * (1 - .5 * (T('fokus') || T('strale'))); } // träffar stör den som kastar
     if (T('lank') && petUp()) { const a = d * .1 * T('lank'); d -= a; petTake(e, a); }
-    skada(d); rage(1.5 * e.mob.int); emit('hurt', { d, block, big: !!nob, u: e.id });
+    skada(d); rage(RULES.rageFick * e.mob.int); emit('hurt', { d, block, big: !!nob, u: e.id });
     if (f.run && f.t >= f.dazeEnd && R() < RULES.dazeChance) { f.dazeEnd = f.t + RULES.dazeTime; for (const x of f.foes) x.leash += RULES.dazeTime / 2; emit('daze'); }
     if (T('tagg')) hitE(e, f.s.rust * .01 * T('tagg'), pl ? 'Helig vedergällning' : 'Taggig rustning', { noarm: 1, nocrit: 1, proc: 1 });
     if (f.s.unik.has('malm')) hitE(e, f.s.rust * .05, 'Malmhjärta', { noarm: 1, nocrit: 1, proc: 1 }); uFick(e);
@@ -1371,12 +1372,12 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     { const p = pet(); if (p && p.borta > 0 && (p.borta -= dt) <= 0) { p.hp = .5; emit('petupp'); }
       if (petUp() && t >= f.petNext && f.cur && (here(f.cur) || f.cur.hold) && nara(f.cur)) { f.petLast = t; f.petNext = t + 2 / (1 + .1 * T('vild')); if (T('pakt') && R() < .3) f.kaos = true; for (const x of T('furste') ? [f.cur, ...near().filter(x => x !== f.cur)].slice(0, 3) : [f.cur]) hitE(x, f.s.sp * .5 * (1 + .2 * T('hatsk')), 'Demonen', { noarm: 1, proc: 1 }); } }
     for (const k in f.ont) { const o = f.ont[k]; if (t >= o.next) { o.next += 2; if (t < f.bubEnd) continue; const d = o.d * o.n * uTal(1); skada(d); emit('hurt', { d, dot: 1, col: o.ik }); } if (t >= o.end) delete f.ont[k]; }
-    for (const x of f.esh) if (t >= x.at) { x.done = 1; if (t < f.bubEnd) { emit('immun', { u: x.e.id }); continue; } const d = x.d * over(x.e) * (1 - armor(f.s.rust * .5, x.e.mob.niva)) * uTal(1); skada(d); emit('hurt', { d, big: 0, magi: 1, u: x.e.id }); } f.esh = f.esh.filter(x => !x.done);
+    for (const x of f.esh) if (t >= x.at) { x.done = 1; if (t < f.bubEnd) { emit('immun', { u: x.e.id }); continue; } const d = x.d * over(x.e) * (1 - armor(f.s.rust * .5, x.e.mob.niva)) * uTal(1); skada(d); rage(RULES.rageFick * x.e.mob.int); emit('hurt', { d, big: 0, magi: 1, u: x.e.id }); } f.esh = f.esh.filter(x => !x.done);
     uTick(); reap();
     if (hx) { if (f.casting) f.pNext = Math.max(f.pNext, f.casting.end + .4); else if (!f.run && f.cur && can(f.cur) && t >= f.pNext) { const e = f.cur; f.pLast = t; f.pNext = t + f.s.int / (1 + f.hast() / 100); shoot(e, 'spira', () => spell(e, f.s.int * .75, 'Spira')); } }
     else if (!f.run && !f.casting && f.cur && here(f.cur) && t >= f.pNext) {
       f.pLast = t;
-      const e = f.cur, c = hitE(e, f.s.swing, 'Autoattack'); if (T('svepande')) near().filter(x => x !== e).slice(0, 2).forEach(x => hitE(x, f.s.swing * .5, 'Svepande slag', { proc: 1, more: 1 })); rage(4.2 * f.s.int * (c ? 1.3 : 1)); if (pl) h.mana = Math.min(f.s.mana, h.mana + f.s.mana * .02 * f.s.int);
+      const e = f.cur, c = hitE(e, f.s.swing, 'Autoattack'); if (T('svepande')) near().filter(x => x !== e).slice(0, 2).forEach(x => hitE(x, f.s.swing * .5, 'Svepande slag', { proc: 1, more: 1 })); rage(RULES.rageSlag * f.s.int * (c ? 1.3 : 1)); if (pl) h.mana = Math.min(f.s.mana, h.mana + f.s.mana * .02 * f.s.int);
       if (f.prio.includes('rivsar') && f.level >= ABILITIES.rivsar.niva && R() < .3 + .1 * T('adror')) addBleed(e);
       f.pNext = t + f.s.int * (t < f.kylEnd ? 1.25 : 1) / (1 + f.hast() / 100 + (t < f.rasEnd ? .35 : 0)); reap();
     }
@@ -2733,6 +2734,7 @@ class Stage {
   event(ev, m) {
     const later = (d, f) => this.q.push({ at: this.t + d, f }), U = this.us.get(ev.u), F = U?.F || this.foe, X = U?.E || this.act(), y = (F?.h || 1.5) * .55;
     if (ev.type === 'shot') return this.shot(ev.k, U, ev.w);
+    if (ev.type === 'xp') return this.nr({ side: 'e', p: (U?.F.g.position || this.eP).clone(), x: 0, y: (F?.h || 1.5) + .25, t: 0, txt: `+${nf(ev.xp)} XP`, col: '#d49aff', big: 1.15, liv: 2.4 }); // står kvar där fienden föll
     if (ev.type === 'use' && KL.id === 'pala') { const k = ev.k, hp = this.hP; this.useT = this.t; this.useK = k; this.valj(k); if (['korshugg', 'domslut', 'manual', 'rhammare', 'himmelsfall', 'shammare'].includes(k)) this.h.over = { t: this.t, d: .15 }; if (k === 'dom' || k === 'vhammare') this.h.relT = this.t;
       if (k === 'dom' && U) { const p = U.F.g.position; for (let i = 0; i < 16; i++) this.bit(p.x + (Math.random() - .5) * .5, 1.6 + i * .16, p.z + .3, 0, -5, 0, i % 2 ? '#fff6c8' : '#ffd45c', .4, .45, true); }
       if (k === 'himmelsfall') { this.shake = 11; this.vag('#fff0a8'); this.blixt('#ffe89a', 2, hp); for (const V of this.us.values()) { const p = V.F.g.position; for (let i = 0; i < 20; i++) this.bit(p.x + (Math.random() - .5) * .55, 2 + i * .2, p.z + .2 + (Math.random() - .5) * .3, 0, -7, 0, i % 3 ? '#ffe27a' : '#ffffff', .46, .5, true); } }
@@ -2845,9 +2847,9 @@ class Stage {
       for (const { U, cur, w, h: hh, x } of L.reverse()) { const y = U.ly; c.globalAlpha = cur ? 1 : .9; { const e = cur ? 2 : 1; c.fillStyle = '#120a04'; c.fillRect(x - w / 2 - e, y - e, w + e * 2, hh + e * 2); } if (cur) { c.strokeStyle = '#ffd35a'; c.lineWidth = 2; c.strokeRect(x - w / 2 - 2, y - 2, w + 4, hh + 4); } c.fillStyle = cur ? '#e8402c' : '#c04a38'; c.fillRect(x - w / 2, y, w * (U.hp ?? 1), hh); c.fillStyle = '#ffffff38'; c.fillRect(x - w / 2, y, w * (U.hp ?? 1), hh * .4); if (U.sk) { c.fillStyle = '#8ad0ff'; c.fillRect(x - w / 2, y, w * U.sk, hh * .5); } c.globalAlpha = 1;
         if (cur) { const b = y - 7 + Math.sin(this.t * 5) * 2; c.beginPath(); c.moveTo(x - 7, b - 9); c.lineTo(x + 7, b - 9); c.lineTo(x, b); c.closePath(); c.fillStyle = '#ffd35a'; c.fill(); c.strokeStyle = '#1a0c04'; c.lineWidth = 1.5; c.stroke(); } } }
     // siffrorna: de nyaste står kvar på sin plats, äldre skjuts uppåt i stället för att hamna ovanpå
-    this.num = this.num.filter(n => (n.t += dt) < 1.15).slice(-10); const v = new V3(), sat = [], R = []; for (const n of [...this.num].reverse()) { const p = n.side === 'h' ? this.hP : n.p || this.eP; v.set(p.x + n.x, n.y, p.z).project(this.cam); const a = n.t, pop = n.crit ? (a < .12 ? .6 + a * 9 : Math.max(1, 1.7 - (a - .12) * 5)) : a < .08 ? .7 + a * 4 : 1, z = 22 * n.big * pop, zz = 22 * n.big, top = (this.pad?.h || this.pad?.e ? 124 : 78) + zz * .8 + (n.sub ? 14 : 0), w = Math.max(n.txt.length * zz * .52, n.sub ? n.sub.length * 7 : 0), h = zz * .95 + (n.sub ? 15 : 0), xm = this.us.size > 1 ? this.W - 104 : this.W; let x = cl((v.x + 1) / 2 * this.W, w / 2 + 4, xm - w / 2 - 2), y = Math.max(top, (1 - v.y) / 2 * this.H - a * 40), y0 = y;
+    this.num = this.num.filter(n => (n.t += dt) < (n.liv || 1.15)); { const L = this.num.filter(n => !n.liv).slice(-10); this.num = this.num.filter(n => n.liv || L.includes(n)); } const v = new V3(), sat = [], R = []; for (const n of [...this.num].reverse()) { const p = n.side === 'h' ? this.hP : n.p || this.eP; v.set(p.x + n.x, n.y, p.z).project(this.cam); const a = n.t, pop = n.crit ? (a < .12 ? .6 + a * 9 : Math.max(1, 1.7 - (a - .12) * 5)) : a < .08 ? .7 + a * 4 : 1, z = 22 * n.big * pop, zz = 22 * n.big, top = (this.pad?.h || this.pad?.e ? 124 : 78) + zz * .8 + (n.sub ? 14 : 0), w = Math.max(n.txt.length * zz * .52, n.sub ? n.sub.length * 7 : 0), h = zz * .95 + (n.sub ? 15 : 0), xm = this.us.size > 1 ? this.W - 104 : this.W; let x = cl((v.x + 1) / 2 * this.W, w / 2 + 4, xm - w / 2 - 2), y = Math.max(top, (1 - v.y) / 2 * this.H - a * (n.liv ? 24 : 40)), y0 = y;
       for (let k = 0; k < 7; k++) { const o = sat.find(o => Math.abs(o.x - x) < (o.w + w) / 2 && y > o.y - o.h && y - h < o.y); if (!o) break; y = o.y - o.h - 1; if (y < top) { y = y0; x = x < o.x ? o.x - (o.w + w) / 2 - 2 : o.x + (o.w + w) / 2 + 2; if (x < w / 2 || x > this.W - w / 2) break; } } sat.push({ x, y, w, h }); const k = n.dy == null ? 1 : Math.min(1, dt * 16); n.dy = lerp(n.dy ?? 0, y - y0, k); n.dx = lerp(n.dx ?? 0, x, n.dx == null ? 1 : k); R.push([n, n.dx, y0 + n.dy, z]); }
-    for (const [n, x, y, z] of R.reverse()) { const a = n.t; c.globalAlpha = a > .8 ? 1 - (a - .8) / .35 : 1; const w = (s, px, yy) => { c.font = `800 ${Math.round(px)}px "Alegreya Sans", system-ui, sans-serif`; c.lineWidth = Math.max(3, px * .2); c.strokeStyle = '#1a0c04'; c.strokeText(s, x, yy); c.fillStyle = n.col; c.fillText(s, x, yy); }; w(n.txt, z, y); if (n.sub) w(n.sub, 14, y - z * .85); } c.globalAlpha = 1; }
+    for (const [n, x, y, z] of R.reverse()) { const a = n.t; const ut = (n.liv || 1.15) - .35; c.globalAlpha = a > ut ? Math.max(0, 1 - (a - ut) / .35) : 1; const w = (s, px, yy) => { c.font = `800 ${Math.round(px)}px "Alegreya Sans", system-ui, sans-serif`; c.lineWidth = Math.max(3, px * .2); c.strokeStyle = '#1a0c04'; c.strokeText(s, x, yy); c.fillStyle = n.col; c.fillText(s, x, yy); }; w(n.txt, z, y); if (n.sub) w(n.sub, 14, y - z * .85); } c.globalAlpha = 1; }
   // bild av ansikte eller plats, ritad åt sidan och läst tillbaka
   snap2(cv, prep, clear, ss = 2) {
     const W = cv.width, H = cv.height, w = W * ss, h = H * ss, rt = new THREE.WebGLRenderTarget(w, h), cam = new THREE.PerspectiveCamera(30, w / h, .05, 160), px = new Uint8Array(w * h * 4), done = prep(cam); cam.updateProjectionMatrix(); this.r.setRenderTarget(rt); if (clear) this.r.setClearColor(0x000000, 0); this.r.clear(); this.r.render(done.sc, cam); this.r.setClearColor(0x000000, 1); this.r.readRenderTargetPixels(rt, 0, 0, w, h, px); this.r.setRenderTarget(null); rt.dispose(); done.end?.();
@@ -2995,7 +2997,7 @@ class Game {
   tornFall(e) {
     const g = this.g, m = e.mob; g.total.kills++; g.seen[m.namn] = (g.seen[m.namn] || 0) + 1; g.guld += this.guld(m);
     if (Math.random() < TORN.dropp * this.tur()) { const P = ITEMS.filter(i => i.p && i.niva >= Math.max(5, m.niva - 5) && i.niva <= Math.max(10, m.niva) && ['Vanlig', 'Ovanlig'].includes(i.kval)); this.loot(klItem(P[Math.random() * P.length | 0])); }
-    this.gain(this.xpAv(m.xp * RULES.xpFactor(g.lvl, m.niva))); this.smatt(m); this.save(true); this.emit('state');
+    const xp = this.xpAv(m.xp * RULES.xpFactor(g.lvl, m.niva)); this.emit('ev', { type: 'xp', xp, u: e.id }); this.gain(xp); this.smatt(m); this.save(true); this.emit('state');
   }
   tornKlar(sek) {
     const g = this.g, T = g.torn, n = this.torn(), b = T.tid[n], t = Math.round(sek * 10) / 10, forst = n > T.max; T.max = Math.max(T.max, n); if (!b || t < b.t) T.tid[n] = { t, niva: g.lvl, nar: Date.now() };
@@ -3112,7 +3114,7 @@ class Game {
     if (e.boss) { const first = !g.boss[a]; g.boss[a] = (g.boss[a] || 0) + 1; g.kills[a] = 0; delete g.need[a]; const n = AREA_IDS[AREA_IDS.indexOf(a) + 1]; if (first) this.emit('modal', n ? { h: m.namn + ' är besegrad', p: `${AREAS[a].slut || ''} Vägen till ${AREAS[n].namn} är öppen. Du reser dit från kartan. Bossen går att möta igen efter ${RULES.bossKills} nya fiender.` } : { h: m.namn + ' har fallit', p: `${AREAS[a].slut} Alla fem områden är klarade, och i Lindby ringer de i klockan. Bossen går att möta igen efter ${RULES.bossKills} nya fiender.` }); }
     else { g.kills[a] = (g.kills[a] || 0) + 1; const s = g.seen[m.namn] = (g.seen[m.namn] || 0) + 1; if (g.kills[a] === this.bossNeed(a)) { const t = AREAS[a].boss.namn + (g.zon[a] === 'n' ? ' är redo för strid' : ' väntar på dig i norr'); this.emit('note', t); } }
     if (Qn && !Qn.ny && (!Qn.mob || Qn.mob === m.namn) && !Qn.done && (!Qn.sak || Math.random() < RULES.questChance)) { (g.quest[z] ||= { i: 0, n: 0 }).n++; if (g.quest[z].n >= Qn.n) this.emit('questdone', Qn); }
-    this.roll(m.namn); this.unikt(e); this.gain(xp); this.smatt(m);
+    this.roll(m.namn); this.unikt(e); this.emit('ev', { type: 'xp', xp, u: e.id }); this.gain(xp); this.smatt(m);
     this.save(true); this.emit('state');
   }
   // förnödenheter och skräp som fienden bar på
