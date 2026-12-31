@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "konton": {
+      "$namn": {
+        ".read": true,
+        ".write": "newData.exists() && newData.child('rev').val() === (data.exists() ? data.child('rev').val() + 1 : 1)",
+        ".validate": "$namn.matches(/^[a-z0-9åäöé_-]{3,14}$/) && newData.hasChildren(['rev', 'skriv', 'namn', 'tid', 'data'])",
+        "rev": { ".validate": "newData.isNumber()" },
+        "skriv": { ".validate": "newData.isString() && newData.val().length < 40" },
+        "namn": { ".validate": "newData.isString() && newData.val().length < 20" },
+        "tid": { ".validate": "newData.isNumber()" },
+        "data": { ".validate": "newData.isString() && newData.val().length > 10 && newData.val().length < 400000" },
+        "enheter": { "$enhet": { ".validate": "newData.isString() && newData.val().length < 40" } },
+        "$annat": { ".validate": false }
+      }
+    }
+  }
+}
