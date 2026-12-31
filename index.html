@@ -20,7 +20,7 @@
 html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}h2,h3,h4,#place,#fn,#ding strong{font-family:"Alegreya SC","Alegreya Sans",serif;font-weight:800;line-height:1.1;color:var(--gold)}h2{font-size:25px}h4{font-size:18px;margin:18px 0 8px}
 button{font:inherit;font-weight:700;color:var(--gold);background:linear-gradient(#c0341f,#7c150b 55%,#5e0d06);border:2px solid #c89a44;border-radius:7px;min-height:44px;padding:0 13px;cursor:pointer;touch-action:manipulation;text-shadow:0 1px 2px #000a}button.ghost{background:linear-gradient(#6a4c2e,#463019);color:var(--ink);border-color:#8a6a40}button:disabled{background:#3e2c1c;color:#8f7a5e;border-color:#5a4228;cursor:default;text-shadow:none}button:active:not(:disabled){filter:brightness(1.2)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff0b8;outline-offset:1px}
-.mut{color:var(--mut)}.q-v{color:var(--v)}.q-o{color:var(--o)}.q-s{color:var(--s)}.q-e{color:var(--e)}.q-j{color:#a39c92}
+.mut{color:var(--mut)}.q-v{color:var(--v)}.q-o{color:var(--o)}.q-s{color:var(--s)}.q-e{color:var(--e)}
 .bar{height:9px;background:#1a0f08;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px #6e5030}.bar i{display:block;height:100%;background:linear-gradient(#ffce5c,#c07a1c)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(210px,50%) auto minmax(0,1fr) auto}@media(max-width:1199px){#app.low{grid-template-rows:auto minmax(190px,33%) auto minmax(0,1fr) auto}}
@@ -36,7 +36,7 @@ header.top{display:flex;align-items:center;gap:10px;padding:2px 4px 2px 14px;bac
 .ub{flex:1;margin-left:-9px;padding:2px 3px 3px 12px;background:#1c120ae0;border-radius:4px 7px 7px 4px;box-shadow:0 0 0 1.5px #c08a34}.uf.e .ub{margin:0 -9px 0 0;padding:2px 12px 3px 3px;border-radius:7px 4px 4px 7px}.ub .n{height:19px;font-weight:700;font-size:15px;line-height:19px;white-space:nowrap;overflow:hidden;color:var(--gold)}.uf.e .n{text-align:right}#fn{font:inherit;color:#ffdf5c}#fn.boss{color:#ff8a5c}#fn.rare{color:#cfe4ff}
 .meter{position:relative;height:16px;background:#0c0704;overflow:hidden;margin-top:2px;border-radius:2px}.meter i{position:absolute;inset:0;transform-origin:0 0;background:linear-gradient(#7cf04c,#2fae18 45%,#1c7a0e)}.meter b{position:absolute;inset:0;text-align:center;font-size:13px;line-height:16px;font-weight:700;text-shadow:0 1px 2px #000,0 0 2px #000}.meter.m i{background:linear-gradient(#7ab4ff,#2c62d8 45%,#173a94)}button.po{min-height:0;border:0;pointer-events:auto}.meter.r i{background:linear-gradient(#ff6a4c,#cc2212 45%,#8a1208)}
 #chg{position:absolute;left:50%;bottom:104px;translate:-50% 0;width:216px;text-align:center;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000}#chg div{height:14px;background:#150a04;border-radius:3px;box-shadow:0 0 0 2px #c08a34;overflow:hidden;margin-top:3px}#chg i{display:block;height:100%;background:linear-gradient(#ffd85c,#e08a14)}
-#chg.sp i{background:linear-gradient(#d8a8ff,#7a34d0)}#esk{background:linear-gradient(#d8f4ff,#5ab0e0 45%,#2c6a9c)!important;opacity:.85}#pet{position:absolute;left:10px;top:71px;width:92px;height:15px;margin:0;border-radius:4px;box-shadow:0 0 0 1.5px #c08a34;pointer-events:none}#pet i{background:linear-gradient(#b89aff,#6a44d0 45%,#3c2290)}#pet.borta i{background:#5a5060}#pet b{line-height:15px;font-size:12px}#castb.a-heligtljus i{background:linear-gradient(#fff6c0,#ffc83c 50%,#c8801c)}#kraft{position:absolute;left:12px;top:72px;width:88px;display:flex;gap:4px;pointer-events:none}#kraft[hidden]{display:none}#kraft i{flex:1;height:12px;border-radius:3px;transform:skewX(-18deg);background:#2a1c10;box-shadow:0 0 0 1.5px #8a6a34;transition:.15s}#kraft .on{background:linear-gradient(#fff6c0,#ffc83c 50%,#c8801c);box-shadow:0 0 0 1.5px #ffe9a0,0 0 7px #ffc83c}.harpet #hfx{left:112px;top:71px}#adds .kastar{animation:kst .5s infinite alternate}@keyframes kst{to{border-color:#d88aff;box-shadow:0 0 0 2px #b04aff}}.steg{display:flex;gap:5px;margin:7px 0 4px}.steg i{flex:1;height:9px;border-radius:5px;background:#1a0f08;box-shadow:inset 0 0 0 1px #6e5030}.steg .b{flex:none;width:15px;height:15px;margin:-3px 0;border-radius:50%;box-shadow:inset 0 0 0 2px #c8402c}.steg .ok{background:#ffce5c}.steg .nu{background:#ff8a3c}#toast{position:absolute;left:50%;bottom:98px;translate:-50% 14px;opacity:0;background:#1c120ae8;box-shadow:0 0 0 1.5px #c08a34;padding:5px 15px;border-radius:7px;font-weight:800;font-size:17px;white-space:nowrap;transition:.25s;pointer-events:none}#toast.on{opacity:1;translate:-50% 0}#toast.quest{color:var(--gold)}#chg:not([hidden])~#toast{bottom:148px}#adds:not(:empty)~#toast{left:calc(50% - 53px);font-size:15px;padding:5px 10px}
+#chg.sp i{background:linear-gradient(#d8a8ff,#7a34d0)}#esk{background:linear-gradient(#d8f4ff,#5ab0e0 45%,#2c6a9c)!important;opacity:.85}#pet{position:absolute;left:10px;top:71px;width:92px;height:15px;margin:0;border-radius:4px;box-shadow:0 0 0 1.5px #c08a34;pointer-events:none}#pet i{background:linear-gradient(#b89aff,#6a44d0 45%,#3c2290)}#pet.borta i{background:#5a5060}#pet b{line-height:15px;font-size:12px}#castb.cc i{background:linear-gradient(#ffd0a0,#e0602c 50%,#8a2410)}#castb.a-heligtljus i{background:linear-gradient(#fff6c0,#ffc83c 50%,#c8801c)}#kraft{position:absolute;left:12px;top:72px;width:88px;display:flex;gap:4px;pointer-events:none}#kraft[hidden]{display:none}#kraft i{flex:1;height:12px;border-radius:3px;transform:skewX(-18deg);background:#2a1c10;box-shadow:0 0 0 1.5px #8a6a34;transition:.15s}#kraft .on{background:linear-gradient(#fff6c0,#ffc83c 50%,#c8801c);box-shadow:0 0 0 1.5px #ffe9a0,0 0 7px #ffc83c}.harpet #hfx{left:112px;top:71px}#adds .kastar{animation:kst .5s infinite alternate}@keyframes kst{to{border-color:#d88aff;box-shadow:0 0 0 2px #b04aff}}.steg{display:flex;gap:5px;margin:7px 0 4px}.steg i{flex:1;height:9px;border-radius:5px;background:#1a0f08;box-shadow:inset 0 0 0 1px #6e5030}.steg .b{flex:none;width:15px;height:15px;margin:-3px 0;border-radius:50%;box-shadow:inset 0 0 0 2px #c8402c}.steg .ok{background:#ffce5c}.steg .nu{background:#ff8a3c}#toast{position:absolute;left:50%;bottom:98px;translate:-50% 14px;opacity:0;background:#1c120ae8;box-shadow:0 0 0 1.5px #c08a34;padding:5px 15px;border-radius:7px;font-weight:800;font-size:17px;white-space:nowrap;transition:.25s;pointer-events:none}#toast.on{opacity:1;translate:-50% 0}#toast.quest{color:var(--gold)}#chg:not([hidden])~#toast{bottom:148px}#adds:not(:empty)~#toast{left:calc(50% - 53px);font-size:15px;padding:5px 10px}
 #ding{position:absolute;inset:auto 0 22%;text-align:center;opacity:0;transform:scale(.7);transition:.35s cubic-bezier(.2,1.6,.4,1);pointer-events:none;text-shadow:0 2px 4px #000,0 0 14px #7a4a00}#ding.on{opacity:1;transform:none}#ding strong{display:block;font-size:46px}#ding span{font-weight:800;font-size:18px}
 #xpb{position:relative;height:17px;background:#1a0d1e;border-block:2px solid #c08a34;overflow:hidden}#xp{display:block;height:100%;background:linear-gradient(#c878ff,#7c2cc0 50%,#561890)}#xpb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),#c08a3499 calc(10% - 2px) 10%)}#xpt{position:absolute;inset:0;z-index:1;width:max-content;margin:auto;padding:0 9px;background:#1a0d1ed0;border-radius:3px;text-align:center;font-size:13px;line-height:13px;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000}
 </style>
@@ -161,7 +161,7 @@ const RULES = {
   rageMax: 100, critMult: 2,
   rageSlag: 3, rageFick: 2, // ilska per sekund av egna slag, och av varje fiende som slår på krigaren. En ensam fiende ger mindre än abilities kostar, flera ger mer
   walkTime: 4.5, restPerSec: 0.05, foodMult: 2.5, deathPause: 20, wakeHp: 0.5, sickTime: 300, sickPart: 0.25,
-  potionHeal: 0.4, potionCd: 60, junkChance: 0.35, questChance: 0.65, bagBase: 16,
+  potionHeal: 0.4, potionCd: 60, questChance: 0.65, bagBase: 16,
   bleedMax: 5, bleedDur: 10, bleedTick: 2, blockBase: 0.25, blockMin: .4, // blockMin: så stor del av ett blockat slag går alltid igenom
   liv: 80, // liv som alla har från början, utöver uthålligheten
   yta: 4, // abilities som träffar alla gör full skada på så här många, är de fler delar de på skadan
@@ -169,6 +169,9 @@ const RULES = {
   chargeEvery: 14, chargeTime: 3, chargeMult: 6, hets: 1.6, // bossarnas tunga slag, och hur mycket hårdare fienderna slår när någon hetsat dem. Allt som går att avbryta ska kännas om man låter bli
   maxFoes: 7, pullCd: .3, autoTaggHp: .5, runIn: 1.6, pullExtra: 0.12, addChance: 0.08, // flera fiender: tak, tid mellan rop, hur fort de kommer, risk för ovälkomna. autoTaggHp: under så mycket liv taggas ingen automatiskt
   autoLevel: 5, gcd: .5, queue: 1.2, // nivån då autocast lärs ut, global cooldown som startar när man börjar kasta, hur länge ett tryck på en ability väntar på sin tur
+  // Fiendernas formler: så mycket hårdare slår de än deras vanliga slag, efter fiendens nivå. Minibossarna får inget extra här, eftersom MINI redan höjer allt de gör, och bossarnas formler är redan stora.
+  formel: e => e.rare ? 1 : e.boss || e.mob.niva < 5 ? 1.3 : 1.5,
+  ccNiva: 8, ccFri: 9, // från den nivån kan fiender bedöva, skrämma och tysta dig, och så många sekunder efteråt är du immun, så att en flock inte kan hålla dig fast
   fleeMin: 4, fleeMax: 7, fleeBoss: 3, breather: 3, dazeChance: .3, dazeTime: 3, // flykt: så länge jagar de, och risken att bli omtöcknad av en träff i ryggen
   regen: .01, rageDecay: 2.5, // utanför strid: liv och ilska per sekund
   manaRegen: .03, manaFight: .012, range: 2.8, // häxmästaren: mana per sekund (andel), och hur många sekunder fienden behöver springa för att nå fram
@@ -833,76 +836,16 @@ const starkC = new Map(), starkItem = id => {
   for (const q of ['str', 'sta', 'iq', 'rust', 'block', 'mana']) if (i[q]) i[q] = Math.round(i[q] * f); if (i.dps) i.dps = Math.round(i.dps * f * 10) / 10; for (const q of ['krit', 'hast']) if (i[q]) i[q] = Math.round(i[q] * (1 + .02 * n) * 10) / 10; starkC.set(k, i); return i;
 };
 const dropsOf = namn => ITEMS.filter(i => i.src === namn).map(klItem), arTalis = i => i.slot === 'talisman';
-// Allt annat som ryms i väskan. typ: skrap, mat, dryck, vaska, hem. v = vad handlaren betalar, n = hur många som ryms på en plats
+// Allt annat som ryms i väskan. typ: mat, dryck, elixir, vaska, hem. v = vad handlaren betalar, n = hur många som ryms på en plats
 const T = (id, namn, typ, kval, v, n, o) => ({ id, namn, typ, kval, v, n, ...o });
 const THINGS = [
   T('hemsten', 'Hemsten', 'hem', 'Vanlig', 0, 1, { text: 'Använd: Tar dig hem till Lindby. Går inte i strid.' }),
   T('brod', 'Bondbröd', 'mat', 'Vanlig', 1, 20, { pris: 5, text: 'Använd: Sätt dig och ät. Du läker två och en halv gång så fort medan du vilar. Går inte i strid.' }),
   T('dryck', 'Läkedryck', 'dryck', 'Vanlig', 5, 10, { pris: 25, text: 'Använd: Läker 40 % av ditt liv direkt. Kan drickas i strid, en gång i minuten.' }),
   T('vaska1', 'Linneväska', 'vaska', 'Vanlig', 0, 1, { pris: 60, plats: 6 }), T('vaska2', 'Läderväska', 'vaska', 'Ovanlig', 0, 1, { pris: 250, plats: 8 }), T('vaska3', 'Runväska', 'vaska', 'Sällsynt', 0, 1, { pris: 900, plats: 10 }),
-  T('s_varg', 'Vargklo', 'skrap', 'Skräp', 3, 20, { mob: 'Skogsvarg', ik: 'klo' }),
-  T('s_svin', 'Sprucken bete', 'skrap', 'Skräp', 3, 20, { mob: 'Vildsvin', ik: 'klo' }),
-  T('s_rov', 'Falska mynt', 'skrap', 'Skräp', 5, 20, { mob: 'Skogsrövare', ik: 'mynt' }),
-  T('s_troll', 'Trolltand', 'skrap', 'Skräp', 7, 20, { mob: 'Gruvtroll', ik: 'klo' }),
-  T('s_skal', 'Glimmande skal', 'skrap', 'Skräp', 8, 20, { mob: 'Stenkrypare', ik: 'sten' }),
-  T('s_malm', 'Malmklump', 'skrap', 'Skräp', 10, 20, { mob: 'Malmgolem', ik: 'sten' }),
-  T('s_kol', 'Slocknat kol', 'skrap', 'Skräp', 11, 20, { mob: 'Askhund', ik: 'sten' }),
-  T('s_bok', 'Sotig bönbok', 'skrap', 'Skräp', 15, 20, { mob: 'Askkultist', ik: 'bok' }),
-  T('s_spanne', 'Bucklat spänne', 'skrap', 'Skräp', 17, 20, { mob: 'Askriddare', ik: 'mynt' }),
-  T('s_rav', 'Rävpäls', 'skrap', 'Skräp', 2, 20, { mob: 'Rödräv', ik: 'pals' }),
-  T('s_krak', 'Kråkfot', 'skrap', 'Skräp', 2, 20, { mob: 'Åkerkråka', ik: 'fjader' }),
-  T('s_vatte', 'Vättens samling knappar', 'skrap', 'Skräp', 4, 20, { mob: 'Vätte', ik: 'mynt' }),
-  T('s_silke', 'Trassligt silke', 'skrap', 'Skräp', 4, 20, { mob: 'Skogsspindel', ik: 'trad' }),
-  T('s_hund', 'Tuggat ben', 'skrap', 'Skräp', 4, 20, { mob: 'Rövarhund', ik: 'ben' }),
-  T('s_kampe', 'Trasigt bälte', 'skrap', 'Skräp', 6, 20, { mob: 'Rövarkämpe', ik: 'pals' }),
-  T('s_grav', 'Grå päls', 'skrap', 'Skräp', 5, 20, { mob: 'Gråvarg', ik: 'pals' }),
-  T('s_bjorn', 'Björnklo', 'skrap', 'Skräp', 7, 20, { mob: 'Brunbjörn', ik: 'klo' }),
-  T('s_rot', 'Levande kvist', 'skrap', 'Skräp', 7, 20, { mob: 'Rotvandrare', ik: 'kvist' }),
-  T('s_ratta', 'Råttsvans', 'skrap', 'Skräp', 6, 20, { mob: 'Gruvråtta', ik: 'trad' }),
-  T('s_tjuv', 'Dyrkar', 'skrap', 'Skräp', 8, 20, { mob: 'Gruvtjuv', ik: 'mynt' }),
-  T('s_krist', 'Matt kristall', 'skrap', 'Skräp', 10, 20, { mob: 'Kristallkrypare', ik: 'sten' }),
-  T('s_kvakt', 'Kristalldamm', 'skrap', 'Skräp', 11, 20, { mob: 'Kristallväktare', ik: 'sten' }),
-  T('s_fladd', 'Läderartad vinge', 'skrap', 'Skräp', 8, 20, { mob: 'Grottfladder', ik: 'fjader' }),
-  T('s_skugg', 'Svart gift', 'skrap', 'Skräp', 10, 20, { mob: 'Skuggspindel', ik: 'trad' }),
-  T('s_svamp', 'Självlysande svamp', 'skrap', 'Skräp', 9, 20, { mob: 'Svampvandrare', ik: 'svamp' }),
-  T('s_smed', 'Förvriden tång', 'skrap', 'Skräp', 12, 20, { mob: 'Trollsmed', ik: 'kvist' }),
-  T('s_slagg', 'Varm slagg', 'skrap', 'Skräp', 12, 20, { mob: 'Slaggkrypare', ik: 'sten' }),
-  T('s_korp', 'Bränd fjäder', 'skrap', 'Skräp', 11, 20, { mob: 'Askkorp', ik: 'fjader' }),
-  T('s_knekt', 'Sliten sold', 'skrap', 'Skräp', 13, 20, { mob: 'Askknekt', ik: 'mynt' }),
-  T('s_ben', 'Gammalt lårben', 'skrap', 'Skräp', 13, 20, { mob: 'Benvakt', ik: 'ben' }),
-  T('s_val', 'Kall slöja', 'skrap', 'Skräp', 16, 20, { mob: 'Vålnad', ik: 'trad' }),
-  T('s_hast', 'Glödande hästsko', 'skrap', 'Skräp', 14, 20, { mob: 'Askspringare', ik: 'kvist' }),
-  T('s_jarn', 'Rostig järnplåt', 'skrap', 'Skräp', 17, 20, { mob: 'Järnvakt', ik: 'sten' }),
-  T('s_garg', 'Stentunga', 'skrap', 'Skräp', 17, 20, { mob: 'Gargoyle', ik: 'sten' }),
-  T('s_eld', 'Brinnande grus', 'skrap', 'Skräp', 19, 20, { mob: 'Eldbärare', ik: 'sten' }),
-  T('s_prast', 'Vaxljus', 'skrap', 'Skräp', 19, 20, { mob: 'Askpräst', ik: 'bok' }),
-  T('s_snov', 'Isig vargtand', 'skrap', 'Skräp', 20, 20, { mob: 'Snövarg', ik: 'klo' }),
-  T('s_uggla', 'Vit fjäder', 'skrap', 'Skräp', 20, 20, { mob: 'Frostuggla', ik: 'fjader' }),
-  T('s_plund', 'Stulna skedar', 'skrap', 'Skräp', 23, 20, { mob: 'Isplundrare', ik: 'mynt' }),
-  T('s_iskryp', 'Klar isbit', 'skrap', 'Skräp', 22, 20, { mob: 'Iskrypare', ik: 'sten' }),
-  T('s_fisk', 'Frusen strömming', 'skrap', 'Skräp', 22, 20, { mob: 'Frusen fiskare', ik: 'klo' }),
-  T('s_gast', 'Släckt lykta', 'skrap', 'Skräp', 24, 20, { mob: 'Isgast', ik: 'mynt' }),
-  T('s_rimb', 'Rimfrostig päls', 'skrap', 'Skräp', 23, 20, { mob: 'Rimbjörn', ik: 'pals' }),
-  T('s_ftroll', 'Trollnäsa', 'skrap', 'Skräp', 25, 20, { mob: 'Frosttroll', ik: 'klo' }),
-  T('s_haxa', 'Trasig isnål', 'skrap', 'Skräp', 25, 20, { mob: 'Snöhäxa', ik: 'trad' }),
-  T('s_isgol', 'Evig is', 'skrap', 'Skräp', 26, 20, { mob: 'Isgolem', ik: 'sten' }),
-  T('s_frid', 'Frusen sporre', 'skrap', 'Skräp', 27, 20, { mob: 'Frostriddare', ik: 'mynt' }),
-  T('s_norr', 'Färgad glasskärva', 'skrap', 'Skräp', 27, 20, { mob: 'Norrskenspräst', ik: 'sten' }),
-  T('s_krab', 'Knäckt klo', 'skrap', 'Skräp', 27, 20, { mob: 'Strandkrabba', ik: 'klo' }),
-  T('s_mas', 'Stulen smörgås', 'skrap', 'Skräp', 26, 20, { mob: 'Stormmås', ik: 'pals' }),
-  T('s_matr', 'Rostig bricka', 'skrap', 'Skräp', 29, 20, { mob: 'Drunknad matros', ik: 'mynt' }),
-  T('s_tang', 'Blåstång', 'skrap', 'Skräp', 27, 20, { mob: 'Tångvandrare', ik: 'kvist' }),
-  T('s_thund', 'Blankt fjäll', 'skrap', 'Skräp', 29, 20, { mob: 'Tånghund', ik: 'sten' }),
-  T('s_nack', 'Avslagen stråke', 'skrap', 'Skräp', 30, 20, { mob: 'Näck', ik: 'kvist' }),
-  T('s_kor', 'Korallkvist', 'skrap', 'Skräp', 30, 20, { mob: 'Korallgolem', ik: 'kvist' }),
-  T('s_siren', 'Tom snäcka', 'skrap', 'Skräp', 30, 20, { mob: 'Siren', ik: 'sten' }),
-  T('s_harp', 'Tvinnad lina', 'skrap', 'Skräp', 32, 20, { mob: 'Harpunvakt', ik: 'trad' }),
-  T('s_rocka', 'Rockans tagg', 'skrap', 'Skräp', 31, 20, { mob: 'Djuprocka', ik: 'klo' }),
-  T('s_tidv', 'Flaska med havsvatten', 'skrap', 'Skräp', 33, 20, { mob: 'Tidvattenpräst', ik: 'dryck' }),
-  T('s_djupv', 'Sjögrönt spänne', 'skrap', 'Skräp', 34, 20, { mob: 'Djupväktare', ik: 'mynt' }),
 ];
-// Elixir: tio minuter ute i världen, ett av varje sort åt gången. Tre styrkor var, för nivå 1, 4 och 8.
-const ELIXTID = 600, ELIXSORT = { strid: 'Stridselixir', skydd: 'Skyddselixir', lycka: 'Lyckoelixir' }, ELIX = [];
+// Elixir: tjugo minuter ute i världen, ett av varje sort åt gången. Tre styrkor var, för nivå 1, 4 och 8.
+const ELIXTID = 1200, ELIXSORT = { strid: 'Stridselixir', skydd: 'Skyddselixir', lycka: 'Lyckoelixir' }, ELIX = [];
 for (const [id, namn, sort, c, q, v, pris] of [
   ['el_str', 'styrkeelixir', 'strid', '#ff5a3c', 'str', [3, 6, 12, 20], [12, 55, 200, 520]], ['el_krit', 'falkelixir', 'strid', '#ffc83c', 'krit', [3, 5, 8, 11], [12, 55, 200, 520]], ['el_hast', 'vindelixir', 'strid', '#7ae8ff', 'hast', [4, 7, 11, 14], [12, 55, 200, 520]],
   ['el_sta', 'björnelixir', 'skydd', '#c8804c', 'sta', [3, 6, 12, 20], [10, 45, 160, 420]], ['el_rust', 'järnelixir', 'skydd', '#a8b8d0', 'rust', [25, 60, 130, 210], [10, 45, 160, 420]], ['el_lak', 'trollelixir', 'skydd', '#7ad84c', 'lak', [.2, .3, .4, .5], [10, 45, 160, 420]],
@@ -912,12 +855,12 @@ THINGS.push(...ELIX);
 // Häxmästaren blir klok av det som gör andra starka
 for (const i of ELIX) if (i.str) { const j = { ...i, iq: i.str, namn: i.namn.replace(/styrkeelixir/i, x => x[0] === 'S' ? 'Klokhetselixir' : 'klokhetselixir') }; delete j.str; HXI.set(i.id, j); }
 const stor = t => t[0].toUpperCase() + t.slice(1), elixKort = i => i.str ? `+${i.str} styrka` : i.iq ? `+${i.iq} intelligens` : i.krit ? `+${i.krit} % krit` : i.hast ? `+${i.hast} % snabbhet` : i.sta ? `+${i.sta} uthållighet` : i.rust ? `+${i.rust} rustning` : i.lak ? `läker ${String(i.lak).replace('.', ',')} % liv per sekund i strid` : i.xp ? `+${i.xp} % XP från fiender` : `+${i.skatt} % guld och chans till byte`;
-const KVAL = ['Skräp', 'Vanlig', 'Ovanlig', 'Sällsynt', 'Episk', 'Unik'], BAGS = THINGS.filter(t => t.typ === 'vaska'), STOCK = ['brod', 'dryck', 'vaska1', 'vaska2', 'vaska3', 'svard1', 'hjalm1', 'smycke0', 'handskar2', 'skold2', ...ELIX.map(i => i.id), ...ITEMS.filter(i => i.id.startsWith('by_')).map(i => i.id)];
+const KVAL = ['Vanlig', 'Ovanlig', 'Sällsynt', 'Episk', 'Unik'], BAGS = THINGS.filter(t => t.typ === 'vaska'), STOCK = ['brod', 'dryck', 'vaska1', 'vaska2', 'vaska3', 'svard1', 'hjalm1', 'smycke0', 'handskar2', 'skold2', ...ELIX.map(i => i.id), ...ITEMS.filter(i => i.id.startsWith('by_')).map(i => i.id)];
 // Handlaren har bara det som passar din nivå: från tre nivåer under till två över. Mat, dryck och väskor finns alltid.
 const iButik = (i, l) => !i.niva || (i.niva >= l - 3 && i.niva <= l + 2);
 const BY = { namn: 'Lindby', handlare: 'Greta' };
 // vad handlaren betalar för ett föremål
-const worth = i => i.typ ? i.v : i.id === 'start' ? 0 : Math.round(i.niva * [0, 3, 6, 12, 25, 60][KVAL.indexOf(i.kval)] * (1 + .05 * (i.stark || 0)));
+const worth = i => i.typ ? i.v : i.id === 'start' ? 0 : Math.round(i.niva * [3, 6, 12, 25, 60][KVAL.indexOf(i.kval)] * (1 + .05 * (i.stark || 0)));
 
 // hp, dmg per slag, int(ervall), rust(ning), blod = faktor på blödningsskada
 const M = (namn, niva, hp, dmg, int, rust, blod, xp, guld) => ({ namn, niva, hp, dmg, int, rust, blod, xp, guld });
@@ -977,40 +920,46 @@ const AREAS = {
 const NIVK = { hp: [.85, .95, 1, 1.05, 1.1, 1.1, 1.1, .95, .95, 1, .9, .92, .9, .86, .82, .88], dmg: [.8, .95, 1.05, 1.1, 1.25, 1.15, 1.05, .7, .85, 1.05, .82, .84, .82, .76, .6, .8] };
 const TUFF = m => { const n = Math.max(0, m.niva - 5), i = Math.min(NIVK.hp.length, m.niva) - 1; m.hp = Math.round(m.hp * 1.1 * (1 + .02 * n) * NIVK.hp[i]); m.dmg = Math.round(m.dmg * (1 + .04 * n) * NIVK.dmg[i] * 10) / 10; return m; };
 // SVAR gör vanliga och sällsynta fiender från nivå 8 svårare: nivå: [gånger liv, gånger skada]. Där har hjälten så bra utrustning att fienderna annars faller på ett par sekunder.
+// MINI: minibossarna (de sällsynta fienderna) slår och kastar formler så här många gånger hårdare. De med namn här var redan farligast och får mindre.
+const MINI = m => ({ Benherren: 1.25, 'Askängeln': 1.25, 'Norrskenshjärtat': 1.2, 'Stormögat': 1.2, 'Svarte riddaren': 1.4, 'Pärlväktaren': 1.35 })[m.namn] || (m.niva < 5 ? 1.35 : m.niva < 10 ? 1.8 : 1.6);
 // Sällsynta fiender får bara hälften, eftersom de dyker upp utan att man valt det. Bossarna, det som ropas in och tornet har redan rätt svårighet och räknas utan den, se utanSvar.
 const SVAR = { 8: [1.25, 1.15], 9: [1.4, 1.2], 10: [1.7, 1.25], 11: [1.75, 1.3], 12: [1.75, 1.25], 13: [1.75, 1.25], 14: [1.75, 1.25], 15: [1.7, 1.2], 16: [1.5, 1.15] };
 const svara = (m, del = 1) => { const [a, b] = (SVAR[m.niva] || [1, 1]).map(x => 1 + (x - 1) * del); m.bas = { hp: m.hp, dmg: m.dmg }; m.hp = Math.round(m.hp * a); m.dmg = Math.round(m.dmg * b * 10) / 10; }, utanSvar = m => ({ ...m, ...m.bas });
-for (const A of Object.values(AREAS)) { TUFF(A.boss); for (const z of Object.values(A.z)) { z.mobs.forEach(m => svara(TUFF(m))); svara(TUFF(z.rare), .5); } }
+for (const A of Object.values(AREAS)) { TUFF(A.boss); for (const z of Object.values(A.z)) { z.mobs.forEach(m => svara(TUFF(m))); svara(TUFF(z.rare), .5); z.rare.dmg = Math.round(z.rare.dmg * MINI(z.rare) * 10) / 10; } }
 // Fiendernas egna formler och bossarnas moment. cast = går att avbryta, var = sekunder mellan gångerna, vid = andel liv kvar när det sker, p = chans per slag.
 // bolt: träffar på håll. hela: läker den mest skadade (sj: bara sig själv). skold: suger upp skada. hets: alla slår hårdare. kyla: som bolt, och du blir långsammare. gift: skada över tid. kalla: ropar på hjälp. vrede: rasande.
-const VREDE = v => ({ t: 'vrede', vid: [v] }), GIFT = (namn, p, k, ik = 'gift') => ({ t: 'gift', namn, p, k, ik });
+// En bolt med cc gör dig också bedovad, skrack (skräckslagen) eller tyst i tid sekunder om den träffar, se fast i createFight. Bara fiender från nivå 8 (RULES.ccNiva) har sådana. Formlernas skada höjs av RULES.formel.
+const VREDE = v => ({ t: 'vrede', vid: [v] }), GIFT = (namn, p, k, ik = 'gift') => ({ t: 'gift', namn, p, k, ik }), CC = (cc, namn, tid, k, o) => ({ t: 'bolt', cc, namn, tid, k, cast: 1.7, var: 20, col: { bedovad: '#ffe08a', skrack: '#b88aff', tyst: '#8ab8ff' }[cc], ...o });
 const KAN = {
   'Vätte': [{ t: 'bolt', namn: 'Häxglöd', cast: 2, var: 9, k: 4.5, col: '#8aff6a' }], Skogsspindel: [GIFT('Spindelgift', .3, .12)], Spindelmodern: [GIFT('Spindelgift', .45, .12)],
   'Rövarkämpe': [VREDE(.3)], Brunbjörn: [VREDE(.3)], 'Rövarhövdingen': [{ t: 'kalla', vid: [.5], mob: 'Rövarhund', n: 2, k: .6, ord: 'Till mig, hundar!' }],
   Rotvandrare: [{ t: 'hela', sj: 1, namn: 'Suger näring', cast: 2.5, var: 11, k: .3 }], Svampvandrare: [GIFT('Sporer', .35, .1)], Skuggspindel: [GIFT('Skugggift', .3, .12)],
   'Kristallväktare': [{ t: 'skold', namn: 'Kristallsköld', var: 14, del: .14, tid: 8 }], Kristallgolem: [{ t: 'skold', namn: 'Kristallsköld', var: 14, del: .14, tid: 8 }], Fladderdrottningen: [{ t: 'kalla', vid: [.5], mob: 'Grottfladder', n: 2, k: .6 }],
-  Trollsmed: [{ t: 'hets', namn: 'Glödgar vapnen', cast: 2, var: 14, tid: 8 }], Askkultist: [{ t: 'bolt', namn: 'Askeld', cast: 2.2, var: 10, k: 6.5, col: '#ff8a3c' }], 'Vålnad': [{ t: 'kyla', namn: 'Gravkyla', cast: 1.8, var: 12, tid: 6, k: 5, col: '#a8e0ff' }],
-  Benherren: [{ t: 'bolt', namn: 'Själsbrand', cast: 2.2, var: 9, k: 6, col: '#7aff6a' }, { t: 'kalla', vid: [.5], mob: 'Benvakt', n: 2, k: .5, ord: 'Res er!' }], 'Askpräst': [{ t: 'hela', namn: 'Askans nåd', cast: 2.5, var: 10, k: .4 }], 'Glödgap': [GIFT('Glöd', .25, .12, 'brand')],
-  'Askängeln': [{ t: 'hela', sj: 1, namn: 'Helig glöd', cast: 2.5, var: 14, k: .15 }, { t: 'bolt', namn: 'Ljuslans', cast: 2, var: 10, k: 6, col: '#ffe08a' }], 'Svarte riddaren': [VREDE(.3)],
+  Trollsmed: [{ t: 'hets', namn: 'Glödgar vapnen', cast: 2, var: 14, tid: 8 }], Askkultist: [{ t: 'bolt', namn: 'Askeld', cast: 2.2, var: 10, k: 6.5, col: '#ff8a3c' }], 'Vålnad': [{ t: 'kyla', namn: 'Gravkyla', cast: 1.8, var: 12, tid: 6, k: 5, col: '#a8e0ff' }, CC('skrack', 'Gravens viskning', 2, 1.5)],
+  Benherren: [{ t: 'bolt', namn: 'Själsbrand', cast: 2.2, var: 9, k: 6, col: '#7aff6a' }, { t: 'kalla', vid: [.5], mob: 'Benvakt', n: 2, k: .5, ord: 'Res er!' }, CC('skrack', 'De dödas kör', 2, 1)], 'Askpräst': [{ t: 'hela', namn: 'Askans nåd', cast: 2.5, var: 10, k: .4 }, CC('tyst', 'Tystnadslöfte', 4, 2)], 'Glödgap': [GIFT('Glöd', .25, .12, 'brand'), CC('skrack', 'Glödande vrål', 2, 1)],
+  'Askängeln': [{ t: 'hela', sj: 1, namn: 'Helig glöd', cast: 2.5, var: 14, k: .15 }, { t: 'bolt', namn: 'Ljuslans', cast: 2, var: 10, k: 6, col: '#ffe08a' }, CC('tyst', 'Ljusets tystnad', 4, 1)], 'Svarte riddaren': [VREDE(.3), CC('bedovad', 'Järnhandsken', 2, 1)],
+  Benvakt: [CC('bedovad', 'Kalla fingrar', 1.5, 1.5)], Askknekt: [CC('bedovad', 'Sköldknuff', 1.5, 1.5)], 'Järnvakt': [CC('bedovad', 'Järnstamp', 2, 1.2)], Gargoyle: [CC('bedovad', 'Stenblick', 2, 1.5)], Guldgolem: [CC('bedovad', 'Guldklang', 2, 1)],
   // Rimfjällen
-  Isplundrare: [VREDE(.3)], Vitram: [VREDE(.35)], 'Rimbjörn': [VREDE(.35)], 'Frusen fiskare': [{ t: 'kyla', namn: 'Iskall krok', cast: 2, var: 12, tid: 6, k: 5, col: '#a8e0f0' }], Isgast: [{ t: 'bolt', namn: 'Frostandning', cast: 2.1, var: 10, k: 6, col: '#c0f0ff' }],
-  Frostmodern: [GIFT('Frostgift', .4, .12), { t: 'kalla', vid: [.5], mob: 'Iskrypare', n: 1, k: .45 }], Frosttroll: [{ t: 'hela', sj: 1, namn: 'Sluter såren', cast: 2.5, var: 13, k: .25 }], 'Snöhäxa': [{ t: 'hela', namn: 'Snövila', cast: 2.5, var: 10, k: .35 }],
-  Trollfar: [{ t: 'hets', namn: 'Trollvrål', cast: 2, var: 14, tid: 8 }, VREDE(.3)], Isgolem: [{ t: 'skold', namn: 'Isskal', var: 14, del: .14, tid: 8 }], 'Norrskenspräst': [{ t: 'bolt', namn: 'Norrskensblixt', cast: 2.2, var: 11, k: 6.2, col: '#7affc0' }, { t: 'hets', namn: 'Norrskenshymn', cast: 2, var: 19, tid: 8 }],
-  'Norrskenshjärtat': [{ t: 'skold', namn: 'Isskal', var: 18, del: .08, tid: 8 }, { t: 'bolt', namn: 'Ljuslans', cast: 2, var: 11, k: 4.5, col: '#7affe0' }],
+  Isplundrare: [VREDE(.3)], Vitram: [VREDE(.35), CC('skrack', 'Vintervrål', 2.5, 1)], 'Rimbjörn': [VREDE(.35)], 'Frusen fiskare': [{ t: 'kyla', namn: 'Iskall krok', cast: 2, var: 12, tid: 6, k: 5, col: '#a8e0f0' }], Isgast: [{ t: 'bolt', namn: 'Frostandning', cast: 2.1, var: 10, k: 6, col: '#c0f0ff' }, CC('bedovad', 'Fryser dig till is', 2, 1.5)],
+  Frostmodern: [GIFT('Frostgift', .4, .12), { t: 'kalla', vid: [.5], mob: 'Iskrypare', n: 1, k: .45 }, CC('bedovad', 'Frostnät', 2.5, 1)], Frosttroll: [{ t: 'hela', sj: 1, namn: 'Sluter såren', cast: 2.5, var: 13, k: .25 }], 'Snöhäxa': [{ t: 'hela', namn: 'Snövila', cast: 2.5, var: 10, k: .35 }, CC('tyst', 'Snö i halsen', 4, 2)],
+  Trollfar: [{ t: 'hets', namn: 'Trollvrål', cast: 2, var: 14, tid: 8 }, VREDE(.3), CC('bedovad', 'Klubbar till', 2, 1)], Isgolem: [{ t: 'skold', namn: 'Isskal', var: 14, del: .14, tid: 8 }], 'Norrskenspräst': [{ t: 'bolt', namn: 'Norrskensblixt', cast: 2.2, var: 11, k: 6.2, col: '#7affc0' }, { t: 'hets', namn: 'Norrskenshymn', cast: 2, var: 19, tid: 8 }],
+  'Norrskenshjärtat': [{ t: 'skold', namn: 'Isskal', var: 18, del: .08, tid: 8 }, { t: 'bolt', namn: 'Ljuslans', cast: 2, var: 11, k: 4.5, col: '#7affe0' }, CC('tyst', 'Norrskenets sus', 4, 1)],
+  Frostuggla: [CC('skrack', 'Ödsligt hoande', 2, 2)], Frostriddare: [CC('bedovad', 'Frostkedjor', 2, 1.5)],
   // Sänkta riket
-  Strandkrabba: [{ t: 'skold', namn: 'Drar in klorna', var: 15, del: .1, tid: 6 }], 'Drunknad matros': [VREDE(.3)], 'Kapten Ebb': [{ t: 'bolt', namn: 'Kanonskott', cast: 2.5, var: 12, k: 5, col: '#ffb45c' }, { t: 'kalla', vid: [.5], mob: 'Drunknad matros', n: 1, k: .45, ord: 'Alle man på däck!' }],
-  'Tångvandrare': [{ t: 'hela', sj: 1, namn: 'Suger salt', cast: 2.5, var: 12, k: .28 }], 'Näck': [{ t: 'bolt', namn: 'Forsande ton', cast: 2.1, var: 10, k: 6, col: '#7ae8d8' }], 'Strömkarlen': [{ t: 'kyla', namn: 'Underström', cast: 2, var: 12, tid: 6, k: 5, col: '#8ad8f0' }, { t: 'hela', sj: 1, namn: 'Vattenlek', cast: 2.5, var: 17, k: .12 }],
-  Korallgolem: [{ t: 'skold', namn: 'Korallmur', var: 14, del: .14, tid: 8 }], Siren: [{ t: 'hets', namn: 'Sirensång', cast: 2, var: 14, tid: 8 }], Harpunvakt: [{ t: 'bolt', namn: 'Harpunkast', cast: 1.8, var: 13, k: 3.6, col: '#dce8f0' }], 'Pärlväktaren': [{ t: 'skold', namn: 'Pärlemorskal', var: 17, del: .08, tid: 8 }, VREDE(.25)],
-  Djuprocka: [GIFT('Rockgift', .22, .12)], 'Tidvattenpräst': [{ t: 'hela', namn: 'Flodens nåd', cast: 2.5, var: 10, k: .35 }, { t: 'bolt', namn: 'Vattenpil', cast: 2, var: 15, k: 5, col: '#6ad0ff' }], 'Stormögat': [{ t: 'bolt', namn: 'Stormblixt', cast: 2.2, var: 9, k: 5.5, col: '#a8b8ff' }, { t: 'skold', namn: 'Stormöga', var: 20, del: .07, tid: 8 }],
+  Strandkrabba: [{ t: 'skold', namn: 'Drar in klorna', var: 15, del: .1, tid: 6 }], 'Drunknad matros': [VREDE(.3)], 'Kapten Ebb': [{ t: 'bolt', namn: 'Kanonskott', cast: 2.5, var: 12, k: 5, col: '#ffb45c' }, { t: 'kalla', vid: [.5], mob: 'Drunknad matros', n: 1, k: .45, ord: 'Alle man på däck!' }, CC('bedovad', 'Kättingkast', 2, 1)],
+  'Tångvandrare': [{ t: 'hela', sj: 1, namn: 'Suger salt', cast: 2.5, var: 12, k: .28 }, CC('bedovad', 'Snärjande tång', 2, 1)], 'Näck': [{ t: 'bolt', namn: 'Forsande ton', cast: 2.1, var: 10, k: 6, col: '#7ae8d8' }, CC('bedovad', 'Förtrollande stråke', 2, 1.5)], 'Strömkarlen': [{ t: 'kyla', namn: 'Underström', cast: 2, var: 12, tid: 6, k: 5, col: '#8ad8f0' }, { t: 'hela', sj: 1, namn: 'Vattenlek', cast: 2.5, var: 17, k: .12 }, CC('skrack', 'Drunkningsdröm', 2.5, 1)],
+  Korallgolem: [{ t: 'skold', namn: 'Korallmur', var: 14, del: .14, tid: 8 }], Siren: [{ t: 'hets', namn: 'Sirensång', cast: 2, var: 14, tid: 8 }, CC('tyst', 'Överröstar dig', 4, 2)], Harpunvakt: [{ t: 'bolt', namn: 'Harpunkast', cast: 1.8, var: 13, k: 3.6, col: '#dce8f0' }], 'Pärlväktaren': [{ t: 'skold', namn: 'Pärlemorskal', var: 17, del: .08, tid: 8 }, VREDE(.25), CC('bedovad', 'Bländande pärla', 2.5, 1)],
+  Djuprocka: [GIFT('Rockgift', .22, .12)], 'Tidvattenpräst': [{ t: 'hela', namn: 'Flodens nåd', cast: 2.5, var: 10, k: .35 }, { t: 'bolt', namn: 'Vattenpil', cast: 2, var: 15, k: 5, col: '#6ad0ff' }], 'Stormögat': [{ t: 'bolt', namn: 'Stormblixt', cast: 2.2, var: 9, k: 5.5, col: '#a8b8ff' }, { t: 'skold', namn: 'Stormöga', var: 20, del: .07, tid: 8 }, CC('tyst', 'Åskknall', 4, 1)],
+  'Djupväktare': [CC('bedovad', 'Treuddsstöt', 1.5, 1)],
   // Bossarna
-  Rimdrottningen: [{ t: 'kyla', namn: 'Snöstorm', cast: 2.6, var: 17, forst: 8, tid: 6, k: 5, col: '#c8f0ff' }, { t: 'kalla', vid: [.5], mob: 'Frostriddare', n: 1, k: .45, ord: 'Vakta vintern!' }, { t: 'skold', namn: 'Hundraårig is', var: 26, forst: 15, del: .05, tid: 9, laker: .04 }, VREDE(.15)],
-  Djupfursten: [{ t: 'hela', sj: 1, namn: 'Djupets andetag', cast: 3, var: 19, forst: 9, k: .08 }, { t: 'bolt', namn: 'Tryckvåg', cast: 2.4, var: 16, forst: 5, k: 6, col: '#5ae0d0' }, { t: 'kalla', vid: [.6], mob: 'Djuprocka', n: 2, k: .45, ord: 'Stig upp ur djupet!' }, VREDE(.2)],
+  Rimdrottningen: [{ t: 'kyla', namn: 'Snöstorm', cast: 2.6, var: 17, forst: 8, tid: 6, k: 5, col: '#c8f0ff' }, { t: 'kalla', vid: [.5], mob: 'Frostriddare', n: 1, k: .45, ord: 'Vakta vintern!' }, { t: 'skold', namn: 'Hundraårig is', var: 26, forst: 15, del: .05, tid: 9, laker: .04 }, VREDE(.15), CC('bedovad', 'Frostkyss', 2, 1.5, { cast: 2, var: 30, forst: 18 })],
+  Djupfursten: [{ t: 'hela', sj: 1, namn: 'Djupets andetag', cast: 3, var: 19, forst: 9, k: .08 }, { t: 'bolt', namn: 'Tryckvåg', cast: 2.4, var: 16, forst: 5, k: 6, col: '#5ae0d0' }, { t: 'kalla', vid: [.6], mob: 'Djuprocka', n: 2, k: .45, ord: 'Stig upp ur djupet!' }, VREDE(.2), CC('tyst', 'Djupets tryck', 4, 1.5, { cast: 2, var: 28, forst: 17 })],
   'Gråtand': [{ t: 'kalla', vid: [.65, .35], mob: 'Gråvarg', n: 1, k: .5, ord: 'Auuuu!' }, VREDE(.2)],
-  Malmkungen: [{ t: 'skold', namn: 'Malmhud', var: 20, forst: 9, del: .06, tid: 9, laker: .05 }, VREDE(.2)],
-  Askkungen: [{ t: 'kalla', vid: [.5], mob: 'Askknekt', n: 1, k: .45, ord: 'Vakter!' }, GIFT('Askbrand', .07, .2, 'brand'), VREDE(.15)],
+  Malmkungen: [{ t: 'skold', namn: 'Malmhud', var: 20, forst: 9, del: .06, tid: 9, laker: .05 }, VREDE(.2), CC('bedovad', 'Jordskalv', 1.5, 1.5, { cast: 2, var: 28, forst: 16 })],
+  Askkungen: [{ t: 'kalla', vid: [.5], mob: 'Askknekt', n: 1, k: .45, ord: 'Vakter!' }, GIFT('Askbrand', .07, .2, 'brand'), VREDE(.15), CC('skrack', 'Kungens blick', 2, 1.5, { cast: 2, var: 28, forst: 18 })],
   // Fånghålan. dom + par: båda hjältarna måste avbryta var för sig, annars träffas den som inte gjorde det. jagar: de som kommer går på den som bossen inte slår på
-  'Fångvaktare': [{ t: 'hets', namn: 'Visselpipan', cast: 2.2, var: 17, tid: 8 }], Kedjehund: [GIFT('Smutsigt bett', .12, .1)], 'Bortglömd fånge': [VREDE(.3)], 'Cellpräst': [{ t: 'hela', namn: 'Sista bönen', cast: 2.6, var: 11, forst: 5, k: .35, tak: .3 }, { t: 'bolt', namn: 'Aska till aska', cast: 2.2, var: 13, k: 3, col: '#c8b0ff' }],
-  'Överbödeln': [{ t: 'kalla', vid: [.5], mob: 'Fångvaktare', n: 1, k: .5, ord: 'Håll fast dem!' }, VREDE(.2)],
+  'Fångvaktare': [{ t: 'hets', namn: 'Visselpipan', cast: 2.2, var: 17, tid: 8 }, CC('bedovad', 'Handbojor', 2, 1.5, { var: 22 })], Kedjehund: [GIFT('Smutsigt bett', .12, .1)], 'Bortglömd fånge': [VREDE(.3)], 'Cellpräst': [{ t: 'hela', namn: 'Sista bönen', cast: 2.6, var: 11, forst: 5, k: .35, tak: .3 }, { t: 'bolt', namn: 'Aska till aska', cast: 2.2, var: 13, k: 3, col: '#c8b0ff' }],
+  'Överbödeln': [{ t: 'kalla', vid: [.5], mob: 'Fångvaktare', n: 1, k: .5, ord: 'Håll fast dem!' }, VREDE(.2), CC('skrack', 'Bödelns blick', 2, 1, { cast: 2, var: 30, forst: 17 })],
   'Järnfogden': [{ t: 'dom', par: 1, namn: 'Kedjornas dom', cast: 5, var: 40, forst: 31, k: .45 }, { t: 'kalla', vid: [.75, .5, .25], mob: 'Fångvaktare', n: 2, k: .28, jagar: 1, ord: 'Ta den som gömmer sig!' }, VREDE(.15)],
 };
 // Dungeonen Fånghålan, för två spelare. grupper = det man möter, i ordning. Den sista i en grupp med boss: 1 är bossen, och gruppen har byte = föremålen som kan falla och rulla = hur många av dem man rullar tärning om.
@@ -1027,22 +976,22 @@ const HALA = { namn: 'Fånghålan', krav: 10, xp: 1, text: 'Under Askborg ligger
 const TUNGT = { 'Överbödeln': 'Bilan faller', 'Järnfogden': 'Järnklubban', 'Gråtand': 'Krossande bett', Malmkungen: 'Bergslag', Askkungen: 'Kungens dom', Rimdrottningen: 'Vinterns dom', Djupfursten: 'Tidvattenslag' };
 const MOBB = namn => { if (HALA.mobs[namn]) return HALA.mobs[namn]; for (const A of Object.values(AREAS)) for (const z of Object.values(A.z)) for (const m of z.mobs) if (m.namn === namn) return m; };
 // Tornet: öppnar på nivå 8. På första våningen är fienderna nivå 8, sedan en nivå högre för varje våning. Här taggar man inte, fienderna kommer av sig själva i jämn takt tills alla är fällda.
-// slag och kast = de som slåss och de som kastar formler (var tredje), n = hur många som kommer, takt = sekunder mellan dem.
+// liv = gånger fiendernas vanliga liv. slag och kast = de som slåss och de som kastar formler (var tredje), n = hur många som kommer, takt = sekunder mellan dem.
 // ger = belöningen första gången man klarar våningen: ett föremål och guld. En ny våning är bara en rad till i listan, allt annat räknas ut från den.
-const TORN = { namn: 'Tornet', krav: 8, start: 2, paus: 1, dropp: .035, vaning: [
+const TORN = { namn: 'Tornet', krav: 8, start: 2, paus: 1, dropp: .035, liv: 1.25, vaning: [
   { namn: 'Vaktsalen', text: 'De som skulle vakta trappan står kvar. Ingen kom och löste av dem.', slag: ['Benvakt', 'Askknekt'], kast: ['Askkultist'], n: 14, takt: 8, ger: { item: 'torn1', guld: 300 } },
   { namn: 'Glödsmedjan', text: 'Städet är varmt fast ingen har eldat här på hundra år.', slag: ['Askhund', 'Slaggkrypare', 'Askknekt'], kast: ['Trollsmed', 'Askkultist'], n: 16, takt: 7, ger: { item: 'torn2', guld: 450 } },
-  { namn: 'Spegelsalen', text: 'Allt du ser rör sig ett ögonblick efter dig. Nästan allt.', slag: ['Kristallväktare', 'Gargoyle', 'Skuggspindel'], kast: ['Vålnad', 'Askkultist'], n: 18, takt: 6.5, ger: { item: 'torn3', guld: 600 } },
-  { namn: 'Ekokapellet', text: 'Mässan läses baklänges, och någon svarar.', slag: ['Askriddare', 'Benvakt', 'Gargoyle'], kast: ['Askpräst', 'Vålnad'], n: 20, takt: 7, ger: { item: 'torn4', guld: 800 } },
+  { namn: 'Spegelsalen', text: 'Allt du ser rör sig ett ögonblick efter dig. Nästan allt.', slag: ['Kristallväktare', 'Gargoyle', 'Skuggspindel'], kast: ['Vålnad', 'Askkultist'], n: 18, takt: 7, ger: { item: 'torn3', guld: 600 } },
+  { namn: 'Ekokapellet', text: 'Mässan läses baklänges, och någon svarar.', slag: ['Askriddare', 'Benvakt', 'Gargoyle'], kast: ['Askpräst', 'Vålnad'], n: 20, takt: 8, ger: { item: 'torn4', guld: 800 } },
   { namn: 'Stormvalvet', text: 'Vinden går rakt igenom väggarna. Det gör de som bor här också.', slag: ['Järnvakt', 'Eldbärare', 'Askriddare'], kast: ['Askkultist', 'Askpräst', 'Vålnad'], n: 22, takt: 9.5, ger: { item: 'torn5', guld: 1000 } },
   { namn: 'Frostkammaren', text: 'Dörren gick upp av sig själv. Det var kylan som ville ut.', slag: ['Frostriddare', 'Frosttroll', 'Snövarg'], kast: ['Snöhäxa', 'Isgast'], n: 22, takt: 8, ger: { item: 'torn6', guld: 1300 } },
   { namn: 'Dränkta arkivet', text: 'Böckerna flyter. Några av dem bläddrar vidare på egen hand.', slag: ['Drunknad matros', 'Tånghund', 'Tångvandrare'], kast: ['Siren', 'Näck'], n: 24, takt: 7.5, ger: { item: 'torn7', guld: 1600 } },
   { namn: 'Korallsalen', text: 'Tornet växer här uppe, en liten bit om året. Ingen har bett det sluta.', slag: ['Korallgolem', 'Harpunvakt', 'Strandkrabba'], kast: ['Tidvattenpräst', 'Siren'], n: 24, takt: 8, ger: { item: 'torn8', guld: 2000 } },
   { namn: 'Norrskensgalleriet', text: 'Taket är borta. Det som hänger där i stället tittar tillbaka.', slag: ['Isgolem', 'Frostriddare', 'Rimbjörn'], kast: ['Norrskenspräst', 'Snöhäxa'], n: 26, takt: 8, ger: { item: 'torn9', guld: 2500 } },
-  { namn: 'Stjärnspiran', text: 'Högre än så här kommer ingen utan vingar. De som står här har inga.', slag: ['Djupväktare', 'Frostriddare', 'Järnvakt'], kast: ['Norrskenspräst', 'Tidvattenpräst', 'Askpräst'], n: 28, takt: 7.5, ger: { item: 'torn10', guld: 3000 } },
+  { namn: 'Stjärnspiran', text: 'Högre än så här kommer ingen utan vingar. De som står här har inga.', slag: ['Djupväktare', 'Frostriddare', 'Järnvakt'], kast: ['Norrskenspräst', 'Tidvattenpräst', 'Askpräst'], n: 28, takt: 9, ger: { item: 'torn10', guld: 3000 } },
 ] };
 const tornNiva = n => TORN.krav + n - 1;
-const tornMob = (M, n) => { const m = utanSvar(M), k = tornNiva(n) - m.niva; return { ...m, niva: tornNiva(n), hp: Math.round(m.hp * Math.pow(1.12, k) * 1.1), dmg: m.dmg * Math.pow(1.08, k) * 1.1, xp: Math.round(m.xp * Math.pow(1.15, k) * 1.1), guld: Math.round(m.guld * Math.pow(1.12, k) * 1.1) }; };
+const tornMob = (M, n) => { const m = utanSvar(M), k = tornNiva(n) - m.niva; return { ...m, niva: tornNiva(n), hp: Math.round(m.hp * Math.pow(1.12, k) * TORN.liv), dmg: m.dmg * Math.pow(1.08, k) * 1.1, xp: Math.round(m.xp * Math.pow(1.15, k) * 1.1), guld: Math.round(m.guld * Math.pow(1.12, k) * 1.1) }; };
 // Alla som kommer på en våning, i ordning
 const tornLed = (n, R = Math.random) => { const V = TORN.vaning[n - 1], en = L => L[R() * L.length | 0]; return Array.from({ length: V.n }, (_, i) => tornMob(MOBB(en(i % 3 === 1 ? V.kast : V.slag)), n)); };
 const zone = id => { const [a, d] = id.split(':'); return AREAS[a]?.z[d]; };
@@ -1196,12 +1145,13 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   const R = opt.rnd || Math.random, dt = 0.1, hx = KL.id === 'hax', pl = KL.id === 'pala', mg = hx || pl, T = k => f.s.tal?.[k] || 0, D = opt.duo; let ids = opt.id || 1;
   const f = {
     s: s0, prio: prio0, auto: opt.auto || null, want: null, wantEnd: 0, run: false, fled: 0, dazeEnd: 0, level, h, boss: !!opt.boss, ev: [], src: {}, over: null, foes: [], cur: null, kills: 0,
-    nr: opt.nr || 0, gor: opt.gor || 1, tar: opt.tar || 1, fick: 0, nere: false, casting: null, shots: [], t: 0, led: opt.led || [], takt: opt.takt || 0, ledAt: opt.takt || 0, pNext: hx ? 1 : 0.5, pLast: -9, ropEnd: 0, rasEnd: 0, vedEnd: 0, kylEnd: 0, bubEnd: 0, vingEnd: 0, mark: null, ont: {}, esh: [], kaos: false, petNext: 1.5, petLast: -9, petX: 0, petUt: false, gcd: 0, last: 0,
+    nr: opt.nr || 0, gor: opt.gor || 1, tar: opt.tar || 1, fick: 0, nere: false, casting: null, shots: [], t: 0, led: opt.led || [], takt: opt.takt || 0, ledAt: opt.takt || 0, pNext: hx ? 1 : 0.5, pLast: -9, ropEnd: 0, rasEnd: 0, vedEnd: 0, kylEnd: 0, bubEnd: 0, vingEnd: 0, mark: null, ont: {}, esh: [], cc: null, ccFri: 0, kaos: false, petNext: 1.5, petLast: -9, petX: 0, petUt: false, gcd: 0, last: 0,
     get mob() { return (f.cur || f.foes[0] || f.dead).mob; }, get ehp() { return (f.cur || f.foes[0] || f.dead).ehp; }, get bleed() { return f.cur ? f.cur.bleed : 0; }, get charging() { const b = f.foes.find(e => e.charging); return b ? b.charging : 0; },
   };
   const emit = (type, o) => f.ev.push({ type, ...o }), here = e => e.ehp > 0 && f.t >= e.at, near = () => f.foes.filter(here);
   const can = e => e.ehp > 0 && f.t >= e.at - (hx ? RULES.range + .05 : 0); // går att träffa: krigaren måste ha den framför sig, häxmästaren når längre
   f.can = can;
+  f.lasT = () => f.cc && f.t < f.cc.end && !f.run ? f.cc.sort : null; const las = () => { const c = f.lasT(); return c && c !== 'tyst'; };
   // Talismanerna (se TALISMANER). U: bär man den? Skadan räknas på samma grund för alla klasser: bas() är 100 % abilityskada. f.u = det de håller reda på under striden.
   const U = k => f.s.unik.has(k), bas = () => hx ? f.s.sp * 2.4 : f.s.norm, u = f.u = { n: 0, yl: 0, ylEnd: 0, hund: 0, hundEnd: 0, ed: 0, edEnd: 0, malm: 0, slag: 0, blodAt: 0, at: 1, spor: [], norr: 0, skal: 0, rus: 0 }, ge = (e, k, namn, o) => hitE(e, bas() * k, namn, { noarm: 1, proc: 1, ...o }), TN = id => TALISMANER.find(i => i.id === id).namn;
   const visa = (id, o = {}) => emit('talis', { txt: TN(id), col: TALISMANER.find(i => i.id === id).gl, ...o });
@@ -1330,7 +1280,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     helgadmark: () => { f.mark = { next: f.t + .5, end: f.t + 8.2 }; },
     vhammare: e => { kraft(1); shoot(e, 'vhammare', () => helig(e, rankOf('vhammare', f.level)[1], 'Vredens hammare')); },
     gstorm: () => { near().forEach((e, i, A) => helig(e, 1.25 * ytan(A.length), 'Gudomlig storm', { more: i > 0 })); storDom(); },
-    gskold: () => { f.bubEnd = f.t + 5; f.ont = {}; }, hskold: () => { f.vedEnd = f.t + 10; }, vingar: () => { f.vingEnd = f.t + 12; kraft(RULES.kraftMax); },
+    gskold: () => { f.bubEnd = f.t + 5; f.ont = {}; f.cc = null; }, hskold: () => { f.vedEnd = f.t + 10; }, vingar: () => { f.vingEnd = f.t + 12; kraft(RULES.kraftMax); },
     shammare: e => { kraft(1); [e, ...near().filter(x => x !== e).sort((a, b) => !!b.cast - !!a.cast)].slice(0, 3).forEach((x, i) => { bryt(x); helig(x, .9, 'Studsande hammare', { more: i > 0 }); }); },
     himmelsfall: () => { const L = near(); L.forEach((e, i, A) => helig(e, 1.3 * ytan(A.length), 'Himmelsfall', { more: i > 0 })); heal(f.s.hp * .02 * Math.min(6, L.length)); },
   };
@@ -1346,11 +1296,11 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     if (a.aoe && near().length < 2) return 'Väntar på fler fiender'; if (k === 'heligtljus' && liv > .6 || k === 'gskold' && liv > .3) return 'Behövs inte'; if (k === 'rhammare' && !e.cast && (e.boss || e.stun > f.t || (liv > .7 && near().length < 2))) return 'Väntar på rätt läge'; if (k === 'domslut' && a.kraft && near().length > 1 && f.prio.includes('gstorm') && f.level >= ABILITIES.gstorm.niva && (!f.auto || f.auto.includes('gstorm'))) return 'Sparar kraften till Gudomlig storm'; return null;
   };
   f.why = (k, auto) => {
-    const a = ABILITIES[k], e = f.cur; if (!a || a.niva > f.level) return 'Den kan du inte än'; if (f.run) return 'Du flyr'; if (f.nere) return 'Du ligger ner'; if (a.skold && !f.s.block) return 'Kräver sköld'; if (h.cd[k] > 1e-6) return 'Inte redo än'; if (hx) return whyHx(k, a, auto); if (pl) return whyPl(k, a, auto); if (h.rage < ilska(k, f.s.tal)) return 'För lite ilska'; if (!e || !here(e)) return 'Ingen fiende framme';
+    const a = ABILITIES[k], e = f.cur; if (!a || a.niva > f.level) return 'Den kan du inte än'; if (f.run) return 'Du flyr'; if (f.nere) return 'Du ligger ner'; if (f.lasT() && k !== 'gskold') return { bedovad: 'Du är bedövad', skrack: 'Du är skräckslagen', tyst: 'Du är tystad' }[f.lasT()]; if (a.skold && !f.s.block) return 'Kräver sköld'; if (h.cd[k] > 1e-6) return 'Inte redo än'; if (hx) return whyHx(k, a, auto); if (pl) return whyPl(k, a, auto); if (h.rage < ilska(k, f.s.tal)) return 'För lite ilska'; if (!e || !here(e)) return 'Ingen fiende framme';
     if (auto && a.aoe && near().length < 2) return 'Väntar på fler fiender'; if (k === 'avrattning' && e.ehp > e.mob.hp * grans(.3)) return 'Fienden har för mycket liv'; if (k === 'blodfrossa' && e.bleed < 4) return 'Kräver 4 blödningar'; return null;
   };
   // spelaren trycker på en ability: den används så fort det går, annars svarar vi varför inte
-  f.cast = k => { const w = f.why(k), soon = w === 'Inte redo än' && h.cd[k] <= RULES.queue; if (w && !soon) return w; f.want = k; f.wantEnd = Math.max(f.t, f.casting ? f.casting.end : 0) + RULES.queue; return null; };
+  f.cast = k => { const w = f.why(k), soon = w === 'Inte redo än' && h.cd[k] <= RULES.queue || !!w && !!f.lasT() && w.startsWith('Du är ') && f.cc.end - f.t <= RULES.queue; if (w && !soon) return w; f.want = k; f.wantEnd = Math.max(f.t, f.casting ? f.casting.end : 0) + RULES.queue; return null; };
   const autoOrd = () => (hx ? [...f.prio].sort((a, b) => (a === 'skuggbult') - (b === 'skuggbult')) : f.prio).filter(k => !f.auto || f.auto.includes(k));
   const pay = k => { if (gratis(k)) return; h.mana -= f.cost(k); if (ABILITIES[k].kraft) h.kraft -= ABILITIES[k].kraft; h.cd[k] = cdAv(k, f.s.tal); };
   const go = (k, auto) => { if (f.gcd > 1e-6 || f.casting || f.why(k, auto)) return false; const a = ABILITIES[k];
@@ -1393,19 +1343,21 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   const kalla = (e, K) => { const m = utanSvar(MOBB(K.mob)), s = e.mob.niva / m.niva; for (let i = 0; i < K.n && f.foes.length < RULES.maxFoes; i++) f.join({ ...m, niva: Math.max(m.niva, e.mob.niva - 1), hp: Math.round(m.hp * K.k * s), dmg: m.dmg * .6 * Math.min(1.6, s), xp: 0, guld: 0 }, { add: 1, jagar: K.jagar, wait: 1.4 + i * .5 }); emit('kalla', { u: e.id, ord: K.ord }); };
   const ont = (namn, ik, d) => { const o = f.ont[namn] ||= { namn, ik, n: 0, next: f.t + 2, end: 0, d }; o.n = Math.min(5, o.n + 1); o.end = f.t + 8.01; o.d = d; };
   const KLAR = {
-    bolt: (e, K) => { f.esh.push({ at: f.t + .4, e, d: e.mob.dmg * K.k }); emit('ebolt', { u: e.id, col: K.col, w: .4 }); },
+    bolt: (e, K) => { f.esh.push({ at: f.t + .4, e, d: e.mob.dmg * K.k * RULES.formel(e), cc: K.cc && K }); emit('ebolt', { u: e.id, col: K.col, w: .4 }); },
     hela: (e, K) => { const x = K.sj ? e : sarad(); const b = x.ehp; x.ehp = Math.min(x.mob.hp, x.ehp + Math.min(x.mob.hp * K.k, e.mob.hp * (K.tak || 9))); emit('ehela', { u: x.id, d: x.ehp - b }); },
     hets: (e, K) => { for (const x of f.foes) x.hetsEnd = f.t + K.tid; emit('hets', { u: e.id }); }, kyla: (e, K) => { KLAR.bolt(e, K); f.kylEnd = f.t + K.tid; emit('kyla', { u: e.id }); },
     dom: (e, K) => D && D.dom(e, K), skold: (e, K) => { const x = e.mob.hp * K.del; e.sk = { hp: x, max: x, end: f.t + K.tid, laker: K.laker || 0 }; emit('skold', { u: e.id, namn: K.namn }); }, kalla, vrede: e => { e.vred = true; emit('vrede', { u: e.id }); },
   };
-  const sarad = () => f.foes.reduce((a, x) => x.ehp / x.mob.hp < a.ehp / a.mob.hp ? x : a), VILL = { hela: (e, K) => (K.sj ? e : sarad()).ehp < (K.sj ? e : sarad()).mob.hp * .8, hets: e => f.t >= e.hetsEnd };
+  // CC på hjälten: bedovad och skrack = inga slag och inga abilities, tyst = bara vanliga slag och Dråpslag. Efteråt är man immun en stund.
+  const fast = K => { if (f.t < f.bubEnd || f.t < f.ccFri || f.run || f.nere || h.hp <= 0) return; f.cc = { sort: K.cc, namn: K.namn, t0: f.t, end: f.t + K.tid }; f.ccFri = f.cc.end + RULES.ccFri; if (f.casting) { f.casting = null; emit('stop'); } if (K.cc !== 'tyst') f.want = null; emit('cc', { sort: K.cc, tid: K.tid }); };
+  const sarad = () => f.foes.reduce((a, x) => x.ehp / x.mob.hp < a.ehp / a.mob.hp ? x : a), VILL = { hela: (e, K) => (K.sj ? e : sarad()).ehp < (K.sj ? e : sarad()).mob.hp * .8, hets: e => f.t >= e.hetsEnd, bolt: (e, K) => !K.cc || (e.mob.niva >= RULES.ccNiva && f.t + K.cast >= f.ccFri && !f.foes.some(x => x.charging || (x !== e && x.cast?.K.cc)) && !(e.boss && e.chargeAt - f.t < 5)) }; // CC kastas inte på den som är immun, inte av två på en gång och inte så att man missar ett tungt slag
   const formel = e => {
     const t = f.t, go = K => { if (!K.cast) { KLAR[K.t](e, K); return false; } e.cast = { K, t0: t, end: t + K.cast * (U('t_haxa') ? 1.5 : 1) }; emit('ecast', { u: e.id }); return true; };
     if (e.sk && t >= e.sk.end) { if (e.sk.laker) { e.ehp = Math.min(e.mob.hp, e.ehp + e.mob.hp * e.sk.laker); emit('ehela', { u: e.id, d: e.mob.hp * e.sk.laker }); } e.sk = null; }
     if (e.cast) { if (t < e.cast.end) return true; const K = e.cast.K; e.cast = null; e.eNext = Math.max(e.eNext, t + e.mob.int * .5); KLAR[K.t](e, K); return false; } if (e.charging) return false;
     for (let i = 0; i < e.kan.length; i++) { const K = e.kan[i];
       if (K.vid) { const n = K.vid.filter(v => e.ehp <= e.mob.hp * v).length; if (n > (e.mo[i] || 0)) { e.mo[i] = n; return go(K); } }
-      else if (K.var) { e.kn[i] ??= t + (K.forst || .5 + R() * 2); if (t >= e.kn[i] && (!VILL[K.t] || VILL[K.t](e, K))) { e.kn[i] = t + K.var; return go(K); } } }
+      else if (K.var) { e.kn[i] ??= t + (K.forst || (K.cc ? 1.5 + R() * 5 : .5 + R() * 2)); if (t >= e.kn[i] && (!VILL[K.t] || VILL[K.t](e, K))) { e.kn[i] = t + K.var; return go(K); } } }
     return false;
   };
   // press: spelaren trycker på Dråpslag i det här steget
@@ -1419,10 +1371,10 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     { const p = pet(); if (p && p.borta > 0 && (p.borta -= dt) <= 0) { p.hp = .5; emit('petupp'); }
       if (petUp() && t >= f.petNext && f.cur && (here(f.cur) || f.cur.hold) && nara(f.cur)) { f.petLast = t; f.petNext = t + 2 / (1 + .1 * T('vild')); if (T('pakt') && R() < .3) f.kaos = true; for (const x of T('furste') ? [f.cur, ...near().filter(x => x !== f.cur)].slice(0, 3) : [f.cur]) hitE(x, f.s.sp * .5 * (1 + .2 * T('hatsk')), 'Demonen', { noarm: 1, proc: 1 }); } }
     for (const k in f.ont) { const o = f.ont[k]; if (t >= o.next) { o.next += 2; if (t < f.bubEnd) continue; const d = o.d * o.n * uTal(1); skada(d); emit('hurt', { d, dot: 1, col: o.ik }); } if (t >= o.end) delete f.ont[k]; }
-    for (const x of f.esh) if (t >= x.at) { x.done = 1; if (t < f.bubEnd) { emit('immun', { u: x.e.id }); continue; } const d = x.d * over(x.e) * (1 - armor(f.s.rust * .5, x.e.mob.niva)) * uTal(1); skada(d); rage(RULES.rageFick * x.e.mob.int); emit('hurt', { d, big: 0, magi: 1, u: x.e.id }); } f.esh = f.esh.filter(x => !x.done);
+    for (const x of f.esh) if (t >= x.at) { x.done = 1; if (t < f.bubEnd) { emit('immun', { u: x.e.id }); continue; } const d = x.d * over(x.e) * (1 - armor(f.s.rust * .5, x.e.mob.niva)) * uTal(1); skada(d); rage(RULES.rageFick * x.e.mob.int); emit('hurt', { d, big: 0, magi: 1, u: x.e.id }); if (x.cc) fast(x.cc); } f.esh = f.esh.filter(x => !x.done);
     uTick(); reap();
-    if (hx) { if (f.casting) f.pNext = Math.max(f.pNext, f.casting.end + .4); else if (!f.run && f.cur && can(f.cur) && t >= f.pNext) { const e = f.cur; f.pLast = t; f.pNext = t + f.s.int / (1 + f.hast() / 100); shoot(e, 'spira', () => spell(e, f.s.int * .75, 'Spira')); } }
-    else if (!f.run && !f.casting && f.cur && here(f.cur) && t >= f.pNext) {
+    if (hx) { if (f.casting) f.pNext = Math.max(f.pNext, f.casting.end + .4); else if (!f.run && !las() && f.cur && can(f.cur) && t >= f.pNext) { const e = f.cur; f.pLast = t; f.pNext = t + f.s.int / (1 + f.hast() / 100); shoot(e, 'spira', () => spell(e, f.s.int * .75, 'Spira')); } }
+    else if (!f.run && !las() && !f.casting && f.cur && here(f.cur) && t >= f.pNext) {
       f.pLast = t;
       const e = f.cur, c = hitE(e, f.s.swing, 'Autoattack'); if (T('svepande')) near().filter(x => x !== e).slice(0, 2).forEach(x => hitE(x, f.s.swing * .5, 'Svepande slag', { proc: 1, more: 1 })); rage(RULES.rageSlag * f.s.int * (c ? 1.3 : 1)); if (pl) h.mana = Math.min(f.s.mana, h.mana + f.s.mana * .02 * f.s.int);
       if (f.prio.includes('rivsar') && f.level >= ABILITIES.rivsar.niva && R() < .3 + .1 * T('adror')) addBleed(e);
@@ -1433,7 +1385,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
     if (f.want && t > f.wantEnd) f.want = null;
     if (f.want && go(f.want)) f.want = null;
     if (f.gcd <= 1e-6 && !f.casting && !f.want) for (const k of autoOrd()) if (go(k, true)) break;
-    reap();
+    reap(); if (las()) press = false;
     if (press && hx && !f.run && f.level >= MANUAL.niva && !(h.cd.manual > 0)) { const e = f.foes.find(x => x.charging && can(x)) || f.cur; if (e && can(e)) { emit('use', { k: 'manual', u: e.id }); spell(e, 3 * manual(), 'Dödsgrepp'); heal(f.s.hp * .12); bryt(e, true); reap(); } }
     else if (press && pl && !f.run && f.level >= MANUAL.niva && !(h.cd.manual > 0)) { const e = f.foes.find(x => x.charging && here(x)) || f.cur; if (e && here(e)) { emit('use', { k: 'manual', u: e.id }); helig(e, 1.4 * manual(), 'Helig vrede'); kraft(RULES.kraftMax); bryt(e, true); reap(); } }
     else if (press && !f.run && f.cur && here(f.cur) && f.level >= MANUAL.niva && !(h.cd.manual > 0)) {
@@ -1454,7 +1406,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
       const t = f.t; if ((!here(e) && !e.hold) || t < e.fear || t < e.stun || (!f.run && formel(e))) return; const int = e.mob.int * (e.vred ? .75 : 1) * (t < e.slowEnd ? 1.35 : 1) * (f.run && t >= f.dazeEnd ? 1.25 : 1);
       if (e.boss && !f.run && !e.charging && t >= e.chargeAt) { e.charging = t + RULES.chargeTime; e.chargeAt = t + (e.mob.tung || RULES.chargeEvery); emit('charge', { u: e.id }); if (e.hold) { slapp(e); return; } }
       if (e.charging && t >= e.charging) { e.eLast = t; take(e, e.mob.dmg * RULES.chargeMult, true); e.charging = 0; e.eNext = t + int; }
-      if (!e.charging && t >= e.eNext) { e.eLast = t; const d = e.mob.dmg * (.85 + R() * .3); if (e.tgt === 'p' && petUp() && nara(e)) petTake(e, d * over(e)); else { take(e, d); for (const K of e.kan) if (K.p && R() < K.p) ont(K.namn, K.ik, e.mob.dmg * K.k * over(e) * (1 - armor(f.s.rust * .6, e.mob.niva)) * 1.2); } rikta(e); e.eNext = t + int; if (e.tgt === 'h') slapp(e); }
+      if (!e.charging && t >= e.eNext) { e.eLast = t; const d = e.mob.dmg * (.85 + R() * .3); if (e.tgt === 'p' && petUp() && nara(e)) petTake(e, d * over(e)); else { take(e, d); for (const K of e.kan) if (K.p && R() < K.p) ont(K.namn, K.ik, e.mob.dmg * K.k * RULES.formel(e) * over(e) * (1 - armor(f.s.rust * .6, e.mob.niva)) * 1.2); } rikta(e); e.eNext = t + int; if (e.tgt === 'h') slapp(e); }
   };
   // Det som kan rädda en hjälte som skulle ha fallit
   const radda = () => {
@@ -1464,7 +1416,7 @@ function createFight(level, s0, prio0, mob, h, opt = {}) {
   if (D) Object.assign(f, {
     stada: reap, rikta, radda, fram: here, visa: emit,
     small: (e, d) => { if (f.t < f.bubEnd) return emit('immun', { u: e.id }); d *= uTal(1); skada(d); emit('hurt', { d, big: 1, magi: 1, u: e.id }); }, // skada på hjälten som varken rustning eller block stoppar
-    fall: () => { f.nere = true; h.hp = 0; Object.assign(f, { casting: null, want: null, shots: [], esh: [], ont: {}, mark: null, hsk: null, kaos: false }); emit('nere'); },
+    fall: () => { f.nere = true; h.hp = 0; Object.assign(f, { casting: null, want: null, shots: [], esh: [], ont: {}, mark: null, hsk: null, cc: null, kaos: false }); emit('nere'); },
   });
   return f;
 }
@@ -2959,6 +2911,7 @@ class Stage {
       if (ev.type === 'taunt') { say('Taunt!', '#ffd35a', 1.25); X.flash = .5; this.shake = Math.max(this.shake, 4); um(U?.F.g.position, F?.h || 1.5, '#ffb84c', 22, 1.8); return this.ring('#ffb84c', 'h'); }
       if (ev.type === 'kedja') { say('Kedjan är av!', '#bfe4ff', 1.2, 'h'); this.shake = Math.max(this.shake, 5); return this.ring('#8fd0ff', 'h'); } if (ev.type === 'nere') { say('Föll!', '#ff6a5a', 1.4, 'h'); return; }
       if (ev.type === 'ehela') { say('+' + Math.round(ev.d), '#6aff5a', 1.2); return um(U?.F.g.position, F?.h || 1.5, '#8aff6a', 22); } if (ev.type === 'hets') { say('Glödgade vapen', '#ffb04c', .9); for (const V of this.us.values()) um(V.F.g.position, V.F.h, '#ff8a3c', 10); return; }
+      if (ev.type === 'cc') { const c = { bedovad: '#ffe08a', skrack: '#c89aff', tyst: '#a8c8ff' }[ev.sort]; say(CCT[ev.sort][1] + '!', c, 1.25, 'h'); this.shake = Math.max(this.shake, 6); this.ring(c, 'h'); return; }
       if (ev.type === 'kyla') { say('Nedkyld!', '#a8e0ff', 1, 'h'); return um(this.hP, 1.7, '#a8e0ff'); } if (ev.type === 'skold') { say(ev.namn, '#a8dcff', 1); return um(U?.F.g.position, F?.h || 1.5, '#8ad0ff', 26, .8); } if (ev.type === 'krossad') { say('Krossad!', '#ffffff', 1.4); this.shake = 9; X.hurt = 1.6; return this.burst(22, '#a8e8ff', y, .22, 3.4, true, U); }
       if (ev.type === 'vrede') { say('Rasande!', '#ff5a3c', 1.35); this.shake = Math.max(this.shake, 6); return um(U?.F.g.position, F?.h || 1.5, '#ff3a20', 24, 2.2); } if (ev.type === 'kalla') { if (ev.ord) say(ev.ord, '#ffd35a', 1.05); X.flash = .6; this.shake = Math.max(this.shake, 4); return; }
       if (ev.type === 'stun') { say('Bedövad!', '#ffe08a', 1.1); return; } if (ev.type === 'syfte') { say('Gudomligt syfte!', '#ffe08a', 1, 'h'); return um(this.hP, 1.7, '#ffe08a'); } if (ev.type === 'immun') { if (this.t - (this.imT ?? -9) > .5) { this.imT = this.t; say('Immun', '#fff0b0', .95, 'h'); } return; }
@@ -3007,7 +2960,7 @@ class Stage {
     if (h.over) { const a = t - h.over.t; if (a < h.over.d) { hw = cl(a / h.over.d * 1.7) * 1.12; hs = 0; } else if (a < .72) { hw = 0; hs = a < .34 ? 1 : 1 - ez((a - .34) / .38); hf = ez(cl((a - .19) / .15)); } else h.over = null; } nytt(h, hs);
     const to = (o, p, v, r) => { o[p] += (v - o[p]) * Math.min(1, dt * r); }; to(h, 'w', hw, 30); to(h, 's', hs, 42); to(h, 'f', hf, 26); to(h, 'vakt', fight && !run ? 1 : 0, 5); h.cast ??= 0; to(h, 'cast', fight && st.f.casting ? 1 : 0, 12); { const a = t - (h.relT ?? -9); h.rel = a < .4 ? Math.sin(Math.min(1, a / .1) * Math.PI / 2) * (a < .1 ? 1 : 1 - ez((a - .1) / .3)) : 0; } to(h, 'flash', 0, 10); to(h, 'walk', walking || run ? 1 : 0, 10); to(h, 'run', run ? 1 : 0, 7); h.v += ((dazed ? 3.4 : SP) - h.v) * Math.min(1, dt * 6); to(h, 'rest', st.phase === 'rest' ? 1 : 0, 6); h.block = Math.max(0, 1 - (t - (h.blockT ?? -9)) / .35); if (fight && !run && st.f.t < st.f.vedEnd) h.block = Math.max(h.block, .7); { const a = t - (h.bashT ?? -9); h.bash = a < .34 ? Math.sin(a / .34 * Math.PI) : 0; }
     // placering: krigaren närmast till vänster, monstret framför
-    const wideS = this.W / this.H > 1.3, hx = lerp(wideS ? -.75 : -.62, -.25, h.walk * .5 + h.rest * .4), HF = this.hf, dead = st.phase === 'dead' || !!nere, dT = nere || 20 - st.left, bigF = Math.max(1.5, ...[...this.us.values()].map(u => u.F.h)); if (cur) this.eP.lerp(cur.P, Math.min(1, dt * 9)); HF.g.position.set(hx, 0, 0); HF.g.rotation.set(0, Math.PI - (by ? .32 : Math.atan2(this.eP.x - hx, -this.eP.z)) * (1 - h.walk) + (st.phase === 'rest' ? .5 * h.rest : 0) + spin - h.run * (Math.PI - .12), 0); this.gt = (this.gt || 0) + dt * (dazed ? .72 : 1); HF.pose({ ...h, t: this.gt, da: dead ? dT : undefined, dv: 0 }); if (dazed) HF.g.rotation.z = Math.sin(t * 5) * .09; else HF.g.rotation.z = 0; if (spin) HF.root.position.z = 0; HF.flash(h.flash); { const T = fight && !dead ? st.f.t : 1e9, p = HF.g.position, B = this.bub, M = this.mark, bu = fight && T < st.f.bubEnd, mk = !!(fight && st.f.mark) && !run; if (HF.wings) { const v = fight && T < st.f.vingEnd; for (const w of HF.wings) w.visible = v; if (v && Math.random() < dt * 16) this.bit(p.x + (Math.random() - .5) * 1.6, 1 + Math.random(), p.z + .1, 0, -.5, 0, '#ffe08a', .16, .9, true); } B.visible = B.b.visible = bu; if (bu) { B.position.set(p.x, .95, p.z); B.b.position.copy(B.position); B.b.rotation.y = t * .6; B.scale.setScalar(1 + Math.sin(t * 5) * .02); } M.visible = M.b.visible = mk; if (mk) { M.position.set(p.x + .4, .03, p.z - 1.3); M.b.position.set(p.x + .4, .04, p.z - 1.3); M.b.rotation.y = t * .22; M.b.material.opacity = .78 + Math.sin(t * 3) * .14; M.material.opacity = .26 + Math.sin(t * 6) * .06; if (Math.random() < dt * 34) { const a = Math.random() * TAU, q = Math.random() * 1.8; this.bit(M.position.x + Math.cos(a) * q, .05, M.position.z + Math.sin(a) * q, 0, 1 + Math.random(), 0, '#ffe08a', .2, .8, true); } } } if (dead && dT > .68 && this.dunsH !== 1) { this.dunsH = 1; this.duns(HF.g.position, .8, 1); } if (!dead) this.dunsH = 0;
+    const wideS = this.W / this.H > 1.3, hx = lerp(wideS ? -.75 : -.62, -.25, h.walk * .5 + h.rest * .4), HF = this.hf, dead = st.phase === 'dead' || !!nere, dT = nere || 20 - st.left, bigF = Math.max(1.5, ...[...this.us.values()].map(u => u.F.h)); if (cur) this.eP.lerp(cur.P, Math.min(1, dt * 9)); HF.g.position.set(hx, 0, 0); if (fight && st.f.lasT() && Math.random() < dt * 24) { const q = t * 6, k = st.f.cc.sort; this.bit(hx + Math.cos(q) * .38, 1.98, Math.sin(q) * .38, 0, .1, 0, k === 'skrack' ? '#b07aff' : k === 'tyst' ? '#8ab8ff' : '#ffe08a', .22, .5, true); } HF.g.rotation.set(0, Math.PI - (by ? .32 : Math.atan2(this.eP.x - hx, -this.eP.z)) * (1 - h.walk) + (st.phase === 'rest' ? .5 * h.rest : 0) + spin - h.run * (Math.PI - .12), 0); this.gt = (this.gt || 0) + dt * (dazed ? .72 : 1); HF.pose({ ...h, t: this.gt, da: dead ? dT : undefined, dv: 0 }); if (dazed) HF.g.rotation.z = Math.sin(t * 5) * .09; else HF.g.rotation.z = 0; if (spin) HF.root.position.z = 0; HF.flash(h.flash); { const T = fight && !dead ? st.f.t : 1e9, p = HF.g.position, B = this.bub, M = this.mark, bu = fight && T < st.f.bubEnd, mk = !!(fight && st.f.mark) && !run; if (HF.wings) { const v = fight && T < st.f.vingEnd; for (const w of HF.wings) w.visible = v; if (v && Math.random() < dt * 16) this.bit(p.x + (Math.random() - .5) * 1.6, 1 + Math.random(), p.z + .1, 0, -.5, 0, '#ffe08a', .16, .9, true); } B.visible = B.b.visible = bu; if (bu) { B.position.set(p.x, .95, p.z); B.b.position.copy(B.position); B.b.rotation.y = t * .6; B.scale.setScalar(1 + Math.sin(t * 5) * .02); } M.visible = M.b.visible = mk; if (mk) { M.position.set(p.x + .4, .03, p.z - 1.3); M.b.position.set(p.x + .4, .04, p.z - 1.3); M.b.rotation.y = t * .22; M.b.material.opacity = .78 + Math.sin(t * 3) * .14; M.material.opacity = .26 + Math.sin(t * 6) * .06; if (Math.random() < dt * 34) { const a = Math.random() * TAU, q = Math.random() * 1.8; this.bit(M.position.x + Math.cos(a) * q, .05, M.position.z + Math.sin(a) * q, 0, 1 + Math.random(), 0, '#ffe08a', .2, .8, true); } } } if (dead && dT > .68 && this.dunsH !== 1) { this.dunsH = 1; this.duns(HF.g.position, .8, 1); } if (!dead) this.dunsH = 0;
     this.kamrat(st, dt, { sw, to, nytt, hx }); const K2 = st.kam && this.k2;
     const n = st.units.length; this.shE.forEach(m => m.visible = false); const live = new Set(); let chgU = null, chg = 0;
     for (const e of st.units) {
@@ -3103,6 +3056,9 @@ const AREA_IDS = ['skog', 'gruva', 'borg', 'rim', 'hav'], item = id => typeof id
 // Varje klass är en egen karaktär med egen sparfil. Krigaren ligger kvar där den alltid har legat.
 const keyOf = kl => kl === 'hax' || kl === 'pala' ? SAVE_KEY + '.' + kl : SAVE_KEY, AKTIV = 'krigaren.aktiv', mem = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
+// Skräp finns inte längre. Det som ligger i en gammal sparfil (id 's_varg' och så vidare, med värdet här) blir guld när spelet laddas, i väskan och i kistan.
+const GAMMALT = Object.fromEntries('varg3 svin3 rov5 troll7 skal8 malm10 kol11 bok15 spanne17 rav2 krak2 vatte4 silke4 hund4 kampe6 grav5 bjorn7 rot7 ratta6 tjuv8 krist10 kvakt11 fladd8 skugg10 svamp9 smed12 slagg12 korp11 knekt13 ben13 val16 hast14 jarn17 garg17 eld19 prast19 snov20 uggla20 plund23 iskryp22 fisk22 gast24 rimb23 ftroll25 haxa25 isgol26 frid27 norr27 krab27 mas26 matr29 tang27 thund29 nack30 kor30 siren30 harp32 rocka31 tidv33 djupv34'.split(' ').map(x => ['s_' + x.replace(/\d+/, ''), +x.match(/\d+/)[0]]));
+const utanSkrap = L => { let v = 0; if (Array.isArray(L)) L.forEach((x, i) => { if (x && GAMMALT[x.id]) { v += GAMMALT[x.id] * (x.n > 0 ? x.n : 0); L[i] = null; } }); return v; };
 // Kistan i byn delas av alla karaktärer och har därför en egen sparfil. Den läses på nytt varje gång, så att flera öppna flikar inte skriver över varandra.
 const KISTA_KEY = SAVE_KEY + '.kista', KISTPL = 48;
 const lasKista = () => { let L = null; try { L = JSON.parse(mem(KISTA_KEY)); } catch { } return Array.from({ length: KISTPL }, (_, i) => { const x = Array.isArray(L) && L[i]; return x && item(x.id) && x.n > 0 ? { id: x.id, n: x.n } : null; }); };
@@ -3114,7 +3070,7 @@ class Game {
   constructor(save, kl) {
     setKlass(save ? save.klass : kl); this.g = Object.assign({ v: 1, klass: KL.id, lvl: 1, xp: 0, guld: 0, area: 'skog', own: ['start'], gear: { vapen: 'start' }, prio: [...KL.prio], quest: {}, kills: {}, boss: {}, need: {}, seen: {}, rate: {}, total: { kills: 0, deaths: 0, time: 0 }, opt: { shake: true, speed: 1 }, last: Date.now() }, save || {});
     if (this.g.seen.Dimvarg) { this.g.seen.Skogsvarg = this.g.seen.Dimvarg; delete this.g.seen.Dimvarg; } this.g.prio = this.g.prio.filter(k => ABILITIES[k] && klOf(k) === KL.id && ABILITIES[k].niva <= this.g.lvl).slice(0, this.slots()); if (KL.id === 'krigare' && !this.g.hh) { this.g.hh = 1; if (save && !this.g.prio.includes('hjaltehugg') && this.g.prio.length < this.slots()) this.g.prio.push('hjaltehugg'); } this.g.mast ||= 0; this.g.torn = { max: 0, tid: {}, fatt: {}, ...this.g.torn }; delete this.g.djup; delete this.g.vantar?.djup; if (this.g.grotta && !(this.torn() >= 1 && this.torn() <= TORN.vaning.length)) { this.g.grotta = null; this.g.by = true; } if (this.g.lvl < RULES.maxLevel) this.g.xp = Math.min(this.g.xp, RULES.xpFor(this.g.lvl) - 1); this.nyTal = !!save && !this.g.tal && this.g.lvl > 1; this.g.tal ||= {}; this.fixTal(); this.g.own = this.g.own.filter(item); if (!AREAS[this.g.area]) this.g.area = 'skog'; this.fixZones(); if (!save) this.g.quest[this.zid()] = { i: 0, n: 0, ny: 1 };
-    this.found = []; this.dmg = []; this.on = {}; this.fixBag(); this.fixGear(); this.corpseT = 9;
+    this.found = []; this.dmg = []; this.on = {}; this.skrap = utanSkrap(this.g.bag); { let K = null; try { K = JSON.parse(mem(KISTA_KEY)); } catch { } const v = utanSkrap(K); if (v && sparKista(K)) this.skrap += v; } this.g.guld += this.skrap; this.fixBag(); this.fixGear(); this.corpseT = 9;
     this.g.elix = Object.fromEntries(Object.entries(this.g.elix || {}).filter(([k, e]) => e && e.t > 0 && item(e.id)?.sort === k)); this.h = { hp: 1, rage: 0, mana: 0, kraft: 0, cd: {} }; this.refresh(); this.h.hp = Math.min(this.s.hp, this.g.hp ?? this.s.hp); this.h.mana = Math.min(this.s.mana, this.g.mana ?? this.s.mana); this.wantRest = !!this.g.vilar && this.low();
     // autocast: den som redan nått nivån när det infördes behåller allt på automatik
     this.g.auto = (this.g.auto || (this.g.lvl >= RULES.autoLevel ? this.g.prio : [])).filter(k => ABILITIES[k]);
@@ -3171,7 +3127,7 @@ class Game {
   }
   take(id) { const B = this.g.bag, i = B.findIndex(x => x && x.id === id); if (i < 0) return false; if (--B[i].n < 1) B[i] = null; return true; }
   move(a, b, kista) { const B = kista ? lasKista() : this.g.bag, x = B[a], y = B[b]; if (!x || a === b || b >= B.length) return; const m = item(x.id).n || 1; if (y && y.id === x.id && m > 1) { const k = Math.min(x.n, m - y.n); y.n += k; x.n -= k; if (!x.n) B[a] = null; } else { B[b] = x; B[a] = y; } if (kista) sparKista(B); this.changed(); }
-  sort(kista) { const B = kista ? lasKista() : this.g.bag, N = Array(B.length).fill(null), o = x => { const i = item(x.id); return ['hem', 'mat', 'dryck', 'elixir', undefined, 'skrap'].indexOf(i.typ) * 1000 - KVAL.indexOf(i.kval) * 100 + (i.slot ? Object.keys(SLOTS).indexOf(i.slot) : 0); }, L = B.filter(Boolean).sort((a, b) => o(a) - o(b)); for (const x of L) this.put(x.id, x.n, N); if (kista) sparKista(N); else this.g.bag = N; this.changed(); }
+  sort(kista) { const B = kista ? lasKista() : this.g.bag, N = Array(B.length).fill(null), o = x => { const i = item(x.id); return ['hem', 'mat', 'dryck', 'elixir', undefined].indexOf(i.typ) * 1000 - KVAL.indexOf(i.kval) * 100 + (i.slot ? Object.keys(SLOTS).indexOf(i.slot) : 0); }, L = B.filter(Boolean).sort((a, b) => o(a) - o(b)); for (const x of L) this.put(x.id, x.n, N); if (kista) sparKista(N); else this.g.bag = N; this.changed(); }
   changed() { this.emit('state'); this.save(); }
   full() { this.emit('note', 'Väskan är full'); return false; }
   // Kistan: flyttar en hel hög mellan väskan och kistan, eller så mycket som ryms. Inget ändras om kistan inte går att spara.
@@ -3184,8 +3140,6 @@ class Game {
   // Handlaren
   tobuyback(id, n, v) { this.g.back.unshift({ id, n, v }); this.g.back.length = Math.min(this.g.back.length, 60); }
   sell(i) { const x = this.g.bag[i]; if (!x || !this.g.by) return; const v = worth(item(x.id)) * x.n; if (!v) return this.emit('note', 'Handlaren vill inte ha det där'); this.g.bag[i] = null; this.found = this.found.filter(f => f !== x.id); this.tobuyback(x.id, x.n, v); this.g.guld += v; this.changed(); }
-  junk() { return this.g.bag.reduce((a, x) => a + (x && item(x.id).typ === 'skrap' ? worth(item(x.id)) * x.n : 0), 0); }
-  sellJunk() { if (!this.g.by) return; this.g.guld += this.junk(); this.g.bag = this.g.bag.map(x => x && item(x.id).typ === 'skrap' ? null : x); this.changed(); }
   sellMany(L) { if (!this.g.by) return; let n = 0, sum = 0; for (const i of L) { const x = this.g.bag[i], v = x && worth(item(x.id)) * x.n; if (!v) continue; this.g.bag[i] = null; this.found = this.found.filter(f => f !== x.id); this.tobuyback(x.id, x.n, v); sum += v; n += x.n; } this.g.guld += sum; this.changed(); return { n, sum }; }
   buyback0() { while (this.g.back.length && this.g.guld >= this.g.back[0].v && this.free()) { const x = this.g.back.shift(); this.g.bag[this.g.bag.indexOf(null)] = { id: x.id, n: x.n }; this.g.guld -= x.v; } this.changed(); }
   buy(id) {
@@ -3248,7 +3202,7 @@ class Game {
     const q = this.quest(a); if (!q || !q.done) return null; if (q.sist && !LINJE[a].item.includes(val)) { this.emit('note', 'Välj en belöning först'); return null; } const i = q.sist && item(val); if (i && !this.rum(i)) { this.emit('note', 'Väskan är full. Gör plats för belöningen först.'); return null; }
     this.g.quest[a] = { i: this.g.quest[a].i + 1, n: 0, ...(q.sist ? {} : { ny: 1 }) }; this.g.guld += q.guld; if (i) this.linje(a, val); this.gain(q.xp); this.save(); this.emit('state'); return { ...q, sak1: i || null };
   }
-  rum(i) { return this.free() > 0 || this.platser(i).some(p => !this.g.gear[p]) || this.g.bag.some(x => x && item(x.id).typ === 'skrap'); }
+  rum(i) { return this.free() > 0 || this.platser(i).some(p => !this.g.gear[p]); }
   // Föremålet i slutet av en uppdragskedja, en gång per kedja. Den som gjort klart kedjan innan den gav något får det i efterhand.
   linje(a, val) { const L = this.g.linje ||= {}, i = LINJE[a].item.includes(val) && item(val); if (!i || L[a] || !this.rum(i)) return; L[a] = val; this.loot(i); return i; }
   // Det föremål man valde. Innan man kunde välja sparades bara en etta, och då var det alltid det första.
@@ -3349,8 +3303,8 @@ class Game {
   }
   // I Fånghålan får båda allt var för sig. Bossarnas byten tärnar man om, se Duo.
   halaFall(e) { if (e.add) return; const g = this.g, m = e.mob; g.total.kills++; g.seen[m.namn] = (g.seen[m.namn] || 0) + 1; g.guld += this.guld(m); if (!e.boss) this.roll(m.namn); const xp = this.xpAv(m.xp * HALA.xp * RULES.xpFactor(g.lvl, m.niva)); this.emit('ev', { type: 'xp', xp, u: e.id }); this.gain(xp); this.smatt(m); this.save(true); this.emit('state'); }
-  // förnödenheter och skräp som fienden bar på
-  smatt(m) { for (const [id, p] of Object.entries(EXTRA[m.namn] || {})) if (Math.random() < p) this.put(id); const J = THINGS.find(t => t.mob === m.namn); if (J && Math.random() < RULES.junkChance && this.put(J.id)) this.emit('note', 'Väskan är full'); }
+  // förnödenheter som fienden bar på
+  smatt(m) { for (const [id, p] of Object.entries(EXTRA[m.namn] || {})) if (Math.random() < p) this.put(id); }
   tur() { return (this.bar('t_dyrk') ? 1.3 : 1) * (1 + this.lyx('skatt') / 100); }
   roll(namn) { for (const i of dropsOf(namn)) if (!arTalis(i) && Math.random() < i.p * this.tur()) this.loot(i); }
   // Talismanen: fiendens egen, eller för sällsynta fiender någon av dem som hör till platsen
@@ -3358,8 +3312,8 @@ class Game {
   loot(i) {
     const g = this.g, G = g.gear, had = this.has(i.id); if (!i.stark && !g.own.includes(i.id)) g.own.push(i.id); 
     const tom = this.platser(i).find(p => !G[p]); if (!had && tom && this.farBara(i) && !(i.slot === 'skold' && this.gear.vapen?.tva)) { G[tom] = i.id; this.refresh(); this.emit('loot', { i, worn: true }); return; }
-    if (this.put(i.id)) { // fullt: skräp får lämna plats, annars säljs fyndet och går att köpa tillbaka
-      const j = g.bag.findIndex(x => x && item(x.id).typ === 'skrap'), v = worth(i); if (j >= 0) { g.guld += worth(item(g.bag[j].id)) * g.bag[j].n; g.bag[j] = { id: i.id, n: 1 }; } else { g.guld += v; this.tobuyback(i.id, 1, v); this.emit('note', `Väskan är full. ${i.namn} såldes för ${v} guld`); return; }
+    if (this.put(i.id)) { // fullt: fyndet säljs och går att köpa tillbaka
+      const v = worth(i); g.guld += v; this.tobuyback(i.id, 1, v); this.emit('note', `Väskan är full. ${i.namn} såldes för ${v} guld`); return;
     }
     if (!had) this.found.unshift(i.id); this.emit('loot', { i });
   }
@@ -3411,6 +3365,7 @@ const ICON = {
   blodfrossa: svg(`<path fill="currentColor" d="M16 2c6 9 9 13 9 18a9 9 0 01-18 0c0-5 3-9 9-18z"/><path fill="none" stroke="#1d1518" stroke-width="2.2" stroke-linecap="round" d="M12 20c0 3 2 5 4 5"/>`),
   vedergallning: svg(`<path fill="currentColor" d="M16 1l3 5 6-2-1 6 6 2-4 5 4 5-6 2 1 6-6-2-3 4-3-4-6 2 1-6-6-2 4-5-4-5 6-2-1-6 6 2z"/><circle cx="16" cy="16" r="5" fill="#1d1518"/>`),
   raseri: svg(`<path fill="currentColor" d="M17 1c1 7 9 9 9 18a10 10 0 01-20 1c0-5 3-7 4-11 2 2 3 3 3 5 3-3 4-7 4-13z"/>`),
+  tyst: svg(`<path fill="currentColor" d="M3 12l5-1 9-7v24l-9-7-5-1z"/><path ${ln} d="M21 11l9 10M30 11l-9 10"/>`),
   taunt: svg(`<path fill="currentColor" d="M3 11l5-1 9-7v26l-9-7-5-1z"/><path ${ln} d="M22 9l7-4M23 16h8M22 23l7 4"/>`),
   vapen: svg(`<path fill="currentColor" d="M28 3l-2 8-13 12-4-4L21 6z"/><path ${ln} d="M6 17l9 9M10 22l-6 6"/>`), yxa: svg(`<path fill="currentColor" d="M13 5c6-4 13-1 15 6-4-1-7 1-9 6-5-2-8-6-6-12z"/><path ${ln} d="M18 11L4 28"/>`),
   dolk: svg(`<path fill="currentColor" d="M27 4l-3 9-9 7-3-3 6-9z"/><path ${ln} d="M10 15l7 7M13 19l-7 8"/>`), skold: svg(`<path fill="currentColor" d="M5 5l11-3 11 3v11c0 7-5 11-11 14C10 27 5 23 5 16z"/>`), hjalm: svg(`<path fill="currentColor" d="M5 17C5 8 10 3 16 3s11 5 11 14v9l-7 3v-9h-3v-4h8v-1H7v1h6v13l-8-3z"/>`),
@@ -3424,7 +3379,7 @@ Object.assign(ICON, {
   talisman: svg(`<path ${ln} d="M10 2c1 5 3 7 6 8 3-1 5-3 6-8"/><circle cx="16" cy="20" r="9.500" ${ln}/><path fill="currentColor" d="M16 13l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>`),
   hem: svg(`<path fill="currentColor" d="M16 2l11 8-3 15-8 5-8-5L5 10z"/><path fill="none" stroke="#2a4a78" stroke-width="2.4" stroke-linecap="round" d="M16 20a4 4 0 114-4c0 4-4 7-8 5s-5-7-2-11 9-4 12-1"/>`), mat: svg(`<path fill="currentColor" d="M3 18C3 10 10 6 17 6s12 4 12 10c0 7-6 10-14 10S3 24 3 18z"/><path fill="none" stroke="#7a4a1c" stroke-width="2.2" stroke-linecap="round" d="M10 12l3 5M16 10l3 5M22 11l2 4"/>`),
   dryck: svg(`<path fill="currentColor" d="M12 3h8v3h-1v6c5 2 7 5 7 9 0 5-4 8-10 8S6 26 6 21c0-4 2-7 7-9V6h-1z"/><path fill="#e02c44" d="M9 20c4-2 9 2 14 0 0 4-2 6-7 6s-7-2-7-6z"/>`), vaska: svg(`<path fill="currentColor" d="M10 9c0-8 12-8 12 0h3l3 16c0 3-2 4-4 4H8c-2 0-4-1-4-4L7 9zm3 0h6c0-4-6-4-6 0z"/><path fill="none" stroke="#5a3618" stroke-width="2" d="M7 16h18"/><circle cx="16" cy="18" r="2.4" fill="#5a3618"/>`),
-  kista: svg(`<path fill="currentColor" d="M3 14C3 7 7 4 11 4h10c4 0 8 3 8 10v2H3zM3 18h10v3c0 4 6 4 6 0v-3h10v9H3z"/><path fill="currentColor" d="M14.500 17h3v5h-3z"/>`), ros: svg(`<path fill="currentColor" d="M16 1l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path fill="#3a2616" d="M16 1v15H1l11-4zM16 31V16h15l-11 4z" opacity=".55"/>`), pals: svg(`<path fill="currentColor" d="M9 3l7 3 7-3 1 7 5 4-4 4 1 8-7 1-3 4-3-4-7-1 1-8-4-4 5-4z"/>`), fjader: svg(`<path fill="currentColor" d="M28 3C15 4 7 11 7 21l-4 7 2 1 4-6c11 0 17-8 19-20z"/><path fill="none" stroke="#4a4038" stroke-width="1.6" d="M8 23L22 9"/>`), ben: svg(`<path fill="currentColor" d="M22 3a4 4 0 013 4 4 4 0 11-2 6L12 24a4 4 0 11-6 2 4 4 0 112-6L19 9a4 4 0 013-6z"/>`), svamp: svg(`<path fill="currentColor" d="M3 17C3 8 9 4 16 4s13 4 13 13c-4 2-22 2-26 0z"/><path fill="currentColor" d="M13 20h6l1 9h-8z" opacity=".75"/><circle cx="11" cy="11" r="2" fill="#4a4038"/><circle cx="19" cy="9" r="2.4" fill="#4a4038"/>`), trad: svg(`<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M5 8c8-8 20 0 14 8s-14 0-6-5 20 6 12 13-16 3-18-1"/>`), kvist: svg(`<path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M5 28L25 5M14 18l-7-5M17 14l9 1M20 11l-3-7"/>`),
+  kista: svg(`<path fill="currentColor" d="M3 14C3 7 7 4 11 4h10c4 0 8 3 8 10v2H3zM3 18h10v3c0 4 6 4 6 0v-3h10v9H3z"/><path fill="currentColor" d="M14.500 17h3v5h-3z"/>`), ros: svg(`<path fill="currentColor" d="M16 1l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path fill="#3a2616" d="M16 1v15H1l11-4zM16 31V16h15l-11 4z" opacity=".55"/>`), 
   skuggbult: svg(`<circle cx="20" cy="12" r="8" fill="currentColor"/><path ${ln} d="M12 17l-8 11M15 20l-5 9M10 13L3 21"/>`), forfall: svg(`<path fill="currentColor" d="M16 2c5 6 10 9 10 16a10 10 0 01-20 0C6 11 11 8 16 2z"/><circle cx="12" cy="17" r="2.600" fill="#1d1022"/><circle cx="20" cy="15" r="2" fill="#1d1022"/><circle cx="17" cy="22" r="2.200" fill="#1d1022"/>`), plaga: svg(`<path fill="currentColor" fill-rule="evenodd" d="M2 16C7 8 11 6 16 6s9 2 14 10c-5 8-9 10-14 10S7 24 2 16zm14-6a6 6 0 100 12 6 6 0 000-12z"/><circle cx="16" cy="16" r="3" fill="currentColor"/>`),
   livstapp: svg(`<path fill="currentColor" d="M16 28C4 20 3 13 5 9c2-5 9-5 11 0 2-5 9-5 11 0 2 4 1 11-11 19z"/><path fill="none" stroke="#1d1022" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="M16 11v10M12 17l4 4 4-4"/>`), antand: svg(`<path fill="currentColor" d="M17 1c1 7 9 9 9 18a10 10 0 01-20 1c0-5 3-7 4-11 2 2 3 3 3 5 3-3 4-7 4-13z"/><circle cx="16" cy="21" r="3.500" fill="#5a1408"/>`), skrack: svg(`<path fill="currentColor" fill-rule="evenodd" d="M16 2c7 0 11 5 11 13v14l-4-3-4 3-3-3-3 3-4-3-4 3V15C5 7 9 2 16 2zm-4 9a2.500 3 0 100 6 2.500 3 0 000-6zm8 0a2.500 3 0 100 6 2.500 3 0 000-6zm-4 8a3 3.500 0 100 5 3 3.500 0 000-5z"/>`),
   livsstold: svg(`<path fill="currentColor" d="M23 3c4 6 6 8 6 12a6 6 0 01-12 0c0-4 2-6 6-12z"/><path ${ln} d="M15 19c-3 4-7 5-12 5M8 18l-5 6 6 5"/>`), eldregn: svg(`<path fill="currentColor" d="M8 2c3 5 5 6 5 10a5 5 0 01-10 0c0-4 2-5 5-10zM23 5c3 5 5 6 5 10a5 5 0 01-10 0c0-4 2-5 5-10zM13 17c2 4 4 5 4 8a4 4 0 01-8 0c0-3 2-4 4-8z"/>`), skuggbranna: svg(`<path fill="currentColor" d="M19 1L6 18h8l-3 13 15-19h-9z"/>`), morkbradska: svg(`<circle cx="16" cy="17" r="11" ${ln}/><path ${ln} d="M16 10v7l5 3M12 2h8"/>`),
@@ -3446,7 +3401,7 @@ Object.assign(ICON, {
   demon: svg(`<path fill="currentColor" fill-rule="evenodd" d="M5 2c0 5 2 7 5 8 4-2 8-2 12 0 3-1 5-3 5-8 3 6 2 11-1 14 0 8-5 14-10 14S6 24 6 16C3 13 2 8 5 2zm5 14l5 3-1 3-4-2zm12 0l-5 3 1 3 4-2zM12 25h8l-4 2z"/>`),
   gift: svg(`<path fill="currentColor" d="M16 2c6 8 9 12 9 17a9 9 0 01-18 0c0-5 3-9 9-17z"/><path ${ln} stroke="#12300a" d="M12 17l3 3m0-3l-3 3m6-3l3 3m0-3l-3 3M13 24h6"/>`), kyla: svg(`<path ${ln} d="M16 3v26M5 9l22 14M27 9L5 23M12 5l4 4 4-4M12 27l4-4 4 4"/>`),
   brand: svg(`<path fill="currentColor" d="M17 1c1 7 9 9 9 18a10 10 0 01-20 1c0-5 3-7 4-11 2 2 3 3 3 5 3-3 4-7 4-13z"/>`), vrede: svg(`<path ${ln} d="M5 8l8 5M27 8l-8 5M8 25c2-5 14-5 16 0M11 17v2M21 17v2"/>`), hets: svg(`<path ${ln} d="M16 28V6M8 13l8-8 8 8M8 21l8-8 8 8"/>`), skoldad: svg(`<path fill="currentColor" d="M16 2l12 4c0 12-4 19-12 24C8 25 4 18 4 6z"/>`),
-  klo: svg(`<path fill="currentColor" d="M24 3c4 10-1 23-16 26 6-6 6-10 5-15C12 8 17 3 24 3z"/>`), mynt: svg(`<ellipse cx="13" cy="20" rx="10" ry="7" fill="currentColor"/><ellipse cx="13" cy="18" rx="6" ry="3.6" fill="#4a4038"/><circle cx="23" cy="10" r="6" fill="currentColor"/><circle cx="23" cy="10" r="2.6" fill="#4a4038"/>`), sten: svg(`<path fill="currentColor" d="M4 21l5-12 10-4 9 9-2 11-13 4z"/><path fill="none" stroke="#4a4038" stroke-width="2" d="M9 9l6 8 13-3M15 17l-2 12"/>`), bok: svg(`<path fill="currentColor" d="M5 4h18a4 4 0 014 4v20H9a4 4 0 01-4-4z"/><path fill="none" stroke="#4a4038" stroke-width="2" d="M6 24h20M12 10h9M12 15h9"/>`),
+  bok: svg(`<path fill="currentColor" d="M5 4h18a4 4 0 014 4v20H9a4 4 0 01-4-4z"/><path fill="none" stroke="#4a4038" stroke-width="2" d="M6 24h20M12 10h9M12 15h9"/>`),
   pulla: svg(`<circle cx="9" cy="8" r="4" fill="currentColor"/><circle cx="23" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M3 20c0-8 12-8 12 0zM17 20c0-8 12-8 12 0z"/><path ${ln} d="M16 22v8M11 26l5 5 5-5"/>`),
   klyvning: svg(`<path fill="currentColor" d="M2 21C6 7 19 2 30 8c-9 0-17 5-20 16z"/><path ${ln} d="M15 27l3-6M21 26l2-7M27 24l1-7"/>`), markslag: svg(`<path fill="currentColor" d="M12 2h8v9h5l-9 9-9-9h5z"/><path ${ln} d="M3 21c3 7 23 7 26 0M8 28h1M16 30h1M24 28h1"/>`), virvelvind: svg(`<path ${ln} d="M27 9C22 1 7 3 5 13c-1 8 7 14 14 11 6-2 7-10 1-12-4-1-7 2-6 5"/><path fill="currentColor" d="M30 3l-1 10-9-3z"/>`),
   boss: svg('<path fill="currentColor" fill-rule="evenodd" d="M4 3l6 5 6-6 6 6 6-5-2 9H6zM7 14h18v7l-4 3v5h-3v-3h-4v3h-3v-5l-4-3zm3 3v4h4v-4zm8 0v4h4v-4z"/>'),
@@ -3455,13 +3410,13 @@ Object.assign(ICON, {
   vila: svg(`<path fill="currentColor" d="M17 2c1 6 7 8 7 14a8 8 0 01-16 0c0-4 2-5 3-8 2 1 3 3 3 4 2-3 3-6 3-10z"/><path ${ln} d="M5 29l22-5M27 29L5 24"/>`), upp: svg(`<path ${ln} d="M16 28V5M7 14l9-9 9 9"/>`),
 });
 // Målade ikoner: en bild med alla på, gjord av verktyg/ikoner.js. Klassen a-namn visar rätt ruta och döljer den enkla symbolen.
-const ORD = 'hjaltehugg krosshugg klyvning rivsar stridsrop skoldslag markslag avrattning virvelvind blodfrossa vedergallning raseri askslag titanhugg skuggbult forfall plaga livstapp antand skrack livsstold eldregn skuggbranna morkbradska skord skuggvag demon korshugg domslut dom heligtljus rhammare helgadmark vhammare gstorm shammare himmelsfall gskold hskold vingar sjuk yr mat vila gift kyla brand vrede hets skoldad brost fly vand dryck pulla byt taunt'.split(' ');
+const ORD = 'hjaltehugg krosshugg klyvning rivsar stridsrop skoldslag markslag avrattning virvelvind blodfrossa vedergallning raseri askslag titanhugg skuggbult forfall plaga livstapp antand skrack livsstold eldregn skuggbranna morkbradska skord skuggvag demon korshugg domslut dom heligtljus rhammare helgadmark vhammare gstorm shammare himmelsfall gskold hskold vingar sjuk yr mat vila gift kyla brand vrede hets skoldad brost fly vand dryck pulla byt taunt tyst'.split(' ');
 { const n = Math.ceil(ORD.length / 8), e = document.createElement('style'); e.textContent = ORD.map((k, i) => `.a-${k}{background:#1a0f0a url(icons/abilities.webp) ${i % 8 / 7 * 100}% ${(i / 8 | 0) / (n - 1) * 100}%/800% ${n * 100}%!important}.a-${k}>svg{display:none!important}`).join(''); document.head.append(e); }
 // Föremålens bilder, gjorda av verktyg/foremal.js (kör om den när ett föremål läggs till eller byter utseende). En bild är 16 rutor bred. Klassernas egna varianter ligger i egna filer.
 const BILD = { alla: [...THINGS, ...ITEMS].map(i => i.id), hax: ITEMS.filter(i => { const j = HXI.get(i.id); return (j.wt && j.wt !== 'dolk') || ['skold', 'brost'].includes(i.slot) || ['c', 'hd', 'k'].some(q => i[q] !== j[q]); }).map(i => i.id), pala: [...PAI.keys()] };
 const siluett = i => i.typ ? ICON[i.ik || i.typ] : i.wt && i.wt !== 'dolk' ? ICON[i.wt] : i.wt ? ICON.dolk : KL.id === 'hax' && i.slot === 'skold' ? ICON.bok : i.slot === 'vapen' ? (i.tva ? ICON.yxa : i.int < 2 ? ICON.dolk : ICON.vapen) : ICON[i.slot];
 const icoOf = i => { const id = i.bas || i.id, k = BILD[KL.id]?.includes(id) ? KL.id : 'alla', n = BILD[k].indexOf(id), h = Math.ceil(BILD[k].length / 16); return n < 0 ? siluett(i) : `<u class="mal" style="background:url(icons/items_${k}.webp) ${n % 16 / 15 * 100}% ${h > 1 ? (n / 16 | 0) / (h - 1) * 100 : 0}%/1600% ${h * 100}%"></u>`; };
-const qc = q => 'q-' + { 'Skräp': 'j', Vanlig: 'v', Ovanlig: 'o', 'Sällsynt': 's', Episk: 'e', Unik: 'u' }[q];
+const qc = q => 'q-' + { Vanlig: 'v', Ovanlig: 'o', 'Sällsynt': 's', Episk: 'e', Unik: 'u' }[q];
 const DESC = {
   hjaltehugg: l => `Ett kraftigt hugg för ${Math.round(rankOf('hjaltehugg', l)[1] * 100)} % abilityskada, utöver dina vanliga slag.`,
   krosshugg: l => { const r = rankOf('krosshugg', l); return `Ett tungt slag för ${Math.round(r[1] * 100)} % abilityskada. Ignorerar ${Math.round(100 - r[2] * 100)} % av rustningen.`; }, klyvning: 'Träffar upp till tre fiender för 95 % abilityskada. Autocast väntar tills minst två är framme.', markslag: 'Träffar alla för 50 % abilityskada plus lite till från styrka. Fienderna slår 35 % långsammare i 8 s. Är fler än fyra framme delar de på skadan. Autocast väntar tills minst två är framme.', virvelvind: 'Snurrar och träffar alla fiender för 110 % abilityskada. Är fler än fyra framme delar de på skadan. Autocast väntar tills minst två är framme.',
@@ -3493,7 +3448,7 @@ const UNIK = { horn: 'Blödning kan krita', malm: 'Varje träff du tar skadar fi
 const UNIKP = { horn: 'Helgad mark kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Vredens hammare fungerar från 40 % liv', kung: 'Block läker 1,5 % av ditt liv, högst en gång i sekunden', ...UNIKA };
 const UNIKH = { horn: 'Skada över tid kan krita', malm: 'Varje träff du tar skadar fienden med 5 % av din rustning', fjader: 'Skuggbränna fungerar från 40 % liv', kung: 'Skuggbult läker 1,5 % av ditt liv', ...UNIKA };
 // vad en fiende kan, till kartans bestiarium
-const kanText = m => { const f = 'Avbryt med ' + MANUAL.namn; return [...new Set((KAN[m.namn] || []).map(K => ({ bolt: `Kastar ${K.namn}. ${f}`, hela: K.sj ? `Läker sig själv. ${f}` : `Läker andra. ${f}, eller ta den först`, skold: 'Skapar en sköld som suger upp skada', hets: `Får alla att slå hårdare. ${f}`, kyla: `Skadar dig och kyler ner dig så att allt går långsammare. ${f}`, gift: K.ik === 'brand' ? 'Kan sätta eld på dig' : 'Kan förgifta dig', kalla: 'Ropar på hjälp', vrede: 'Blir rasande när den är svårt skadad' })[K.t]))].join('. '); };
+const kanText = m => { const f = 'Avbryt med ' + MANUAL.namn; return [...new Set((KAN[m.namn] || []).map(K => ({ bolt: K.cc ? `Kan ${{ bedovad: 'bedöva', skrack: 'skrämma', tyst: 'tysta' }[K.cc]} dig med ${K.namn}. ${f}` : `Kastar ${K.namn}. ${f}`, hela: K.sj ? `Läker sig själv. ${f}` : `Läker andra. ${f}, eller ta den först`, skold: 'Skapar en sköld som suger upp skada', hets: `Får alla att slå hårdare. ${f}`, kyla: `Skadar dig och kyler ner dig så att allt går långsammare. ${f}`, gift: K.ik === 'brand' ? 'Kan sätta eld på dig' : 'Kan förgifta dig', kalla: 'Ropar på hjälp', vrede: 'Blir rasande när den är svårt skadad' })[K.t]))].join('. '); };
 const TRAIT = m => isHax() ? m.int <= 1.5 ? 'Många snabba slag som stör dina formler' : m.rust >= 150 ? 'Tung rustning, men skuggor går rakt igenom' : m.dmg / m.int > m.niva * 1.5 ? 'Slår hårt, håll den borta' : 'Inget särskilt' : m.rust >= 150 ? isPala() ? 'Tung rustning, men heligt ljus går rakt igenom' : 'Tung rustning, blöder knappt' : m.blod >= 2 && !isPala() ? 'Blöder kraftigt' : m.int <= 1.5 ? 'Många snabba slag' : 'Inget särskilt';
 
 
@@ -3543,7 +3498,7 @@ function drawStrid() {
   $('#rate').textContent = g.grotta ? '' : r ? `${nf(r.xp)} XP och ${nf(r.guld)} guld per timme här` : 'Mäter hur bra platsen ger …';
 }
 const sq = i => 'c-' + qc(i.kval).slice(2), slot = (at, x, ph = '', cls = '') => { const i = x && item(x.id); return `<button class="sl ${cls}${i ? ' has ' + sq(i) : ''}${i && G.found.includes(i.id) && at.startsWith('bag') ? ' new' : ''}" data-sl="${at}" aria-label="${i ? i.namn + (x.n > 1 ? ', ' + x.n + ' stycken' : '') : ph ? 'Tom plats: ' + (SLOTS[ph] ? slotNamn(ph) : 'Väska') : 'Tom plats'}">${i ? icoOf(i) : ph && ICON[ph === 'ring2' ? 'ring' : ph.k || ph] || ''}${x?.n > 1 ? `<b>${x.n}</b>` : ''}${i && /^(bag|kista)/.test(at) && i.slot && G.farBara(i) && G.battre(i) ? '<q aria-label="Bättre än det du bär"></q>' : ''}</button>`; };
-function bagHtml(sell) { const g = G.g, j = G.junk(); return `<div class="bagbox"><header><h3>Ryggsäck</h3><small class="mut">${g.bag.length - G.free()}/${g.bag.length}</small>${sell ? `<button data-do="junk" ${j ? '' : 'disabled'}>Sälj skräp${j ? ` (${nf(j)})` : ''}</button>` : ''}<button class="ghost" data-do="sort">Sortera</button></header><div class="grid">${g.bag.map((x, i) => slot('bag:' + i, x)).join('')}</div><footer>${BAGS.map(b => slot('pack:' + b.id, g.bags.includes(b.id) ? { id: b.id } : null, 'vaska')).join('')}<span class="gold">${nf(g.guld)}</span></footer></div>`; }
+function bagHtml() { const g = G.g; return `<div class="bagbox"><header><h3>Ryggsäck</h3><small class="mut">${g.bag.length - G.free()}/${g.bag.length}</small><button class="ghost" data-do="sort">Sortera</button></header><div class="grid">${g.bag.map((x, i) => slot('bag:' + i, x)).join('')}</div><footer>${BAGS.map(b => slot('pack:' + b.id, g.bags.includes(b.id) ? { id: b.id } : null, 'vaska')).join('')}<span class="gold">${nf(g.guld)}</span></footer></div>`; }
 let hold = false, stale = false, dragged = false, tipAt = 0; // väskan ritas inte om medan ett finger ligger på den
 const statLista = s => [['hp', 'Liv', nf(s.hp)], ...(isHax() ? [['sp', 'Trolldom', kd(s.sp)], ['mana', 'Mana', nf(s.mana)], ['krit', 'Krit', kd(s.krit) + ' %'], ['rust', 'Rustning', nf(s.rust)], ['hast', 'Fart', kd(s.hast) + ' %']] : [['swing', 'Slagskada', nf(s.swing)], ['norm', 'Abilityskada', nf(s.norm)], ['int', 'Slår var', kd(s.int / (1 + s.hast / 100), 2) + ' s'], ['krit', 'Krit', kd(s.krit) + ' %'], ['rust', 'Rustning', nf(s.rust)], ['block', 'Block', nf(s.block)]])];
 // Rutan som förklarar ett värde: vad det gör, vad det betyder just nu och vad det kommer ifrån
@@ -3573,7 +3528,7 @@ const dollCv = document.createElement('canvas'); dollCv.width = 570; dollCv.heig
 
 /* ---------- föremålsruta ---------- */
 let tip = null, shopTab = 'kop';
-const TYP = { skrap: 'Skräp', mat: 'Mat', dryck: 'Dryck', elixir: 'Elixir', vaska: 'Väska', hem: 'Särskilt' }, coin = n => `<span class="gold">${nf(n)}</span>`, shopOn = () => $('#shop').open, kistOn = () => $('#kista').open;
+const TYP = { mat: 'Mat', dryck: 'Dryck', elixir: 'Elixir', vaska: 'Väska', hem: 'Särskilt' }, coin = n => `<span class="gold">${nf(n)}</span>`, shopOn = () => $('#shop').open, kistOn = () => $('#kista').open;
 const at = ([f, k]) => f === 'bag' ? G.g.bag[k] : f === 'gear' ? G.g.gear[k] && { id: G.g.gear[k], n: 1 } : f === 'back' ? G.g.back[k] : f === 'kista' ? lasKista()[k] : { id: k, n: 1 };
 function openTip(ref) { const x = at(ref); if (!x) return; tip = { ref, id: x.id }; G.found = G.found.filter(f => f !== x.id); drawTip(); if (tip && !$('#tip').open) { $('#tip').showModal(); tipAt = performance.now(); } redraw0(); drawIf('strid'); }
 function closeTip() { tip = null; if ($('#tip').open) $('#tip').close(); }
@@ -3613,7 +3568,7 @@ function drawShop() {
 // Sälja mycket på en gång: tryck markerar, knapparna markerar en hel sort. Det som är bättre än det du bär markeras aldrig av knapparna.
 const mark = new Set(); let sista = -1, brytSalj = false;
 const saljbar = k => { const x = G.g.bag[k]; return x && worth(item(x.id)) > 0 ? item(x.id) : null; };
-const SORT = { skrap: ['Skräp', i => i.typ === 'skrap'], v: ['Vanliga', i => i.slot && i.kval === 'Vanlig'], o: ['Ovanliga', i => i.slot && i.kval === 'Ovanlig'], s: ['Sällsynta', i => i.slot && i.kval === 'Sällsynt'], e: ['Episka', i => i.slot && i.kval === 'Episk'], alla: ['All utrustning', i => i.slot && i.kval !== 'Unik'] };
+const SORT = { v: ['Vanliga', i => i.slot && i.kval === 'Vanlig'], o: ['Ovanliga', i => i.slot && i.kval === 'Ovanlig'], s: ['Sällsynta', i => i.slot && i.kval === 'Sällsynt'], e: ['Episka', i => i.slot && i.kval === 'Episk'], alla: ['All utrustning', i => i.slot && i.kval !== 'Unik'] };
 const sortL = k => G.g.bag.map((_, n) => n).filter(n => { const i = saljbar(n); return i && SORT[k][1](i) && !(i.slot && G.battre(i)); });
 function saljHtml() {
   const g = G.g; for (const k of mark) if (!saljbar(k)) mark.delete(k); let n = 0, sum = 0; for (const k of mark) { const x = g.bag[k]; n += x.n; sum += worth(item(x.id)) * x.n; }
@@ -3624,11 +3579,11 @@ function saljHtml() {
 }
 function saljMark() { const L = [...mark], ep = L.some(k => { const i = saljbar(k); return i && (i.kval === 'Episk' || i.kval === 'Unik' || (i.slot && G.battre(i))); }); if (ep && !brytSalj) { brytSalj = true; $('[data-do=saljmark]').textContent = 'Säker? Episkt, unikt eller bättre än det du bär'; return; } brytSalj = false; mark.clear(); sista = -1; const r = G.sellMany(L); if (r?.n) toast(`Sålde ${r.n} ${r.n === 1 ? 'sak' : 'saker'} för ${nf(r.sum)} guld`, 'quest'); }
 function act(k) { // knapparna i föremålsrutan, väskan och hos handlaren
-  if (k === 'close') return closeTip(); if (k === 'shut') return $('#shop').close(); if (k === 'kista') return openKista(); if (k === 'kshut') return $('#kista').close(); if (k === 'ksort') return G.sort(true); if (k === 'sort') { mark.clear(); sista = -1; return G.sort(); } if (k === 'saljmark') return saljMark(); if (k === 'alltback') return G.buyback0(); if (k === 'visa') return openTip(['bag', sista]); if (k === 'junk') return G.sellJunk(); if (k === 'shop') return openShop(); if (k === 'nyupp') { G.nyUpp(); show('abil'); if (abTab !== 'abil') abTab = 'abil'; drawAbil(); $('#p-abil').scrollTop = 0; return; } if (k === 'namnupp') return namnModal(); if (k === 'bortupp') { if (!uppSure) uppSure = true; else { uppSure = false; G.bortUpp(); } return drawAbil(); } if (!tip) return; const [, i] = tip.ref, id = tip.id;
+  if (k === 'close') return closeTip(); if (k === 'shut') return $('#shop').close(); if (k === 'kista') return openKista(); if (k === 'kshut') return $('#kista').close(); if (k === 'ksort') return G.sort(true); if (k === 'sort') { mark.clear(); sista = -1; return G.sort(); } if (k === 'saljmark') return saljMark(); if (k === 'alltback') return G.buyback0(); if (k === 'visa') return openTip(['bag', sista]); if (k === 'shop') return openShop(); if (k === 'nyupp') { G.nyUpp(); show('abil'); if (abTab !== 'abil') abTab = 'abil'; drawAbil(); $('#p-abil').scrollTop = 0; return; } if (k === 'namnupp') return namnModal(); if (k === 'bortupp') { if (!uppSure) uppSure = true; else { uppSure = false; G.bortUpp(); } return drawAbil(); } if (!tip) return; const [, i] = tip.ref, id = tip.id;
   if (k === 'toss' && !tip.sure) { tip.sure = 1; return drawTip(); } closeTip();
   if (k === 'sell') G.sell(+i); else if (k === 'i' || k === 'ur') G.kistflytt(+i, id, k === 'ur'); else if (k === 'wear') G.equip(id, +i); else if (k === 'use') G.use(id); else if (k === 'toss') G.toss(+i); else if (k === 'off') G.unequip(i); else if (k === 'buy') { if (G.buy(id)) toast(item(id).namn, qc(item(id).kval)); } else if (k === 'back') G.buyback(+i);
 }
-const quick = ref => { const [f, k] = ref, x = at(ref); if (!x) return; const i = item(x.id); if (f === 'kista') G.kistflytt(+k, x.id, true); else if (f === 'bag') { if (shopOn()) G.sell(+k); else if (kistOn()) G.kistflytt(+k, x.id); else if (i.slot) G.equip(i.id, +k); else if (i.typ !== 'skrap') G.use(i.id); } else if (f === 'gear') G.unequip(k); else if (f === 'shop') G.buy(k); else if (f === 'back') G.buyback(+k); };
+const quick = ref => { const [f, k] = ref, x = at(ref); if (!x) return; const i = item(x.id); if (f === 'kista') G.kistflytt(+k, x.id, true); else if (f === 'bag') { if (shopOn()) G.sell(+k); else if (kistOn()) G.kistflytt(+k, x.id); else if (i.slot) G.equip(i.id, +k); else G.use(i.id); } else if (f === 'gear') G.unequip(k); else if (f === 'shop') G.buy(k); else if (f === 'back') G.buyback(+k); };
 let abTab = 'abil', talT = 0, talSure = false;
 function drawTal() {
   const g = G.g, L = TALANG[KL.id], free = G.talFree(), T = L[talT], n = G.talIn(T), kst = RULES.talKost(g.lvl);
@@ -3765,9 +3720,10 @@ function framme() {
   G.g.mott[z] = 1; if (q && !G.g.quest[z]) { G.g.quest[z] = { i: 0, n: 0, ny: 1 }; redraw(); } G.save(); if (q && !upptagen) questModal(G.quest(), `<p style="margin-bottom:12px">${zone(z).text}</p>`);
 }
 function boot(save, ms, kl) {
-  duo?.lamna(); stage.clear(); reg = null; for (const k in sel) delete sel[k]; G = new Game(save, kl); mem(AKTIV, KL.id); G.on = { ev: e => stage.event(e, G.next), foe: () => drawIf('strid'), state: () => redraw(), level: a => { stage.ring('#ffe0a0', 'h'); if (a.length) $('[data-t=abil] u').hidden = false; const n = [...a.map(k => ABILITIES[k].namn), ...(G.g.lvl === MANUAL.niva ? [MANUAL.namn] : []), ...(isHax() && G.g.lvl === RULES.petLvl ? ['att frammana en demon'] : [])]; levelUp(G.g.lvl, n); tornNytt(3800); }, tornklar: x => { tnV = 0; tornKlarModal(x); }, mast: n => { stage.ring('#ffe0a0', 'h'); toast(`Mästarnivå ${n}: +1 % liv och skada`, 'quest'); }, questdone: q => { ding('Uppdrag klart', q.h, 2600); stage.ring('#ffd35a', 'h'); }, loot: ({ i, worn }) => { if (!arTalis(i)) return toast(i.namn, qc(i.kval)); stage.ring('#ffb04c', 'h'); ding(i.namn, `Unik talisman${worn ? '. Du bär den nu' : ' i väskan'}`, 4200, 1, 'unik'); }, note: t => toast(t), flyr: () => show('strid'), framme, auto: autoModal, modal: m => modal(m.h, `<p>${m.p}</p>`) };
+  duo?.lamna(); stage.clear(); reg = null; for (const k in sel) delete sel[k]; G = new Game(save, kl); if (G.skrap) G.save(); mem(AKTIV, KL.id); G.on = { ev: e => stage.event(e, G.next), foe: () => drawIf('strid'), state: () => redraw(), level: a => { stage.ring('#ffe0a0', 'h'); if (a.length) $('[data-t=abil] u').hidden = false; const n = [...a.map(k => ABILITIES[k].namn), ...(G.g.lvl === MANUAL.niva ? [MANUAL.namn] : []), ...(isHax() && G.g.lvl === RULES.petLvl ? ['att frammana en demon'] : [])]; levelUp(G.g.lvl, n); tornNytt(3800); }, tornklar: x => { tnV = 0; tornKlarModal(x); }, mast: n => { stage.ring('#ffe0a0', 'h'); toast(`Mästarnivå ${n}: +1 % liv och skada`, 'quest'); }, questdone: q => { ding('Uppdrag klart', q.h, 2600); stage.ring('#ffd35a', 'h'); }, loot: ({ i, worn }) => { if (!arTalis(i)) return toast(i.namn, qc(i.kval)); stage.ring('#ffb04c', 'h'); ding(i.namn, `Unik talisman${worn ? '. Du bär den nu' : ' i väskan'}`, 4200, 1, 'unik'); }, note: t => toast(t), flyr: () => show('strid'), framme, auto: autoModal, modal: m => modal(m.h, `<p>${m.p}</p>`) };
   if (save && ms) G.away(ms); if (G.nyTal && G.talFree()) { G.nyTal = false; modal('Talanger', `<p>Du får din första talangpoäng på nivå ${RULES.talLvl}, sedan en för varje ny nivå. Du har <strong>${G.talFree()}</strong> att lägga ut.</p><p class="mut" style="margin-top:8px">Du hittar dem under Abilities, Talanger. Där väljer du mellan tre inriktningar. Mot guld går det att göra om.</p>`, 'Bra'); G.save(); }
   redraw(true); show(tab); if (!save) questModal(G.quest()); if (save && G.skuld().length) skuldModal(); if (G.refund) { modal('Uppgraderingar borttagna', `<p>Det går inte längre att uppgradera utrustning med guld. Du har fått tillbaka ${nf(G.refund)} guld för det du hade uppgraderat.</p>`); G.refund = 0; G.save(); }
+  if (G.skrap) { modal('Skräpet är borta', `<p>Fienderna bär inte längre på skräp. Det du hade i väskan och i kistan har blivit ${nf(G.skrap)} guld.</p>`); G.skrap = 0; G.save(); }
   if (G.avtaget.length) { toast(`${G.avtaget.length === 1 ? item(G.avtaget[0]).namn + ' kräver' : G.avtaget.length + ' föremål kräver'} högre nivå och ligger i väskan`); G.avtaget = []; G.save(); }
   tnV = 0; tornNytt(1500);
 }
@@ -3962,13 +3918,13 @@ function bars() {
   // alla fiender när de är fler än en: tryck för att byta mål. Prickarna visar vad som ligger på dem.
   const L = f && f.foes.length > 1 ? f.foes : [], ak = L.map(e => e.id + (f.t < e.at && !f.can(e) ? '~' : '') + (e === f.cur ? '*' : '') + (e.cast ? 'c' : '') + Object.keys(e.dots) + (e.bleed ? 'b' : '') + (e.mal ?? '')).join(); if (ak !== addK) { addK = ak; $('#adds').innerHTML = L.map(e => `<button data-aim="${e.id}" class="${f.can(e) ? '' : 'come'}${G.duo && e.mal != null ? e.mal === G.duo.me ? ' pamig' : ' pavan' : ''}${e.rare ? ' rare' : ''}${e.cast ? ' kastar' : ''}${e.mob.namn.length > 12 ? ' lang' : ''}" aria-pressed="${e === f.cur}" aria-label="${e === f.cur ? 'Ditt mål: ' : 'Byt mål till '}${e.mob.namn}"><i></i><span>${e.mob.namn}</span><em>${[...Object.keys(e.dots), ...(e.bleed ? ['rivsar'] : [])].map(k => `<u class="a-${k}"></u>`).join('')}</em></button>`).join(''); } L.forEach((e, i) => $('#adds').children[i].firstChild.style.transform = `scaleX(${cl(e.ehp / e.mob.hp)})`);
   { const n = f && !f.run ? f.foes.filter(f.can).length : 0, b = $('#swap'); if (b.hidden !== n < 2) b.hidden = n < 2; }
-  { const c = f?.casting, e = $('#castb'); if (e.hidden !== !c) e.hidden = !c; if (c) { const p = cl((f.t + Math.min(acc, .1) - c.t0) / (c.end - c.t0)); e.querySelector('i').style.width = (c.ch ? 1 - p : p) * 100 + '%'; const n = ABILITIES[c.k].namn; if (e.querySelector('span').textContent !== n) { e.querySelector('span').textContent = n; e.className = 'a-' + c.k; } } }
+  { const q = f?.lasT() && f.cc, c = q || f?.casting, e = $('#castb'); if (e.hidden !== !c) e.hidden = !c; if (q) { e.querySelector('i').style.width = cl((q.end - f.t) / (q.end - q.t0)) * 100 + '%'; const n = CCT[q.sort][1]; if (e.querySelector('span').textContent !== n) { e.querySelector('span').textContent = n; e.className = 'cc'; } } else if (c) { const p = cl((f.t + Math.min(acc, .1) - c.t0) / (c.end - c.t0)); e.querySelector('i').style.width = (c.ch ? 1 - p : p) * 100 + '%'; const n = ABILITIES[c.k].namn; if (e.querySelector('span').textContent !== n) { e.querySelector('span').textContent = n; e.className = 'a-' + c.k; } } }
   drawKo(); drawBossk(); tornNasta(); hovKoll();
   drawFx();
   const dom = G.duo && f && f.foes.find(e => e.cast?.K.par), egen0 = dom && dom.av?.[G.duo.me], cc = dom ? dom.cast : f && !f.run && u && u.cast, chg = f && (f.charging || cc); $('#chg').hidden = !chg; if (chg) { const n = f.charging ? TUNGT[(f.foes.find(e => e.charging) || u).mob.namn] || 'Ett tungt slag' : dom ? egen0 ? `Din kedja är av. Väntar på ${G.duo.namn}` : f.nere ? cc.K.namn : dom !== u && dom.id !== u?.id ? 'Byt mål till ' + dom.mob.namn : 'Slå av din kedja!' : cc.K.namn; if ($('#chgn').textContent !== n) $('#chgn').textContent = n; $('#chg').classList.toggle('sp', !f.charging); $('#chg i').style.width = (f.charging ? 1 - (f.charging - f.t) / RULES.chargeTime : (f.t - cc.t0) / (cc.end - cc.t0)) * 100 + '%'; }
   { const sk = u && u.sk, b = $('#esk'); if (b.hidden !== !sk) b.hidden = !sk; if (sk) b.style.transform = `scaleX(${cl(sk.hp / sk.max)})`; const p = h.pet, P = $('#pet'), on = !!p && G.phase !== 'dead'; if (P.hidden !== !on) P.hidden = !on; if (on) { const bo = p.borta > 0; $('#stage').classList.toggle('harpet', true); P.classList.toggle('borta', bo); P.querySelector('i').style.transform = `scaleX(${bo ? 1 - p.borta / (RULES.petBorta - 4 * (G.g.tal.aterkom || 0)) : cl(p.hp)})`; const tx = bo ? `Åter om ${Math.ceil(p.borta)} s` : 'Demon'; if (P.querySelector('b').textContent !== tx) P.querySelector('b').textContent = tx; } else $('#stage').classList.toggle('harpet', isPala()); }
   { const K = $('#kraft'), on = isPala() && G.phase !== 'dead', n = h.kraft || 0; if (K.hidden !== !on) K.hidden = !on; if (on && K.n !== n) { K.n = n; [...K.children].forEach((e, i) => e.className = i < n ? 'on' : ''); K.setAttribute('aria-label', `Helig kraft: ${n} av ${RULES.kraftMax}`); } }
-  const cd = Math.max(0, h.cd.manual || 0), b = $('#drap'); b.classList.toggle('ready', cd <= 0 && G.phase === 'fight' && !f.run && !f.nere); b.classList.toggle('now', !!chg && cd <= 0 && !f.run && !f.nere && !egen0); $('#drap i').style.height = Math.min(100, cd / MANUAL.cd * 100) + '%'; $('#drap').hidden || ($('#drap small').textContent = cd > 0 ? Math.ceil(cd) + ' s' : chg && !f.run && !f.nere && !egen0 ? 'Avbryt nu!' : MANUAL.text);
+  const cd = Math.max(0, h.cd.manual || 0), b = $('#drap'), fast = !!f?.lasT() && f.cc.sort !== 'tyst'; b.classList.toggle('ready', cd <= 0 && G.phase === 'fight' && !f.run && !f.nere && !fast); b.classList.toggle('now', !!chg && cd <= 0 && !f.run && !f.nere && !fast && !egen0); $('#drap i').style.height = Math.min(100, cd / MANUAL.cd * 100) + '%'; $('#drap').hidden || ($('#drap small').textContent = fast ? CCT[f.cc.sort][1] : cd > 0 ? Math.ceil(cd) + ' s' : chg && !f.run && !f.nere && !egen0 ? 'Avbryt nu!' : MANUAL.text);
   if (tab === 'strid' || wideQ.matches) document.querySelectorAll('[data-cast]').forEach(e => { const k = e.dataset.cast, c = Math.max(0, h.cd[k] || 0), w = f ? f.why(k) : '', C = e.classList; e.querySelector('i').style.setProperty('--p', 100 - c / (cdAv(k, G.g.tal) || 1) * 100); e.querySelector('b').textContent = c > .05 ? Math.ceil(c) : ''; C.toggle('cd', c > .05); C.toggle('ready', !!f && !w); const lack = !!w && w.startsWith('För lite'); C.toggle('rage', lack); C.toggle('wait', !!w && c <= .05 && !lack); C.toggle('queue', (!!f && f.want === k) || (!f && G.pre === k)); C.toggle('hot', f?.casting?.k === k || stage.useK === k && stage.t - stage.useT < .35); });
 }
 
@@ -3992,6 +3948,7 @@ function effects(side) {
     if (f && t < f.dazeEnd) add('yr', 'yr', 'Omtöcknad', 'Fysisk', f.dazeEnd - t, 0, 'Du blev träffad i ryggen medan du flydde. Du springer långsammare, så fienderna slår oftare och jagar dig längre.', 1);
     if (f) for (const o of Object.values(f.ont)) add(o.namn, o.ik, o.namn, o.ik === 'brand' ? 'Eld' : 'Gift', o.end - t, o.n, `Du tar ${nf(o.d * o.n)} skada varannan sekund. Varje ny träff gör det värre, upp till fem gånger.`, 1);
     if (f && t < f.kylEnd) add('kyla', 'kyla', 'Nedkyld', 'Frost', f.kylEnd - t, 0, isHax() ? 'Dina formler tar 25 % längre tid att kasta.' : 'Du slår 25 % långsammare.', 1);
+    if (f && f.lasT()) { const [ik, sort, text] = CCT[f.cc.sort]; add('cc', ik, f.cc.namn, sort, f.cc.end - t, 0, `${text} Efteråt är du immun mot sådant i ${RULES.ccFri} s.`, 1); }
     if (f && f.kaos) add('kaos', 'skuggbranna', 'Kaos', 'Talang', 0, 0, 'Nästa Skuggbult går att kasta direkt.');
     if (f && t < f.ropEnd) add('stridsrop', 'stridsrop', 'Stridsrop', 'Förstärkning', f.ropEnd - t, 0, 'All skada du gör ökar med 15 %.');
     if (f && t < f.vingEnd) add('vingar', 'vingar', 'Vredens vingar', 'Förstärkning', f.vingEnd - t, 0, 'Du gör 20 % mer skada och Heligt ljus läker 20 % mer.');
@@ -4020,6 +3977,8 @@ function effects(side) {
   }
   return L;
 }
+// CC på hjälten: [ikon, namn, text]
+const CCT = { bedovad: ['yr', 'Bedövad', 'Du kan varken slå eller använda abilities.'], skrack: ['skrack', 'Skräckslagen', 'Du är för rädd för att slå eller använda abilities.'], tyst: ['tyst', 'Tystad', 'Du kan inte använda abilities, men dina vanliga slag och knappen för att avbryta fungerar.'] };
 const fxK = {}; let fxOpen = null, fxGone = 0;
 function drawFx() {
   const all = []; for (const s of ['h', 'e']) { const L = effects(s), box = $(s === 'h' ? '#hfx' : '#efx'), key = L.map(x => x.id + (x.bild?.id || '')).join(); all.push(...L);
